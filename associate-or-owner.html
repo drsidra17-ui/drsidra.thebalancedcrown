@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associate or Owner? — The Balanced Crown</title>
+<meta name="description" content="A free 18-question self-check by Dr. Sidra Iqbal: where you are now, what you want, and why — graded, so you know whether associate life or ownership fits you right now. Private, nothing leaves your device.">
+<meta property="og:title" content="Associate or Owner? — Dr. Sidra Iqbal">
+<meta property="og:description" content="18 honest questions. A graded result. Your answers stay on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f1a16;--card:#2a241f;--card2:#322a22;--line:#3d342b;--ink:#f3ece2;--mute:#b9ab9a;--gold:#e8c98f;--sun:#fde08a;--sun-ink:#2a1f0c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:740px;margin:0 auto;padding:0 20px}
+.topnav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.topnav a{text-decoration:none;color:var(--mute)}
+.topnav a[aria-current]{color:var(--gold)}
+.topnav b{color:var(--gold);font-family:"Playfair Display",serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px "DM Sans",sans-serif;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.sun{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn:focus-visible,button:focus-visible,input:focus-visible+span{outline:2px solid var(--sun);outline-offset:3px}
+
+.hero{text-align:center;padding:48px 0 10px}
+.pill{display:inline-block;background:#3a3024;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 16px;border-radius:999px}
+.hero h1{font-size:clamp(36px,7vw,52px);margin:18px 0 10px}
+.hero h1 em{color:var(--gold)}
+.by{color:var(--mute);font-size:15px}
+.by b{color:var(--ink)}
+.intro{color:#d9cdbd;margin:26px 0 0}
+.intro b{color:var(--ink)}
+.priv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute);margin:22px 0 0}
+.priv b{color:var(--ink)}
+
+.prog{position:sticky;top:0;z-index:5;background:rgba(31,26,22,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:30px}
+.prog .row{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:700}
+.prog .bar{height:6px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .25s}
+
+.part{padding:44px 0 6px}
+.part .k{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em}
+.part h2{font-size:clamp(28px,5vw,36px);margin-top:6px}
+.part p.sub{color:var(--mute);margin:8px 0 0}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.q.done{border-color:#5a4a33}
+.q h3{font:700 17px/1.4 "DM Sans",sans-serif;margin:0 0 12px}
+.q h3 .n{color:var(--gold);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#d9cdbd;font-size:15px;line-height:1.45;background:var(--card2)}
+.opt:hover span{border-color:#6b5a40}
+.opt input:checked+span{border-color:var(--sun);background:#3a3024;color:var(--ink);box-shadow:inset 3px 0 0 var(--sun)}
+
+.go{text-align:center;padding:40px 0 10px}
+.go p{color:var(--mute);font-size:14px;margin:12px 0 0}
+
+#result{display:none;padding:30px 0 20px}
+.res{background:linear-gradient(160deg,#3a3024,#2a241f 60%);border:1px solid #5a4a33;border-radius:20px;padding:28px 22px;text-align:center}
+.res .k{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em}
+.grade{width:96px;height:96px;margin:16px auto 6px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font:700 46px "Playfair Display",serif}
+.res h2{font-size:clamp(28px,5vw,36px);margin-top:8px}
+.res p{color:#d9cdbd;margin:12px auto 0;max-width:540px}
+.scale{margin:26px 0 4px;text-align:left}
+.scale .ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute)}
+.scale .track{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#6b5a40,var(--gold),var(--sun));margin:8px 0}
+.scale .dot{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--sun)}
+.scale .mid{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+
+.ladder{display:grid;gap:8px;margin-top:22px}
+.rung{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rung b.g{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font:700 17px "Playfair Display",serif;color:var(--gold)}
+.rung div{font-size:14px;color:var(--mute);line-height:1.4}
+.rung div b{color:var(--ink)}
+.rung.on{border-color:var(--sun);background:#3a3024}
+.rung.on b.g{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+
+.secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center}
+.sc .lg{font:700 32px "Playfair Display",serif;color:var(--gold)}
+.sc .nm{font-weight:700;font-size:14px}
+.sc .ds{font-size:12px;color:var(--mute);line-height:1.35;margin-top:4px}
+.sc .mini{height:5px;border-radius:99px;background:var(--line);margin:10px 6px 0;overflow:hidden}
+.sc .mini i{display:block;height:100%;background:var(--sun)}
+@media (max-width:520px){.secs{grid-template-columns:1fr}}
+
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.box h3{font-size:21px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px;color:#d9cdbd}
+.box li{margin:6px 0}
+.box p{color:#d9cdbd;margin:0}
+.note{font-style:italic;font:italic 500 18px/1.55 "Playfair Display",serif;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 20px 40px;text-align:center;color:var(--mute);font-size:13px}
+footer a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.topnav,.prog,#quiz,.go,.acts,.hero .priv{display:none!important}#result{display:block!important}}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site"><b>♛ The Balanced Crown</b><a href="index.html">Home</a><a href="story.html">My Story</a><a href="freedom-map.html">Freedom Map</a><a href="associate-or-owner.html" aria-current="page">Associate or Owner?</a></nav>
+
+<header class="hero wrap">
+  <div class="pill">The Balanced Crown · Free questionnaire</div>
+  <h1>Associate or <em>Owner?</em></h1>
+  <div class="by">by <b>Dr. Sidra Iqbal</b> · @thebalancedcrown</div>
+  <p class="intro" style="text-align:left">Everyone tells dentists to "just open your own office." Nobody asks if it fits <b>you</b>, <b>right now</b>. Answer 18 honest questions in three parts — <b>where you are now</b>, <b>what you want</b>, and <b>why you want it</b> — and get a graded result.</p>
+  <p class="intro" style="text-align:left">You can be successful in both. I was. Being a strong associate <i>and</i> an owner is how I built a parallel life to fund my 5-to-9 passions. This isn't a pass/fail — it grades <b>fit</b>, not worth.</p>
+  <div class="priv" style="text-align:left">🔒 <b>Private by design.</b> Nothing you choose here is sent anywhere. Your answers are saved only in this browser, on this device, so you can come back to them. Tap "Start over" to erase them.</div>
+</header>
+
+<div class="prog" aria-hidden="true"><div class="wrap"><div class="row"><span id="pLabel">0 of 18 answered</span><span id="pPart">Part 1 · Where you are now</span></div><div class="bar"><i id="pBar"></i></div></div></div>
+
+<main class="wrap" id="quiz"></main>
+
+<div class="wrap go">
+  <button class="btn sun" id="see" disabled>See my grade</button>
+  <p id="left">Answer all 18 to see your grade.</p>
+</div>
+
+<section class="wrap" id="result" aria-live="polite"></section>
+
+<footer>
+  <p>This questionnaire is for self-reflection and education only. It isn't financial, legal, or career advice, and it doesn't replace talking with a CPA, attorney, or lender before you buy or open a practice.</p>
+  <p><a href="index.html">The Balanced Crown library</a> · <a href="https://www.instagram.com/thebalancedcrown/">Instagram</a> · <a href="https://stan.store/thebalancedcrown">Shop</a></p>
+</footer>
+
+<script>
+/* Each answer scores 0–3 toward ownership. 0 = associate-leaning, 3 = owner-leaning. */
+const PARTS=[
+ {id:"now",k:"PART 1",t:"Where you are now",s:"Your readiness today — skills, money, support. Be honest, not hopeful.",grade:"Readiness",gd:"How ready you are today",qs:[
+  ["How long have you been practicing on your own?",["Less than 2 years","2–4 years","5–8 years","More than 8 years"]],
+  ["How confident are you doing your full scope independently — fast, without asking for help?",["I still lean on others a lot","Confident in the basics","Confident in most procedures","Very confident, and I'm efficient"]],
+  ["How would you describe your personal money right now?",["High debt, little or no savings","Some debt, a little saved","Debt is manageable, a few months saved","Low debt, solid savings cushion"]],
+  ["How well do you understand the business side — collections, overhead, insurance fees, payroll?",["Not at all yet","I know the words, not the numbers","I've studied it or watched it closely","I could read a practice P&L today"]],
+  ["Have you ever led a team — trained, hired, or had a hard conversation with staff?",["Never","A little, informally","Yes, regularly","Yes — I'm the one people come to"]],
+  ["How much time and support do you have outside the chair right now?",["Almost none — life is full","A little, on some weekends","A decent amount, with some help","Strong support and real time to build"]]
+ ]},
+ {id:"want",k:"PART 2",t:"What you want",s:"Picture your life five years from now. Choose what you actually want, not what sounds impressive.",grade:"Desire",gd:"How much ownership fits what you want",qs:[
+  ["Your ideal week, five years from now:",["Clock in, do great dentistry, clock out — no admin","Mostly clinical, with some say in how things run","Lead a team and step back from the chair over time","Run one or more businesses — the chair is optional"]],
+  ["How do you want to be paid?",["A steady, predictable paycheck","Steady pay plus a bonus for production","Higher upside, even if some months are lean","Uncapped — I'll take the risk for the reward"]],
+  ["How much control do you want over hours, materials, labs, and culture?",["I'm happy for someone else to decide","Some input would be nice","I want most of the say","I want it to be my call"]],
+  ["How do you feel about personally guaranteeing a large practice loan?",["That would keep me up at night","Only if I had no other choice","Nervous, but I'd do it with a plan","Comfortable — it's leverage to build"]],
+  ["How rooted do you want to be in one city?",["I want freedom to move anytime","Maybe settle, maybe not","I'd like to settle in the next few years","I'm committed to this area"]],
+  ["How important is owning an asset you could sell, rent, or pass on one day?",["Not important to me","Nice, but not a priority","Important","Very important — it's the point"]]
+ ]},
+ {id:"why",k:"PART 3",t:"Why you want it",s:"Your reason decides whether you last through the hard months. This part matters most.",grade:"Motivation",gd:"How strong and clear your reason is",qs:[
+  ["What's the main reason you're thinking about ownership?",["Everyone says I should","To get away from a bad boss or office","To make more money","To control how I treat patients and build a team — and my freedom"]],
+  ["If an associate job gave you great pay, flexibility, and respect, would you still want to own?",["No — that's all I want","Probably not","Maybe","Yes, I'd still want my own"]],
+  ["Do you enjoy non-clinical problems — staff, numbers, marketing?",["No, they drain me","I tolerate them","I'm curious and want to learn","Yes, I actually enjoy them"]],
+  ["The office has a slow month and payroll is due. How do you react?",["Panic — I'd want out","Stressed, I'd need someone else to fix it","Stressed, but I'd make a plan","It's a problem to solve — I'd get to work"]],
+  ["Have you talked to owners or seen real practice numbers?",["Not yet","I've heard stories","I've talked to a few owners","Yes — I've seen real numbers and asked hard questions"]],
+  ["Who is pushing you toward this decision?",["Mostly family, friends, or social media","Half them, half me","Mostly me","Entirely me — I know what I want"]]
+ ]}
+];
+const TOTAL=PARTS.reduce((a,p)=>a+p.qs.length,0);
+const KEY="balancedcrown_assoc_owner_v1";
+let ans={};
+try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ans={}}
+
+const quiz=document.getElementById("quiz");
+let n=0,html="";
+PARTS.forEach(p=>{
+  html+=`<section class="part" id="part-${p.id}"><div class="k">${p.k}</div><h2>${p.t}</h2><p class="sub">${p.s}</p>`;
+  p.qs.forEach((q,i)=>{n++;const name=`${p.id}${i}`;
+    html+=`<div class="q" role="radiogroup" aria-labelledby="h-${name}" data-q="${name}" data-part="${p.id}"><h3 id="h-${name}"><span class="n">${n}.</span>${q[0]}</h3><div class="opts">`+
+    q[1].map((o,v)=>`<label class="opt"><input type="radio" name="${name}" value="${v}"${ans[name]==v?" checked":""}><span>${o}</span></label>`).join("")+`</div></div>`;
+  });
+  html+=`</section>`;
+});
+quiz.innerHTML=html;
+
+const see=document.getElementById("see"),left=document.getElementById("left");
+function prog(){
+  const c=Object.keys(ans).length;
+  document.getElementById("pLabel").textContent=`${c} of ${TOTAL} answered`;
+  document.getElementById("pBar").style.width=(c/TOTAL*100)+"%";
+  let cur=PARTS.find(p=>p.qs.some((q,i)=>ans[p.id+i]===undefined))||PARTS[2];
+  document.getElementById("pPart").textContent=`${cur.k[0]+cur.k.slice(1).toLowerCase()} · ${cur.t}`;
+  document.querySelectorAll(".q").forEach(f=>f.classList.toggle("done",ans[f.dataset.q]!==undefined));
+  see.disabled=c<TOTAL;
+  left.textContent=c<TOTAL?`Answer all ${TOTAL} to see your grade — ${TOTAL-c} to go.`:"All done. Your answers never leave this device.";
+}
+quiz.addEventListener("change",e=>{
+  if(e.target.type!=="radio")return;
+  ans[e.target.name]=+e.target.value;
+  try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(_){}
+  prog();
+});
+prog();
+
+function letter(pct){return pct>=80?"A":pct>=60?"B":pct>=40?"C":"D"}
+const RUNGS=[
+ ["A","Owner — ready now","You want it, you know why, and you're ready. Start building your plan."],
+ ["B","Owner in the making","You want ownership for the right reasons. Build readiness first, then buy or build."],
+ ["C","Hybrid path","Associate now, with an owner's options — partnership, buy-in, or equity."],
+ ["D","Associate with an owner's mindset","Associate life fits you, and you think like a builder. Use it."],
+ ["E","Thriving associate","Associate life fits you right now. That's a path to success, not a lesser one."]
+];
+const PLAN={
+ A:{h:"Your next 90 days",l:["Get your numbers: talk to a dental CPA and a practice lender about what you can qualify for.","Decide build-out vs buy: tour at least 3 spaces or practices and compare real numbers, not stories.","Line up your team early — the first hires shape your culture.","Keep your associate income steady until the day you open. Don't quit first."]},
+ B:{h:"Get ready first",l:["Pick your biggest gap below and work on it for the next 6–12 months.","Learn the business while someone else pays you: ask your owner to walk you through collections and overhead.","Build your cushion: lower debt and save a few months of living costs.","Set a target date and review this questionnaire again in 6 months."]},
+ C:{h:"Your best of both worlds",l:["Ask about partnership, buy-in, or equity where you work now — many owners want a successor.","Negotiate your associate contract: percentage, lab fees, and how collections are counted.","Shadow the business side for a year before you decide.","Take this again in 6 months — hybrid often turns into a clear yes or no."]},
+ D:{h:"Win as an associate",l:["Track your own production and collections every month — know your value.","Negotiate from data: your numbers are your leverage.","Use your stable paycheck to build a 5-to-9 income stream outside the chair.","Keep ownership as an option, not an obligation."]},
+ E:{h:"Win as an associate",l:["Choose an office that respects you — culture matters more than ownership.","Know your contract: percentage, non-compete, and how you're paid on collections.","Protect your body and your time: a great associate career is a long one.","Put your steady income to work — the Freedom Map can help you plan it."]}
+};
+
+function grade(scroll){
+  const sc={};
+  PARTS.forEach(p=>{let s=0;p.qs.forEach((q,i)=>s+=ans[p.id+i]);sc[p.id]=Math.round(s/(p.qs.length*3)*100)});
+  const want=Math.round((sc.want+sc.why)/2), ready=sc.now;
+  const fit=Math.round(sc.want*.4+sc.why*.4+sc.now*.2);
+  let g;
+  if(want>=65&&ready>=65)g="A";
+  else if(want>=65)g="B";
+  else if(want>=45)g="C";
+  else if(ready>=60)g="D";
+  else g="E";
+  // weakest single question (owner paths) to name the biggest gap
+  let low=null;
+  PARTS.forEach(p=>p.qs.forEach((q,i)=>{const v=ans[p.id+i];if(!low||v<low.v)low={v,q:q[0],part:p.t}}));
+  const r=RUNGS.find(x=>x[0]===g),plan=PLAN[g];
+  const res=document.getElementById("result");
+  res.innerHTML=`
+  <div class="res">
+    <div class="k">YOUR RESULT</div>
+    <div class="grade" aria-label="Grade ${g}">${g}</div>
+    <h2>${r[1]}</h2>
+    <p>${r[2]}</p>
+    <div class="scale" aria-label="Fit scale: ${fit} out of 100 toward ownership">
+      <div class="ends"><span>Associate</span><span>Owner</span></div>
+      <div class="track"><span class="dot" style="left:${Math.min(97,Math.max(3,fit))}%"></span></div>
+      <div class="mid"><span>Fits you now</span><span>Hybrid</span><span>Fits you now</span></div>
+    </div>
+  </div>
+  <div class="secs">
+    ${PARTS.map(p=>`<div class="sc"><div class="lg">${letter(sc[p.id])}</div><div class="nm">${p.t}</div><div class="ds">${p.grade} · ${sc[p.id]}/100</div><div class="mini"><i style="width:${sc[p.id]}%"></i></div></div>`).join("")}
+  </div>
+  <p style="color:var(--mute);font-size:13px;text-align:center;margin:10px 0 0">Section grades show how strongly each part points toward ownership: A 80+, B 60–79, C 40–59, D under 40.</p>
+  <div class="ladder" aria-label="All grades">
+    ${RUNGS.map(x=>`<div class="rung${x[0]===g?" on":""}"><b class="g">${x[0]}</b><div><b>${x[1]}</b> — ${x[2]}</div></div>`).join("")}
+  </div>
+  <div class="box"><h3>${plan.h}</h3><ul>${plan.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  ${(g==="A"||g==="B"||g==="C")&&low?`<div class="box"><h3>Your biggest gap</h3><p>From <b>${low.part.toLowerCase()}</b>: “${low.q}” — this is the one to work on first.</p></div>`:""}
+  <div class="box"><p class="note">“I was a successful associate before I was an owner — and that's what funded everything that came after. Whatever your grade, it's not your ceiling. It's your starting point.”</p><p style="color:var(--mute);margin-top:8px">— Dr. Sidra</p></div>
+  <div class="acts">
+    <a class="btn sun" href="https://stan.store/thebalancedcrown">Talk it through 1:1 with me</a>
+    <a class="btn" href="freedom-map.html">Open the Freedom Map</a>
+  </div>
+  <div class="acts">
+    <button class="btn sm" id="dl">⬇ Download my result</button>
+    <button class="btn sm" onclick="window.print()">Print / save as PDF</button>
+    <button class="btn sm" id="reset">Start over</button>
+  </div>`;
+  res.style.display="block";
+  if(scroll!==false)res.scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("dl").onclick=()=>{
+    let t=`Associate or Owner? — The Balanced Crown\n\nGrade ${g}: ${r[1]}\n${r[2]}\n\nFit: ${fit}/100 toward ownership\n`;
+    PARTS.forEach(p=>t+=`${p.t}: ${letter(sc[p.id])} (${sc[p.id]}/100)\n`);
+    t+=`\n${plan.h}\n`+plan.l.map(x=>"- "+x).join("\n");
+    t+=`\n\nMy answers\n`;
+    PARTS.forEach(p=>{t+=`\n${p.t}\n`;p.qs.forEach((q,i)=>t+=`- ${q[0]} → ${q[1][ans[p.id+i]]}\n`)});
+    t+=`\nFor self-reflection only. Not financial, legal, or career advice.\n`;
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="associate-or-owner-result.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  let armed=false;const rb=document.getElementById("reset");
+  rb.onclick=()=>{if(!armed){armed=true;rb.textContent="Tap again to erase my answers";return}
+    try{localStorage.removeItem(KEY)}catch(_){}ans={};document.querySelectorAll(".q input").forEach(i=>i.checked=false);res.style.display="none";res.innerHTML="";prog();window.scrollTo({top:0,behavior:"smooth"})};
+}
+see.onclick=()=>grade(true);
+if(Object.keys(ans).length===TOTAL)grade(false);
+</script>
+</body>
+</html>
