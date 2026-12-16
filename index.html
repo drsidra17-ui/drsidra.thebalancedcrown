@@ -4,147 +4,284 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Balanced Crown — Dr. Sidra Iqbal</title>
-<meta name="description" content="Immigrant dentist, mom of 3, builder. Read the real story with the numbers, and run your own freedom numbers — free and private.">
+<meta name="description" content="Immigrant dentist, single mom, restarter. My story, my real numbers, and the tools I built — for international dentists and anyone whose career is consuming their life.">
 <meta property="og:title" content="The Balanced Crown — Dr. Sidra Iqbal">
-<meta property="og:description" content="I didn't get lucky. I restarted. Read my story and map your own freedom — free.">
+<meta property="og:description" content="I didn't get lucky. I restarted. My story and the tools behind it — in one place.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1f1a16;--card:#2a241f;--line:#3d342b;--ink:#f3ece2;--mute:#b9ab9a;--gold:#e8c98f;--sun:#fde08a;--sun-ink:#2a1f0c}
+:root{color-scheme:dark;--bg:#1f1a16;--side:#15110e;--card:#2a241f;--card2:#322a22;--line:#3d342b;--ink:#f3ece2;--ink2:#d9cdbd;--mute:#b9ab9a;--gold:#e8c98f;--sun:#fde08a;--sun-ink:#2a1f0c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;margin:0}
 a{color:inherit}
-.topnav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
-.topnav a{text-decoration:none;color:var(--mute)}
-.topnav a[aria-current]{color:var(--gold)}
-.topnav b{color:var(--gold);font-family:"Playfair Display",serif}
-main{flex:1;max-width:880px;margin:0 auto;padding:56px 20px 40px;text-align:center}
-.crown{color:var(--gold);font-size:28px}
-.pill{display:inline-block;background:#3a3024;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 16px;border-radius:999px;margin-top:10px}
-h1{font-size:clamp(42px,8vw,72px);margin:22px 0 14px}
+a:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px;border-bottom:1px solid var(--line)}
+.brand b{display:block;font:600 24px "Playfair Display",serif}
+.brand span{display:block;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.top nav{display:flex;gap:18px;font-size:14px;font-weight:700}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:3px}
+
+/* layout */
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto}
+@media(max-width:900px){.shell{grid-template-columns:1fr}}
+aside{background:var(--side);padding:22px 14px 30px;border-right:1px solid var(--line);position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+aside a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink2);font-size:14px;font-weight:600}
+aside a:hover{background:var(--card)}
+aside a.on{background:#3a3024;color:var(--ink)}
+aside a .ic{width:18px;text-align:center;color:var(--gold);flex:none}
+aside a.sub{padding-left:38px;font-size:13px;font-weight:500;color:var(--mute)}
+aside .lab{color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:20px 12px 6px}
+aside small{margin-left:auto;font-size:10px;font-weight:700;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:1px 7px}
+@media(max-width:900px){aside{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}aside a{flex:none;white-space:nowrap}aside a.sub{padding-left:12px}aside .lab,aside small{display:none}}
+
+main{padding:40px 44px 60px}
+@media(max-width:700px){main{padding:28px 18px 50px}.top{padding:14px 18px}.top nav{display:none}}
+.kick{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,58px);margin:10px 0 22px}
 h1 em{color:var(--gold);font-weight:500}
-.lede{color:#d9cdbd;font-size:clamp(17px,2.4vw,20px);max-width:600px;margin:0 auto}
-.by{color:var(--mute);font-size:15px;margin-top:14px}
-.by b{color:var(--ink)}
-.doors{display:grid;gap:16px;margin:44px 0 0;text-align:left}
-@media(min-width:720px){.doors{grid-template-columns:1fr 1fr}}
-.door{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;text-decoration:none;transition:border-color .2s,transform .2s}
-.door:hover{border-color:var(--gold);transform:translateY(-2px)}
-.door:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
-.door .k{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.door h2{font-size:32px;margin:10px 0 10px}
-.door p{color:var(--mute);margin:0 0 20px;flex:1}
-.door .go{display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line)}
-.door.sun .go{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
-.facts span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:#d9cdbd}
-.facts b{color:var(--gold)}
-.shop{margin-top:40px;color:var(--mute);font-size:15px}
-.shop a{color:var(--gold);font-weight:700}
-.start{max-width:680px;margin:44px auto 0;background:var(--card);border:1px solid var(--gold);border-radius:22px;padding:26px 24px}
-.start h2{font-size:clamp(26px,4.5vw,34px);margin:6px 0 8px}
-.start p{color:#d9cdbd;margin:0 0 18px}
-.k{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.go{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line)}
-.go.solid{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
-.tracks{display:grid;gap:16px;margin-top:24px;text-align:left}
-@media(min-width:820px){.tracks{grid-template-columns:1fr 1fr;align-items:start}}
-.track{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
-.track.gold{border-color:#4a3e2a}
-.track h2{font-size:clamp(24px,3.6vw,30px);margin:8px 0 10px}
-.who{color:#d9cdbd;font-size:15px;margin:0 0 16px}
-.who b{color:var(--gold)}
-.ladder{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ladder li{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding-top:12px}
-.ladder li:first-child{border-top:0;padding-top:0}
-.ladder .n{flex:none;width:28px;height:28px;border-radius:50%;background:#3a3024;color:var(--gold);display:grid;place-items:center;font:700 13px "DM Sans",sans-serif;margin-top:2px}
-.sh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.sh b{font-size:16px;margin-right:2px}
-.ladder p{color:var(--mute);font-size:14px;margin:4px 0 0}
-.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+
+/* hero band */
+.band{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 140% at 85% 20%,#5a4526 0%,#2a1f14 45%,#15110e 100%);padding:44px 36px;min-height:230px;display:flex;align-items:flex-end}
+.band::after{content:"♛";position:absolute;right:28px;top:6px;font-size:150px;line-height:1;color:rgba(232,201,143,.13)}
+.band p{position:relative;font:italic 500 clamp(22px,3.4vw,32px)/1.3 "Playfair Display",serif;margin:0;max-width:560px}
+.band p span{color:var(--sun)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--ink2);margin:26px 0 0;max-width:760px}
+.lede b{color:var(--ink)}
+
+/* note */
+.note{display:grid;gap:28px;margin-top:30px}
+@media(min-width:1000px){.note{grid-template-columns:minmax(0,1fr) 300px}}
+.note p{color:var(--ink2);margin:0 0 16px}
+.note p b{color:var(--ink)}
+.arch{border-radius:150px 150px 22px 22px;background:linear-gradient(180deg,#3a3024,#2a241f);border:1px solid #4a3e2a;padding:36px 26px;text-align:center;align-self:start}
+.arch .c{font-size:40px;color:var(--gold)}
+.arch b{display:block;font:600 22px "Playfair Display",serif;margin:8px 0}
+.arch ul{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px;color:var(--ink2)}
+.arch li{padding:7px 0;border-top:1px solid var(--line)}
+.arch li b{display:inline;font:700 15px "DM Sans",sans-serif;color:var(--gold);margin:0}
+h2.rem{font-size:clamp(26px,3.6vw,32px);margin:34px 0 12px}
+.take{font-weight:700;color:var(--ink)!important}
+
+/* start here */
+.start{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;border:1px solid var(--gold);border-radius:18px;background:var(--card);padding:24px 26px;margin:34px 0 0}
+.start h3{font-size:26px;margin-bottom:6px}
+.start p{margin:0;color:var(--ink2);max-width:560px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:var(--sun);color:var(--sun-ink);white-space:nowrap}
+
+/* grid */
+h2.where{font-size:clamp(28px,4vw,36px);margin:46px 0 8px}
+.wherep{color:var(--mute);margin:0 0 18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.filters button:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;transition:border-color .2s,transform .2s;scroll-margin-top:20px}
+a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card .ico{width:42px;height:42px;border-radius:12px;background:#3a3024;display:grid;place-items:center;color:var(--gold);font-size:19px}
+.card .for{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.card h3{font-size:23px;margin:6px 0 8px}
+.card p{color:var(--ink2);font-size:14.5px;margin:0 0 10px}
+.card p.best{color:var(--mute);font-size:13.5px}
+.card p.best b{color:var(--gold)}
+.card p.priv{color:#bfe3c9;font-size:13.5px}
+.card .foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;font-weight:700}
+.tag{font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
 .tag.free{color:#bfe3c9;border-color:#3e5a46}
 .tag.paid{color:var(--sun);border-color:#5a4a26}
 .tag.live{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
 .tag.soon{color:var(--mute);border-style:dashed}
-.sgo{display:inline-block;margin-top:6px;color:var(--gold);font-weight:700;font-size:14px;text-decoration:none}
-.sgo:hover{text-decoration:underline}
-.more{display:inline-block;margin-top:16px;color:var(--mute);font-size:14px}
-.pick{font-size:clamp(28px,5vw,38px);margin:52px 0 6px}
-.pickp{color:var(--mute);margin:0}
-.unsure{color:#d9cdbd;font-size:15px;max-width:620px;margin:18px auto 0}
-.addons{margin:34px auto 0;max-width:680px;border:1px dashed var(--line);border-radius:18px;padding:18px 20px}
-.adds{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;margin-top:10px}
-.adds div{display:flex;gap:8px;align-items:center;font-size:15px}
+.go{color:var(--gold);margin-left:auto}
+.card.dim{opacity:.82}
+.diff{margin-top:18px;padding:16px 18px;border-radius:14px;background:#2f281d;border:1px solid #4a3e2a;color:var(--ink2);font-size:14.5px}
+.diff b{color:var(--gold)}
+
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.facts span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink2)}
+.facts b{color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:22px 20px 30px;text-align:center;color:#8f8273;font-size:13px}
 footer a{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="topnav" aria-label="Site"><b>♛ The Balanced Crown</b><a href="index.html" aria-current="page">Home</a><a href="story.html">My Story</a><a href="freedom-map.html">Freedom Map</a></nav>
-<main>
-  <div class="crown">♛</div>
-  <div class="pill">The Balanced Crown · FEM Freedom</div>
-  <h1>I didn't get lucky.<br>I <em>restarted.</em></h1>
-  <p class="lede">Immigrant dentist. Single mom who arrived in San Antonio with a bag and a baby in 2020 — in the middle of a separation, divorce and custody battle. Now: $0 student loans and 2 debt-free practices — and I show you the real numbers behind it.</p>
-  <div class="by">by <b>Dr. Sidra Iqbal</b> · dentist · mom of 3 · builder</div>
 
-  <section class="start">
-    <div class="k">Start here · free for everyone</div>
-    <h2>Read my story first</h2>
-    <p>Three countries, two visa rejections, a board exam at 40 weeks pregnant, a divorce and custody battle mid-pandemic — and the steps that took me from 6 clinical days to 2.</p>
-    <a class="go solid" href="story.html">Read my story →</a>
-  </section>
+<header class="top">
+  <a class="brand" href="index.html" style="text-decoration:none"><b>♛ The Balanced Crown</b><span>with Dr. Sidra Iqbal</span></a>
+  <nav aria-label="Site"><a href="index.html" aria-current="page">Library</a><a href="story.html">My Story</a><a href="freedom-map.html">Freedom Map</a><a href="https://stan.store/thebalancedcrown">Shop</a></nav>
+</header>
 
-  <h2 class="pick">Then pick your track</h2>
-  <p class="pickp">Two tracks, two different starting points. You only walk yours.</p>
+<div class="shell">
+  <aside aria-label="Browse">
+    <a class="on" href="#top"><span class="ic">⌂</span>Library home</a>
+    <a href="story.html"><span class="ic">▷</span>My Story</a>
+    <div class="lab">Browse resources</div>
+    <a href="#intl"><span class="ic">✈</span>International Dentist Track</a>
+    <a href="#quiz"><span class="ic">?</span>Hustle Quiz</a>
+    <a href="#guide"><span class="ic">✉</span>Hustle Guide</a>
+    <a href="#map"><span class="ic">◎</span>Freedom Map</a>
+    <a href="#ffq"><span class="ic">▤</span>Questionnaire + Tracker<small>Soon</small></a>
+    <a href="#ninety"><span class="ic">↗</span>Freedom, Step by Step</a>
+    <a href="#life"><span class="ic">◇</span>Life Dashboard<small>Soon</small></a>
+    <div class="lab">Add-on guides</div>
+    <a class="sub" href="#biz">New Business Owner<small>Soon</small></a>
+    <a class="sub" href="#re">Real Estate + Tax<small>Soon</small></a>
+  </aside>
 
-  <div class="tracks">
-    <section class="track">
-      <div class="k">Track 1 · International dentists</div>
-      <h2>Foreign-trained → licensed in the USA</h2>
-      <p class="who"><b>For you if:</b> you trained as a dentist outside the U.S. or Canada and want to practice here.</p>
-      <ol class="ladder">
-        <li><span class="n">1</span><div><div class="sh"><b>International Dentist Track</b><span class="tag paid">$37</span><span class="tag live">Available</span></div><p>Every pathway side by side, exams, applications, interviews, the money reality — the journey I walked with a 76% and a 3.5 GPA, plus mentoring toward ownership.</p><a class="sgo" href="https://stan.store/thebalancedcrown">Get Track 1 — $37 →</a></div></li>
-      </ol>
-      <a class="more" href="story.html#tracks">See what's inside Track 1</a>
-    </section>
+  <main id="top">
+    <div class="kick">The Balanced Crown library</div>
+    <h1>Welcome. <em>I didn't get lucky — I restarted.</em></h1>
 
-    <section class="track gold">
-      <div class="k">Track 2 · Any career</div>
-      <h2>Burned out → freedom</h2>
-      <p class="who"><b>For you if:</b> you're licensed and working — dentist, doctor, nurse, lawyer, engineer, any field — and your career is consuming your life.</p>
-      <ol class="ladder">
-        <li><span class="n">1</span><div><div class="sh"><b>Hustle Quiz</b><span class="tag free">Free</span><span class="tag soon">Coming soon</span></div><p>A quick, basic quiz: where are you at right now? Get your level in 2 minutes.</p></div></li>
-        <li><span class="n">2</span><div><div class="sh"><b>Hustle Guide</b><span class="tag free">Free</span><span class="tag live">Available</span></div><p>15 ways to build income beyond your 9–5, in 3 levels.</p><a class="sgo" href="https://stan.store/thebalancedcrown">Get the free guide →</a></div></li>
-        <li><span class="n">3</span><div><div class="sh"><b>Freedom Map</b><span class="tag free">Free</span><span class="tag live">Live</span></div><p>Calculators, your next move, and a monthly tracker. Private — saved only on your device.</p><a class="sgo" href="freedom-map.html">Run my numbers →</a></div></li>
-        <li><span class="n">4</span><div><div class="sh"><b>Financial Freedom Questionnaire</b><span class="tag paid">Paid</span><span class="tag soon">Coming soon</span></div><p>The deep dive into your money, with my own answers as examples.</p></div></li>
-        <li><span class="n">5</span><div><div class="sh"><b>Freedom, Step by Step — 90 days</b><span class="tag paid">Paid</span><span class="tag live">Waitlist open</span></div><p>13 weekly guides plus a group that checks in. Financial, emotional, mental — one thing each week.</p><a class="sgo" href="https://stan.store/thebalancedcrown">Join the waitlist →</a></div></li>
-        <li><span class="n">6</span><div><div class="sh"><b>Life Dashboard</b><span class="tag soon">Coming soon</span></div><p>Your whole life — money, health, goals — on one page.</p></div></li>
-      </ol>
-    </section>
-  </div>
-  <p class="unsure">Not sure which track? Trained abroad and not licensed in the U.S. yet → Track 1. Everyone else → Track 2. Some of us do both. I did.</p>
+    <div class="band"><p>“Your restart doesn't need perfect conditions. <span>Mine didn't have them.</span>”</p></div>
 
-  <section class="addons">
-    <div class="k">Add-on guides</div>
-    <div class="adds">
-      <div><b>New Business Owner Guide</b><span class="tag soon">Coming soon</span></div>
-      <div><b>Real Estate + Tax Advantage</b><span class="tag soon">Coming soon</span></div>
+    <p class="lede">Immigrant dentist. Single mom who arrived in San Antonio with a bag and a baby in 2020 — in the middle of a separation, divorce and custody battle. Now: <b>$0 student loans and 2 debt-free practices</b> — and I show you the real numbers behind it.</p>
+
+    <div class="note">
+      <div>
+        <p>Okay — this is where everything lives. 👑</p>
+        <p>People kept asking me <i>how</i>. How I got into U.S. dental school with a 76%. How I paid off the debt. How I went from 6 clinical days to 2 without a husband funding it. So instead of answering one DM at a time, I put it all here: my story, the tools I actually use, and the programs I'm building.</p>
+        <p><b>Some of it is free. Some of it is paid. All of it is real</b> — no fluff, numbers included.</p>
+        <h2 class="rem">A little reminder before you dive in…</h2>
+        <p>This is what worked for <b>me</b>. It's not a magic formula, and your path won't look exactly like mine — everyone's path is different.</p>
+        <p class="take">Take what helps. Leave what doesn't. And make it your own. 🤎</p>
+      </div>
+      <div class="arch">
+        <div class="c">♛</div>
+        <b>Dr. Sidra Iqbal</b>
+        <div style="color:var(--mute);font-size:14px">Dentist · mom of 3 · builder</div>
+        <ul>
+          <li><b>3</b> countries, 3 degrees</li>
+          <li><b>6 → 2</b> clinical days a week</li>
+          <li><b>$0</b> student loans</li>
+          <li><b>2</b> debt-free practices</li>
+          <li><b>33–37%</b> clinical income replaced (2026)</li>
+        </ul>
+      </div>
     </div>
-  </section>
 
-  <div class="facts">
-    <span><b>3</b> countries, 3 degrees</span>
-    <span><b>6 → 2</b> clinical days</span>
-    <span><b>$1M</b> debt paid off</span>
-    <span><b>33–37%</b> income replaced</span>
-  </div>
+    <div class="start">
+      <div><h3>Start here</h3><p>New here? Read my story first — three countries, two visa rejections, a board exam at 40 weeks pregnant — so the rest makes sense.</p></div>
+      <a class="btn" href="story.html">Read my story →</a>
+    </div>
 
-  <p class="shop">Everything paid lives on my <a href="https://stan.store/thebalancedcrown">Stan Store →</a></p>
-</main>
-<footer>© Dr. Sidra Iqbal · San Antonio, Texas · <a href="https://www.instagram.com/thebalancedcrown/">@thebalancedcrown</a><br>Education and storytelling only — not financial, legal, or licensure advice.</footer>
+    <h2 class="where">Where do you want to start?</h2>
+    <p class="wherep">Pick what fits where you are right now. Each card tells you who it's for.</p>
+    <div class="filters" role="group" aria-label="Filter resources">
+      <button type="button" data-f="all" aria-pressed="true">Everything</button>
+      <button type="button" data-f="intl" aria-pressed="false">International dentists</button>
+      <button type="button" data-f="career" aria-pressed="false">Any career</button>
+      <button type="button" data-f="free" aria-pressed="false">Free</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <a class="card" id="intl" data-f="intl" href="https://stan.store/thebalancedcrown">
+        <div class="ico">✈</div>
+        <div class="for">For international dentists</div>
+        <h3>International Dentist Track</h3>
+        <p>Foreign-trained → licensed in the USA. Every pathway side by side, exams, applications, interviews and the money reality — the journey I walked with a 76% and a 3.5 GPA, plus mentoring toward ownership.</p>
+        <p class="best"><b>Best for:</b> dentists trained outside the U.S. or Canada who want to practice here.</p>
+        <div class="foot"><span class="tag paid">$37</span><span class="tag live">Available</span><span class="go">Get it →</span></div>
+      </a>
+
+      <a class="card" id="quiz" data-f="career free" href="https://stan.store/thebalancedcrown">
+        <div class="ico">?</div>
+        <div class="for">For any career</div>
+        <h3>Hustle Quiz</h3>
+        <p>Where are you at right now? A quick, basic quiz — not a deep dive — that tells you your level in 2 minutes.</p>
+        <p class="best"><b>Best for:</b> your very first step, if you're not sure where to begin.</p>
+        <div class="foot"><span class="tag free">Free</span><span class="tag live">Available</span><span class="go">Take the quiz →</span></div>
+      </a>
+
+      <a class="card" id="guide" data-f="career free" href="https://stan.store/thebalancedcrown">
+        <div class="ico">✉</div>
+        <div class="for">For any career</div>
+        <h3>Hustle Guide</h3>
+        <p>15 ways to build income beyond your 9–5, organized in 3 levels so you start exactly where you are.</p>
+        <p class="best"><b>Best for:</b> ideas for your first (or next) income stream.</p>
+        <div class="foot"><span class="tag free">Free</span><span class="tag live">Available</span><span class="go">Get the guide →</span></div>
+      </a>
+
+      <a class="card" id="map" data-f="career free" href="freedom-map.html">
+        <div class="ico">◎</div>
+        <div class="for">For any career</div>
+        <h3>Freedom Map</h3>
+        <p>Three calculators — your runway, your % of income replaced, what time does to your money — plus your next move and a monthly tracker.</p>
+        <p class="priv">🔒 Private: saved only on your device.</p>
+        <div class="foot"><span class="tag free">Free</span><span class="tag live">Live</span><span class="go">Run my numbers →</span></div>
+      </a>
+
+      <a class="card" id="ffq" data-f="career" href="https://stan.store/thebalancedcrown">
+        <div class="ico">▤</div>
+        <div class="for">For any career · on your own</div>
+        <h3>Financial Freedom Questionnaire + Tracker</h3>
+        <p><b style="color:var(--ink)">Know your numbers. Track yourself.</b> A self-paced deep dive into your money — income, spending, debt, savings, what you own — with my own answers as examples. Then come back monthly to track your progress and hold yourself accountable.</p>
+        <p class="priv">🔒 Private: your answers are never shared and are saved only on your device.</p>
+        <div class="foot"><span class="tag paid">Paid</span><span class="tag soon">Coming soon</span><span class="go">Join the waitlist →</span></div>
+      </a>
+
+      <a class="card" id="ninety" data-f="career" href="https://stan.store/thebalancedcrown">
+        <div class="ico">↗</div>
+        <div class="for">For any career · with a group</div>
+        <h3>Freedom, Step by Step — 90 days</h3>
+        <p><b style="color:var(--ink)">Do it with me and a group.</b> 13 weekly guides — one financial, one mental and one emotional step each week — plus a group that checks in every week so nobody quietly quits.</p>
+        <p class="best"><b>Best for:</b> people who need structure, a deadline, and others in it with them.</p>
+        <div class="foot"><span class="tag paid">Paid</span><span class="tag live">Waitlist open</span><span class="go">Join the waitlist →</span></div>
+      </a>
+
+      <div class="card dim" id="life" data-f="career">
+        <div class="ico">◇</div>
+        <div class="for">For any career</div>
+        <h3>Life Dashboard</h3>
+        <p>Your whole life — money, health, goals, family — on one page.</p>
+        <div class="foot"><span class="tag soon">Coming soon</span></div>
+      </div>
+
+      <div class="card dim" id="biz" data-f="career intl">
+        <div class="ico">＋</div>
+        <div class="for">Add-on guide</div>
+        <h3>New Business Owner Guide</h3>
+        <p>What I wish I knew before opening my first practice — setup, money and the mistakes to skip.</p>
+        <div class="foot"><span class="tag soon">Coming soon</span></div>
+      </div>
+
+      <div class="card dim" id="re" data-f="career intl">
+        <div class="ico">⌂</div>
+        <div class="for">Add-on guide</div>
+        <h3>Real Estate + Tax Advantage</h3>
+        <p>How owning property — and the tax side of it — fits into building freedom.</p>
+        <div class="foot"><span class="tag soon">Coming soon</span></div>
+      </div>
+    </div>
+
+    <div class="diff"><b>Questionnaire + Tracker vs. Freedom, Step by Step:</b> the Questionnaire + Tracker shows you where you stand and keeps score — on your own. Freedom, Step by Step walks you to the finish line — with a group. Many people start with one, then join the other.</div>
+
+    <div class="facts">
+      <span><b>3</b> countries, 3 degrees</span>
+      <span><b>6 → 2</b> clinical days</span>
+      <span><b>$1M</b> debt paid off</span>
+      <span><b>33–37%</b> income replaced</span>
+    </div>
+  </main>
+</div>
+
+<footer>© Dr. Sidra Iqbal · San Antonio, Texas · <a href="https://www.instagram.com/thebalancedcrown/">@thebalancedcrown</a> · <a href="https://stan.store/thebalancedcrown">Stan Store</a><br>Education and storytelling only — not financial, legal, or licensure advice.</footer>
+
+<script>
+{
+const btns=document.querySelectorAll(".filters button"),cards=document.querySelectorAll("#grid .card");
+document.querySelector(".filters").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  btns.forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const f=b.dataset.f;
+  cards.forEach(c=>{c.style.display=(f==="all"||c.dataset.f.split(" ").includes(f))?"":"none"});
+});
+}
+</script>
 </body>
 </html>
