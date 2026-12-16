@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>My Story — Dr. Sidra Iqbal</title>
+<meta name="claude:search" content="A personal story landing page for a dentist and founder: a timeline of restarting across three countries, the receipts behind her numbers, seven steps, two tracks for international dentists and any career, and a 90-day restart program. Dark espresso and gold design with Playfair Display headings. Similar to an about-me or founder story page.">
+<meta name="description" content="Immigrant dentist, single mom, restarter. The real numbers behind going from $0 to two debt-free practices and 2 clinical days a week — and how to find your freedom number in any career.">
+<meta property="og:title" content="I didn't get lucky. I restarted. — Dr. Sidra Iqbal">
+<meta property="og:description" content="The real numbers behind going from $0 to two debt-free practices and 2 clinical days a week.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#1f1a16;
+  --bg-soft:#26201b;
+  --bg-dark:#15110e;
+  --bg-dark-2:#2a241f;
+  --ink:#f3ece2;
+  --ink-2:#d9cdbd;
+  --ink-3:#b9ab9a;
+  --line:#3d342b;
+  --gold:#e8c98f;
+  --gold-bg:#3a3024;
+  --gold-soft:#2f281d;
+  --teal:#e8c98f;
+  --teal-light:#322a22;
+  --card:#2a241f;
+  --sun:#fde08a;
+  --sun-ink:#2a1f0c;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal)}
+button,[role="button"],summary{min-height:44px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px;margin:0 auto;padding:0 20px}
+
+/* HERO */
+.hero{padding:56px 0 0}
+.hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg-soft)}
+.pill.gold{background:var(--gold-bg);border-color:#4a3e2a;color:var(--gold)}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-.02em;font-weight:600;margin:0 0 18px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero h1 .underline{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:5px;text-underline-offset:6px}
+.hero-lede{font-size:clamp(18px,2.4vw,22px);line-height:1.5;color:var(--ink-2);max-width:680px;margin:0 0 8px}
+.hero-lede strong{color:var(--ink)}
+.hero-byline{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:20px;font-weight:700;flex-shrink:0}
+.byline-text{font-size:14px;line-height:1.4}
+.byline-text strong{display:block;font-size:15px}
+.byline-text span{color:var(--ink-3)}
+.hero-nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.hero-nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:999px;background:var(--card)}
+.hero-nav a:hover{border-color:var(--gold)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:28px 0}
+@media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card);padding:20px 18px}
+.stat b{font-family:"Playfair Display",serif;font-size:32px;line-height:1;display:block;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--ink-2);line-height:1.4;display:block;margin-top:6px}
+.stat.highlight{background:var(--bg-dark);color:var(--ink)}
+.stat.highlight span{color:var(--ink-3)}
+.stat.highlight b{color:#fde08a}
+
+/* SECTIONS */
+section{padding:52px 0}
+section.soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.dark{background:var(--bg-dark);color:#f3ece2}
+section.dark .kicker{color:#fde08a}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:600}
+h2 em{font-weight:500;font-style:italic;color:var(--gold)}
+h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+.lede{font-size:17px;color:var(--ink-2);max-width:680px;margin:0 0 24px}
+section.dark .lede{color:#d9cdbd}
+p{margin:0 0 14px}
+.two-col{display:grid;gap:28px}
+@media(min-width:820px){.two-col{grid-template-columns:1.15fr .85fr}}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 22px 40px}
+.timeline li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);z-index:1}
+.timeline li strong{display:block;font-size:16px}
+.timeline li span{font-size:15px;color:var(--ink-2)}
+.callout{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px}
+.callout.goldbox{background:var(--gold-soft);border-color:#4a3e2a}
+.callout p:last-child{margin-bottom:0}
+.quote{font-family:"Playfair Display",serif;font-size:24px;line-height:1.3;font-style:italic;margin:0}
+.quote-small{font-size:14px;color:var(--ink-3);margin-top:10px}
+
+/* Proof table */
+.proof{display:grid;gap:12px}
+.proof-row{display:grid;grid-template-columns:1fr;gap:2px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+@media(min-width:640px){.proof-row{grid-template-columns:180px 1fr;gap:16px;align-items:start}}
+.proof-row dt{font-weight:700;font-size:14px}
+.proof-row dd{margin:0;font-size:15px;color:var(--ink-2)}
+.proof-row dd strong{color:var(--ink)}
+
+/* Steps */
+.steps{display:grid;gap:14px}
+@media(min-width:700px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step-num{font-family:"Playfair Display",serif;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.step p{font-size:15px;color:var(--ink-2);margin:0}
+
+/* Tracks */
+.track-switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.track-btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px;border-radius:999px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:48px}
+.track-btn[aria-selected="true"]{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.track-panel{display:none}
+.track-panel.active{display:block}
+.track-grid{display:grid;gap:16px}
+@media(min-width:820px){.track-grid{grid-template-columns:1fr 1fr}}
+.track-card{border-radius:18px;padding:24px;border:1px solid var(--line);background:var(--card)}
+.track-card.darkcard{background:var(--bg-dark);color:#fff;border-color:var(--bg-dark)}
+.track-card.darkcard p,.track-card.darkcard li{color:#d9cdbd}
+.track-card h3{font-family:"Playfair Display",serif;font-size:24px}
+.track-card ul{margin:10px 0 0;padding-left:18px}
+.track-card li{margin-bottom:8px;font-size:15px;color:var(--ink-2)}
+.track-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.track-label.gold{color:var(--gold)}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line)}
+.darkcard .badge{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+
+/* Compare */
+.compare{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.compare-row{display:grid;grid-template-columns:1fr}
+@media(min-width:700px){.compare-row{grid-template-columns:1fr 1fr}}
+.compare-row + .compare-row{border-top:1px solid var(--line)}
+.compare-cell{padding:16px 18px;font-size:15px}
+.compare-cell:first-child{color:var(--ink-3);background:var(--bg-soft)}
+.compare-cell:last-child{font-weight:600}
+.compare-head{background:var(--bg-dark);color:var(--gold)}
+.compare-head .compare-cell{background:transparent;color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.compare-head .compare-cell:first-child{color:#b9ab9a}
+
+/* Help grid */
+.help-grid{display:grid;gap:14px}
+@media(min-width:760px){.help-grid{grid-template-columns:repeat(3,1fr)}}
+.help-card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.help-card p{font-size:15px;color:var(--ink-2);margin:0}
+
+/* 90 day box */
+.ninety{border-radius:20px;background:var(--bg-dark);color:#fff;padding:28px}
+.ninety h3{font-family:"Playfair Display",serif;font-size:28px;color:#fff}
+.ninety p{color:#d9cdbd}
+.fem{display:grid;gap:10px;margin:18px 0}
+@media(min-width:640px){.fem{grid-template-columns:repeat(3,1fr)}}
+.fem div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+.fem b{display:block;margin-bottom:4px}
+.fem span{font-size:14px;color:#d9cdbd;line-height:1.45;display:block}
+.checklist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.checklist li::before{content:"✓";width:22px;height:22px;flex-shrink:0;border-radius:50%;background:#fde08a;color:#2a1f0c;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+
+/* Footer CTA */
+.cta{ text-align:center;padding:20px 0 8px}
+.cta h2{max-width:640px;margin-left:auto;margin-right:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--ink)}
+.btn.primary{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.btn.secondary{border-color:var(--gold)}
+.btn.secondary{background:transparent;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:40px}
+footer p{font-size:13px;color:var(--ink-3);text-align:center;max-width:640px;margin:0 auto}
+.notice{font-size:13px;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink-2)}
+
+</style>
+</head>
+<body>
+<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700"><b style="color:var(--gold);font-family:'Playfair Display',serif">♛ The Balanced Crown</b><a href="index.html" style="text-decoration:none;color:var(--ink-3)">Home</a><a href="story.html" aria-current="page" style="text-decoration:none;color:var(--gold)">My Story</a><a href="freedom-map.html" style="text-decoration:none;color:var(--ink-3)">Freedom Map</a></nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div style="color:var(--gold);font-size:22px;margin-bottom:10px">♛</div>
+    <div class="hero-top">
+      <span class="pill gold">Not fluff. Numbers included.</span>
+      <span class="pill">For dentists — and any career field</span>
+      <span class="pill">15 years in dentistry — since 2011 · practiced in 3 countries</span>
+      <span class="pill">Now studying leadership &amp; business at Harvard — graduating 2027</span>
+    </div>
+    <h1>I didn't get lucky.<br>I <em>restarted</em> —<br>more times than<br>I can <span class="underline">count.</span></h1>
+    <p class="hero-lede">I'm an immigrant dentist who arrived with <strong>no money, no family, no parents, no husband, no status</strong> to lean on. Six years ago, in the middle of the pandemic, I was going through a divorce and a custody battle — left in the streets by my ex, a single mom. I did dental school <strong>again</strong> in a new country, paid off <strong>$1 million in debt in less than 3 years — my student loan and both practices</strong>, and manifested my way to a life where I work <strong>2 clinical days instead of 6</strong>. Now: a thriving marriage, 3 kids, 2 debt-free dental practices — both built by me from zero patients — 3 commercial buildings, and my 3rd and 4th office on the way. I'm changing the trajectory — from being a dentist to a builder. This page is exactly how — so you can see what's real, and what's possible for you.</p>
+    <div class="callout goldbox" style="margin-top:18px;max-width:680px">
+      <p style="margin:0"><strong>Not only for dentists.</strong> My story is dentistry — the math isn't. The Career Track, your freedom number, the Freedom Map calculators, the Restart Worksheet, and the 90-Day Restart work in <strong>any career field</strong>. If your job is eating the life it was supposed to fund, this page is for you too.</p>
+    </div>
+    <div class="hero-byline">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div class="byline-text">
+        <strong>Dr. Sidra Iqbal</strong>
+        <span>Dentist · Mom of 3 · Practice owner · @thebalancedcrown</span>
+      </div>
+    </div>
+    <nav class="hero-nav" aria-label="On this page">
+      <a href="#story">My story</a>
+      <a href="#how">How I did it</a>
+      <a href="#tracks">The two tracks</a>
+      <a href="#help">How I can help</a>
+      <a href="#different">How it's different</a>
+      <a href="#restart">90-Day Restart</a>
+    </nav>
+
+    <div class="stats" aria-label="Key facts">
+      <div class="stat"><b>$0</b><span>What I arrived with. No money, no family, no parents, no husband. No step up. First in my family here.</span></div>
+      <div class="stat"><b>3 degrees</b><span>In 3 countries — BDS in India, MHA in Canada, DDS in the USA. I didn't do dentistry once — I did it again. Now studying leadership and business at Harvard, graduating in 2027.</span></div>
+      <div class="stat highlight"><b>$1M</b><span>Debt paid off in less than 3 years — student loan and both practices. Now: $0 student loan, 2 practices debt-free.</span></div>
+      <div class="stat"><b>8 schools</b><span>Interviewed in my first U.S. cycle. Multiple acceptances.</span></div>
+      <div class="stat"><b>6 → 2 days</b><span>From 6 days — up till 2 a.m. on my hustle after the kids were in bed — to 2 days a week. Built my first practice from zero patients as a single mom.</span></div>
+      <div class="stat"><b>33–37%</b><span>Of my clinical income replaced in 2026 — varies by month. Tracked, not guessed.</span></div>
+    </div>
+  </header>
+</div>
+
+<!-- MY STORY -->
+<section id="story">
+  <div class="narrow">
+    <p class="kicker">01 — My story</p>
+    <h2>I reject <em>"lucky."</em><br>I fought through hell to get here.</h2>
+    <p class="lede">If you only see the thriving marriage, the 3 kids, the practices, the buildings, and the 2-day week, you miss the whole story. Six years ago, in the middle of the pandemic, I was going through a divorce and a custody battle — left in the streets by my ex, a single mom. This is the part people don't put on a sales page — I'm putting it here on purpose. The hardships taught me a lot.</p>
+  </div>
+  <div class="wrap">
+    <div class="two-col">
+      <ol class="timeline">
+        <li><strong>Age 16 — moved out of home in India</strong><span>In India, that's not common. I learned early how to stand on my own.</span></li>
+        <li><strong>2005–2010 — dental school in India</strong><span>Started dental school in India in 2005, graduated in 2010. Then I worked for clinical experience in India — mission trips and rural service included.</span></li>
+        <li><strong>Visa rejected in the USA — twice</strong><span>So I went another way. Each rejection could have ended the plan. It didn't.</span></li>
+        <li><strong>2014–2016 — MHA in Canada</strong><span>My master's — an MHA — in Canada. During this time I took NBDE Part 1, worked at Denny's, worked as a dental assistant, did observership and clinical assistantship in Canada, took NBDE Part 2, applied to school — and got accepted in 2016, before I even graduated from my master's. I left no stone unturned to get into dental school in the USA.</span></li>
+        <li><strong>2016–2018 — Loma Linda</strong><span>Dental school again, in the U.S. I wasn't the smartest and the brightest in my dental school — I got in, and through, on what I did beyond scores.</span></li>
+        <li><strong>2017 — married for the first time</strong><span>What nobody knew: I was carrying the financial load, a pregnancy that was not part of the plan, and a breaking, abusive marriage — which I kept hidden even from my own parents, let alone friends.</span></li>
+        <li><strong>March 2018 — board exam at 40 weeks pregnant, baby 2 days apart</strong><span>I took my board licensing exam at 40 weeks. Everyone asked me to give up the exam. I still went back to school every single day pretending things were normal — one more day. No one knew what I was going through. I passed boards first try. I treated my patients bent to the side, as my baby was 8 lbs and I am 5'2 — I could not sit in the 12 o'clock position, as there was not enough space from the patient's head to my torso. I did it anyway. My first baby was born in March 2018, exactly 2 days apart from the board exam — I literally packed my bags and went straight to the hospital to deliver.</span></li>
+        <li><strong>First job — remote, with a bonus to move</strong><span>I got a job remotely, with a bonus to move, because I didn't have financial help to move. And I worked 6 days a week.</span></li>
+        <li><strong>2020 — divorce and custody battle, mid-pandemic</strong><span>I separated, gave it more chances, and finally chose divorce. Was I scared? Yes — single mom, no family, 6-day work week — it seemed impossible. COVID happened in 2020: I was a single mom, separated, and filed for divorce in the middle of the pandemic — it dragged, and it turned into a custody battle. I was with him in Atlanta when, mid-pandemic, he left me on the streets with my daughter. I was homeless. That's why I don't do fluff about "mindset" without math.</span></li>
+        <li><strong>2020 — San Antonio, with a bag and a baby</strong><span>Before that I was in Wichita Falls. Being left on the streets is what moved me to San Antonio — randomly, with no plan. I arrived with a bag and a baby, and started over again.</span></li>
+        <li><strong>Built my first practice from zero patients — as a single mom</strong><span>I bought an existing build-out on a loan, as a single mom. It came with Medicaid patients, and I didn't accept Medicaid from day 1 — so essentially I bought the walls and equipment, and built my patient base from zero. That is where everything you see now started. Not a victim to circumstance. Not a martyr to my trauma. My mind, my resiliency, and my way to manifestation.</span></li>
+        <li><strong>Now — 2 days a week, and still adding</strong><span>Now I work 2 days a week, which is a big deal from 6 days — when I worked 6 days, I was also up at night till 2 a.m., after putting the kids to bed, to work on my hustle. My goal was to replace my income and cut clinicals, and I achieved it. I manifested my way into it. And I'm changing the trajectory — from being a dentist to a builder: from drill to hammer, dentistry to GC. Now I'm studying leadership and business at Harvard — graduating in 2027.</span></li>
+      </ol>
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="callout goldbox">
+          <p class="quote">"It didn't determine me."</p>
+          <p class="quote-small">On a prior abusive marriage — and on everything that was supposed to stop me. I built my practices, my home, and my commercial property alone. </p>
+        </div>
+        <div class="callout">
+          <h3>Now — the thriving version</h3>
+          <p style="font-size:15px;color:var(--ink-2)">Now my story is a thriving marriage, 3 kids, and 2 dental offices — both built from zero patients. My 3rd and 4th office on the way. Student loan paid off. Both practices debt-free. Commercial real estate cash flowing. Some small flips here and there. Retirement funds. I manifested my way into it — and I can show you the math and the 2 a.m. nights underneath the manifestation.</p>
+          <p style="font-size:15px;color:var(--ink-2)"><strong style="color:var(--ink)">And let me be clear about one thing:</strong> the financial stability is self-built. I made the money choices and the decisions myself, as a single mom — my practices, my home, my commercial property. My husband joined the journey in 2022, and he is God-sent. I would not be where I am without his support — and that kind of emotional support can't be bought with money. But if anyone thinks I'm financially stable because of him, that's wrong. A right partner's role isn't to fund you. It's to support the crazy 2 a.m. ideas and not hold you back.</p>
+          <p style="font-size:15px;color:var(--ink-2);margin:0">From drill to hammer — changing the trajectory from being a dentist to a builder. I'm acting as my own general contractor on my own building.</p>
+        </div>
+        <div class="callout">
+          <h3>The part closest to my heart</h3>
+          <p style="font-size:15px;color:var(--ink-2)">I myself was on the verge of giving up on life and pregnancy — but I didn't. When we're struggling, we often push our feelings down. We try to act normal and push through one more day. At that time I was growing a human who was going to depend on me, and I had no time to explore or understand my feelings. All I knew was that I had to make it — failing was not an option. Years later, when I was financially secure, I lost a friend (not in dentistry), and it made me realize how many people go through this. From the outside, their lives look good and rosy. Inside, they're fighting a battle no one knows about or sees.</p>
+          <p style="font-size:15px;color:var(--ink-2)">I also lost two close, successful dentist friends to suicide. I believe never understanding financial, emotional, and mental health had much to do with it — and no amount of clinical CE teaches that. I know: I've done 1,000 hours of CE. That loss led me to create the <strong style="color:var(--ink)">"Dentistry Is Evolving"</strong> workshop — for navigating FEM: Financial, Emotional, Mental freedom. And for almost 5 years, I spent 1 month a year doing dental missions in remote India, where one meal a day and clean water are luxuries, let alone dentistry. Perspective is not a slogan for me.</p>
+        </div>
+        <div class="notice">Everything on this page is from my actual record. If a number is here, I lived it and I can show the math behind it. If it's not verified, it's not on this page.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="soft" id="proof">
+  <div class="narrow">
+    <p class="kicker">02 — The receipts</p>
+    <h2>Not fluff means <em>numbers.</em></h2>
+    <p class="lede">Most "how I did it" pages stay vague so you can't check them. Mine won't. Here are the scores, dates, and dollars — exactly as they happened.</p>
+  </div>
+  <div class="wrap">
+    <dl class="proof">
+      <div class="proof-row"><dt>The full path</dt><dd><strong>2005</strong> started dental school in India · <strong>2010</strong> graduated · clinical experience, mission trips, and rural service in India · <strong>visa rejected in the USA twice</strong> · <strong>2014–2016 MHA in Canada</strong> — board exams, Denny's, dental assistant, observership, clinical assistantship · accepted to U.S. dental school in <strong>2016, before I graduated from my master's</strong> · <strong>Loma Linda 2016–2018</strong> · married first time <strong>2017</strong> · first baby and board exam <strong>March 2018, exactly 2 days apart</strong> · divorce and custody battle <strong>mid-pandemic, 2020</strong>. I left no stone unturned.</dd></div>
+      <div class="proof-row"><dt>Getting into U.S. dentistry</dt><dd><strong>NBDE Part 1: 76% · GPA: 3.5 · Part 2: pass/fail (passed)</strong> — not perfect scores, and I wasn't the smartest and the brightest in my dental school. I interviewed at <strong>8 schools</strong> and got <strong>multiple acceptances in my first cycle</strong> on what I did beyond scores. Graduated <strong>2018</strong>.</dd></div>
+      <div class="proof-row"><dt>The board exam</dt><dd>Took my board licensing exam at <strong>40 weeks pregnant</strong> — everyone asked me to give it up. Treated patients <strong>bent to the side</strong>: baby was 8 lbs, I'm 5'2, and there was no room to sit in the 12 o'clock position. <strong>Passed first try.</strong></dd></div>
+      <div class="proof-row"><dt>Experience &amp; education</dt><dd>Practicing since <strong>2011 — 15 years total, in 3 countries</strong> (8 of them in the U.S. from 2018). Three degrees in three countries: <strong>BDS in India, MHA in Canada, DDS in the USA</strong>. Now studying <strong>leadership and business at Harvard — graduating in 2027</strong>.</dd></div>
+      <div class="proof-row"><dt>The debt</dt><dd><strong>$1 million in debt paid off in less than 3 years</strong> — my student loan and both of my practices. Today: <strong>zero student loan, zero practice loan</strong>. Both of my dental practices are paid off, commercial real estate is <strong>cash flowing</strong>, with some small flips here and there and retirement funds building. My only debt is on my real estate.</dd></div>
+      <div class="proof-row"><dt>The rebuild — 6 years</dt><dd>Six years ago, mid-pandemic, I was going through a divorce and a custody battle — left in the streets by my ex, a single mom with no family here. I <strong>built my first practice from zero patients as a single mom</strong> — and built up both practices, along with my home and income beyond the chair. Now: a <strong>thriving marriage, 3 kids, 2 dental offices, and my 3rd and 4th office on the way</strong> — changing the trajectory from being a dentist to a builder. Not by making endless money. By <strong>managing money</strong> — and manifesting, with the work underneath it.</dd></div>
+      <div class="proof-row"><dt>The time</dt><dd>Went from <strong>6 clinical days to 2</strong>. When I worked 6 days, I was up <strong>till 2 a.m.</strong> after putting the kids to bed, working on my hustle — my goal was to replace my income and cut clinicals, and I achieved it. That 2-day freedom is self-built — not husband-funded.</dd></div>
+      <div class="proof-row"><dt>Replacing the 9–5 — your freedom number</dt><dd>In 2026 I have replaced <strong>33–37% of my clinical income</strong>, varying by month. I'm walking it step by step in the open — starting from where I actually am, not from zero and not from "done." That percentage is your <strong>freedom number</strong> — and it works the same in any career field, not just dentistry.</dd></div>
+      <div class="proof-row"><dt>The building</dt><dd>I outgrew leased space and <strong>refused an $800,000 build-out on a property I didn't own</strong>. Instead I bought my own commercial building — a scratch build-out for my practice and other healthcare tenants — and I'm acting as my <strong>own general contractor</strong>, first time, on the build-out.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- HOW I DID IT -->
+<section id="how">
+  <div class="narrow">
+    <p class="kicker">03 — How I did it / What I did</p>
+    <h2>No magic. <em>Simple steps,</em> done for years.</h2>
+    <p class="lede">People ask for the secret. There isn't one. There is a sequence — and I did it while divorced, single-parenting, working 6-day weeks, and staying up till 2 a.m. on my hustle after the kids were in bed. Mind, resiliency, and my way to manifestation — with the work underneath it. Here it is, in order.</p>
+  </div>
+  <div class="wrap">
+    <div class="steps">
+      <article class="step"><div class="step-num">Step 1</div><h3>I got brutally clear on the money</h3><p>Every account has a job. I learned where every dollar was going before I tried to earn one more dollar. The Freedom Map calculators I share now are the same math I used on myself first — and your freedom number doesn't care what field you're in.</p></article>
+      <article class="step"><div class="step-num">Step 2</div><h3>I attacked the debt like a deadline</h3><p>$1 million in debt — my student loan and both practices — paid off in less than 3 years. Not because I made endless money, but because I managed it on purpose, month after month, while building everything else at the same time.</p></article>
+      <article class="step"><div class="step-num">Step 3</div><h3>I bought empty build-outs — and built the patients from zero</h3><p>I didn't buy a ready-made practice with patients. I bought my first office's build-out on a loan — I took the risk as a single mom. It came with Medicaid patients, and I didn't accept Medicaid from day 1, so essentially I bought the build-out and built my patient base from zero. I paid the practice off in 2 years and worked 6 days a week to build it up. Once that was established, I bought the 2nd and 3rd — both in cash, and both build-outs only, no patients. I flipped the 3rd and sold it at a profit in 2024, because I was pregnant, and I had a complicated pregnancy after 2 miscarriages. Now two practices, both paid off. Ownership changed the equation: I wasn't just trading hours for production anymore — I was building assets that could carry weight for me.</p></article>
+      <article class="step"><div class="step-num">Step 4</div><h3>Restarting again — dentistry to builder</h3><p>During this time I also bought commercial properties — two, at $2M each with 25% down — cash flowing. An $800K build-out on someone else's property made no sense. Then I decided to restart — from dentist to builder. I bought a commercial property for $1.8M — appraised at $3.5M — with $0 down — a commercial loan, not SBA. It's a true scratch build-out — for my own practice and for other healthcare tenants. So I became my own general contractor — everyone builds an office, almost nobody GCs it themselves. I am. My dream was always to be in real estate, and I am again manifesting my way to it. Now I am changing my trajectory — moving and building a business where I own the property. Now, in 2026, my 3rd and 4th office are on the way.</p></article>
+      <article class="step"><div class="step-num">Step 5</div><h3>I built income beyond the chair — till 2 a.m.</h3><p>When I worked 6 days, I was up at night till 2 a.m., after putting the kids to bed, to work on my hustle. My goal was to replace my income and cut clinicals — and I achieved it. Content, mentoring, brand work, commercial real estate cash flowing, some small flips here and there, retirement funds, and building CE Connex — my 5-to-9 replacing my 9-to-5, piece by piece. That's how 33–37% got replaced in 2026. Not overnight. Tracked monthly.</p></article>
+      <article class="step"><div class="step-num">Step 6</div><h3>I protected the human, not just the income</h3><p>FEM — financial, emotional, mental. Sleep, boundaries, saying no, building a life the career fits inside. Because burnout doesn't wait until you're successful. It hits successful people hardest — dentists, and everyone in every other high-pressure career too.</p></article>
+      <article class="step"><div class="step-num">Step 7</div><h3>Once I had some stability, I started delegating</h3><p>Once I was able to have some stability, I started delegating tasks — lower $ value first, one step at a time. I didn't hand everything off at once. I let go of the smallest things first, proved the system could hold, then let go of a little more.</p></article>
+    </div>
+    <div class="callout" style="margin-top:16px">
+      <h3>The sentence underneath all of it</h3>
+      <p style="font-size:16px;color:var(--ink-2);margin:0">A perfect life would have been faster. I believe that. I went 6 → 2 days <em>without</em> one — divorced, single mom, starting from $0. If it required perfect conditions, it wouldn't be worth teaching. It didn't, so it is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TWO TRACKS -->
+<section class="soft" id="tracks">
+  <div class="narrow">
+    <p class="kicker">04 — Two different tracks</p>
+    <h2>Where you start decides <em>what you need.</em></h2>
+    <p class="lede">An international dentist trying to get licensed in the U.S. does not need freedom advice yet. A burned-out professional does not need exam advice. So I don't sell one road to everyone. There are two tracks — and only one of them is dentistry-specific. <strong style="color:var(--ink)">Track 2, the Career Track, is for any career field.</strong> Find yours.</p>
+  </div>
+  <div class="wrap">
+    <div class="track-switch" role="tablist" aria-label="Choose your track">
+      <button class="track-btn" role="tab" aria-selected="true" data-track="track1" id="btn-track1">Track 1 — International → USA / Canada</button>
+      <button class="track-btn" role="tab" aria-selected="false" data-track="track2" id="btn-track2">Track 2 — Career Track → Freedom (any field)</button>
+    </div>
+
+    <div class="track-panel active" id="track1" role="tabpanel" aria-labelledby="btn-track1">
+      <div class="track-grid">
+        <article class="track-card darkcard">
+          <div class="track-label" style="color:#fde08a">Track 1</div>
+          <h3>International Dentist →<br>USA / Canada Dentist</h3>
+          <p>The licensure maze — mapped by someone who walked it with a 76% and a 3.5 GPA and still got multiple acceptances in her first cycle.</p>
+          <div class="badge-row"><span class="badge">For: dentists trained outside the U.S. / Canada</span><span class="badge">Goal: licensed &amp; practicing</span></div>
+        </article>
+        <article class="track-card">
+          <h3>What's inside this track</h3>
+          <ul>
+            <li><strong>Every pathway, side by side:</strong> direct DDS advanced-standing programs, master's bridges, AEGD / GPR residencies, and specialty routes — so you pick on fit and cost, not rumors. My own bridge was a Canada MHA (2014–2016) after my USA visa was rejected twice — during it I took my board exams, worked at Denny's and as a dental assistant, and did observership and clinical assistantship until a U.S. school accepted me in 2016.</li>
+            <li><strong>Exams, honestly:</strong> what the NBDE / INBDE path actually demands, and how to build an application that is stronger than a score.</li>
+            <li><strong>LORs &amp; application story:</strong> who to ask, what a strong letter actually says, and how to present experience from home as an asset — because that's how I got 8 interviews.</li>
+            <li><strong>The 90-day countdown:</strong> what to do in what order when you're applying — documents, deadlines, and the mistakes that cost people a full cycle.</li>
+            <li><strong>Money reality:</strong> what the U.S. route costs, how the loan works, and how I paid off $1M in debt in less than 3 years — so you plan for the debt before it plans for you.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--ink-3);margin-top:14px">This is the "International Dentist Track" — the guide, the pathways, and mentoring for international dentists moving toward ownership, not just licensure.</p>
+        </article>
+      </div>
+      <div style="margin-top:20px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px">
+        <p style="font-weight:700;font-size:16px;margin:0 0 6px">Ready to start Track 1?</p>
+        <p style="font-size:15px;color:var(--ink-2);margin:0 0 16px">Get the guide and join the waitlist on my Stan Store.</p>
+        <a href="https://stan.store/thebalancedcrown" target="_blank" rel="noopener noreferrer" class="btn primary" style="text-decoration:none">International Dentist Track — Get the Guide →</a>
+      </div>
+    </div>
+
+    <div class="track-panel" id="track2" role="tabpanel" aria-labelledby="btn-track2">
+      <div class="track-grid">
+        <article class="track-card darkcard">
+          <div class="track-label" style="color:#fde08a">Track 2 — The Career Track</div>
+          <h3>Any Career →<br>Freedom</h3>
+          <p>I built this as a dentist, and dentists are welcome here. But this track is <strong style="color:#fff">not dentists only</strong> — it works for any career field. You're already working. You're already earning. The problem isn't skill — it's that the career is eating the life it was supposed to fund. This track is how burnout doesn't get the final say.</p>
+          <div class="badge-row"><span class="badge">For: dentists &amp; professionals in any career field</span><span class="badge">Goal: FEM freedom + a career you enjoy</span></div>
+        </article>
+        <article class="track-card">
+          <h3>What's inside this track</h3>
+          <ul>
+            <li><strong>Financial freedom:</strong> know your freedom number, kill the wrong debt first, and build income that isn't only your main job — the same steps that took me 6 → 2 days.</li>
+            <li><strong>Emotional freedom:</strong> boundaries with clients, patients, your team, family, and yourself. A career that respects the person living it.</li>
+            <li><strong>Mental freedom:</strong> sleep, stress, and the racing mind at 2 a.m. — the part of the job nobody trained you for, and the part that decides how long you last.</li>
+            <li><strong>Replace, don't just reduce:</strong> cut days in your main job by <em>replacing</em> income (my 33–37% in 2026 is the live example), not by earning less and calling it balance.</li>
+            <li><strong>Enjoy the career again:</strong> the goal was never to escape your career at any cost. It's to build a version of it you don't need to recover from.</li>
+          </ul>
+          <p style="font-size:14px;color:var(--ink-3);margin-top:14px">Delivered through the Freedom Map calculators, the Restart Worksheet, and the 90-Day Restart below — all of them built to work with any income, in any field.</p>
+        </article>
+      </div>
+      <div style="margin-top:20px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px">
+        <p style="font-weight:700;font-size:16px;margin:0 0 6px">Ready to start Track 2?</p>
+        <p style="font-size:15px;color:var(--ink-2);margin:0 0 16px">Run your numbers free and join the 90-Day Restart waitlist.</p>
+        <a href="freedom-map.html" class="btn primary" style="text-decoration:none">Career Track — Find My Freedom Number →</a>
+        </div>
+    </div>
+
+    <div class="notice" style="margin-top:16px">Not sure which track is yours? If you're a dentist trained outside the U.S. / Canada and you don't have your license yet, you're Track 1 — start there. Everyone else is Track 2: licensed dentists, yes — and doctors, lawyers, engineers, teachers, business owners, anyone in any career field who wants their freedom number and a way to reach it. Some dentists do Track 1, then Track 2. I did. That's the whole point of building both.</div>
+  </div>
+</section>
+
+<!-- HOW I CAN HELP -->
+<section id="help">
+  <div class="narrow">
+    <p class="kicker">05 — How I can help</p>
+    <h2>Help that matches <em>where you are.</em></h2>
+    <p class="lede">This isn't just for dentistry. My story started there — but these are built for anyone in healthcare, or anyone in a career which is consuming their life.</p>
+    </div>
+  <div class="wrap">
+    <div class="help-grid">
+      <article class="help-card"><h3>🧭 Freedom Calculator — free</h3><p>Anyone can use this — dentistry, healthcare, any career field. Run your numbers free: what percentage of your income you've replaced, what your freedom number is, and what it would take to cut a day. Your numbers first — advice second. That's the order I used. <a href="freedom-map.html#numbers" style="font-weight:700">Run my numbers — free →</a></p></article>
+      <article class="help-card"><h3>📄 The Restart Worksheet — free</h3><p>Anyone can use this too. My story + the simple steps + the restart math on one page. It works for healthcare and for any career, not just dentistry. Do your numbers, write your percentage down. A start is the whole game.</p></article>
+      <article class="help-card"><h3>🎤 "Dentistry / Healthcare Is Evolving" workshop</h3><p>The FEM workshop born from losing two friends: how to navigate financial, emotional, and mental health before the career costs you more than money. It's about creating FEM — financial, emotional, and mental freedom — and creating your space, with boundaries, instead of letting it consume you. Open to dentistry, to healthcare, and to anyone who needs that space.</p></article>
+      <article class="help-card"><h3>🤝 Mentoring — international dentists</h3><p> I've sat in the interview chair at 8 schools and on the other side as an owner. I mentor toward ownership and freedom — not just a license, and not just survival in the system.</p></article>
+      <article class="help-card"><h3>💰 How to make your money work</h3><p>The same managing-money math behind paying off $1M in debt in less than 3 years and building income beyond the chair, so your money starts carrying weight for you instead of you carrying all of it.</p></article>
+      <article class="help-card"><h3>📈 Angel investments &amp; private equity</h3><p>I am also a part of angel investments and private equity.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 90 DAY -->
+<section style="padding-top:0" id="restart">
+  <div class="wrap">
+    <div class="ninety">
+      <p class="kicker" style="color:#fde08a">The 90-Day Restart — 2027</p>
+      <h3>"You won't be the same in 2027."</h3>
+      <p>I'm walking the next 90 days step by step: how I'm replacing my 9-to-5 with my 5-to-9 — starting from 33–37% already replaced in 2026. Not from zero. Not pretending I'm finished. In the open, with the math showing. And it's not dentists only — whatever your career field, if you have a freedom number to chase, you belong in this.</p>
+      <div class="fem">
+        <div><b>💰 One financial thing</b><span>Learned, then actually done — together, that week. Not homework you'll "get to."</span></div>
+        <div><b>🧠 One mental thing</b><span>Sleep, stress, focus — the operating system everything else runs on.</span></div>
+        <div><b>❤️ One emotional thing</b><span>Boundaries, energy, the people stuff most careers pretend isn't part of the job.</span></div>
+      </div>
+      <ul class="checklist">
+        <li><span><strong>13 weekly interactive guides</strong> — one per week for 90 days. You work <em>inside</em> each guide, you don't just watch it.</span></li>
+        <li><span><strong>No live sessions.</strong> Your schedule is already impossible — this is built to fit a real working week in any field, not add another appointment to it.</span></li>
+        <li><span><strong>Group accountability is the product.</strong> Anyone can watch a video alone. Nobody wants to be the one who didn't do the thing when the group checks in.</span></li>
+        <li><span><strong>High-income earner honesty:</strong> replacing a professional income — a dentist's, a doctor's, a lawyer's, an engineer's, any field's — is a large amount, not an easy one. We say that out loud and do the real math anyway.</span></li>
+      </ul>
+      <p style="margin-top:18px;font-size:14px">Free doors in: the Freedom Map calculators and the Restart Worksheet both put you on the Restart waitlist — first access when doors open.</p>
+      <p style="margin:0"><a href="https://stan.store/thebalancedcrown" target="_blank" rel="noopener noreferrer" class="btn" style="background:#fde08a;color:#2a1f0c;border-color:#fde08a;text-decoration:none">Join the 90-Day Restart waitlist →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENT -->
+<section class="soft" id="different">
+  <div class="narrow">
+    <p class="kicker">06 — How it's different</p>
+    <h2>Different from <em>everything</em> out there — here's how.</h2>
+    <p class="lede">You've seen the courses. So have I — I've done 1,000 hours of CE. This is built to be the opposite of what didn't work.</p>
+  </div>
+  <div class="wrap">
+    <div class="compare" role="table" aria-label="How this is different">
+      <div class="compare-row compare-head"><div class="compare-cell">Everything out there</div><div class="compare-cell">Here</div></div>
+      <div class="compare-row"><div class="compare-cell">A guru who was handed a head start</div><div class="compare-cell">Started from $0. Six years ago, mid-pandemic: divorce, custody battle, single mom, homeless — now a thriving marriage, 3 kids, 2 offices, 3rd and 4th office on the way — changing the trajectory from dentist to builder</div></div>
+      <div class="compare-row"><div class="compare-cell">"Perfect scores, perfect path" stories</div><div class="compare-cell">76% + 3.5 GPA → 8 interviews, multiple acceptances, first cycle. I teach what works beyond scores</div></div>
+      <div class="compare-row"><div class="compare-cell">Vague income claims, no numbers</div><div class="compare-cell">$1M in debt paid off in less than 3 years — student loan + both practices, $0 / $0 today, 33–37% replaced — every number on this page</div></div>
+      <div class="compare-row"><div class="compare-cell">Clinical CE only — more techniques, same burnout</div><div class="compare-cell">FEM: financial + emotional + mental, together, every single week</div></div>
+      <div class="compare-row"><div class="compare-cell">Watch videos alone, quietly quit</div><div class="compare-cell">13 interactive guides + a group that checks in — accountability is built in, live sessions are not required</div></div>
+      <div class="compare-row"><div class="compare-cell">One generic road for every dentist</div><div class="compare-cell">Two tracks: licensure for international dentists, and the Career Track — freedom for dentists and professionals in any field. You only walk yours</div></div>
+      <div class="compare-row"><div class="compare-cell">Made for one profession only</div><div class="compare-cell">My story is dentistry. The Career Track, freedom number, calculators, worksheet, and Restart are built for any career field</div></div>
+      <div class="compare-row"><div class="compare-cell">"Quit dentistry" or "hustle harder"</div><div class="compare-cell">Enjoy the career again at 2 days a week — replace income, don't just endure or escape</div></div>
+      <div class="compare-row"><div class="compare-cell">Theory from someone who read about it</div><div class="compare-cell">A practicing owner, acting as her own GC on her own building, doing missions in remote India — still in it</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section>
+  <div class="narrow cta">
+    <p class="kicker" style="text-align:center">Start where you are</p>
+    <h2>Your restart doesn't need perfect conditions. <em>Mine didn't have them.</em></h2>
+    <p class="lede" style="margin-left:auto;margin-right:auto;text-align:center">Run your numbers. Read the worksheet. Pick your track. Write your percentage down — a start is the whole game.</p>
+    <p style="font-size:15px;color:var(--ink-2)">Follow the 90 days as I live them: <strong><a href="https://www.instagram.com/thebalancedcrown/" target="_blank" rel="noopener noreferrer" style="color:inherit">@thebalancedcrown</a></strong> on Instagram — close to 1 million views a month, because dentists — and people in every other career field — are hungry for the real version of this story. Now you have it in one place.</p>
+    <div class="btns">
+      <a class="btn primary" href="#tracks">Find my track</a>
+      <a class="btn secondary" href="#proof">Re-read the numbers</a>
+    </div>
+    <p style="font-size:14px;color:var(--ink-3);margin-top:18px">We — the women, the immigrants, the restarters in every career — we don't need more fluff. We need each other's real maps. This is mine. — Sidra</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <p>Dr. Sidra Iqbal · Dental school India 2005–2010 · MHA Canada 2014–2016 · Loma Linda 2016–2018 · Practicing since 2011 · 15 years in 3 countries · 3 degrees in 3 countries — BDS India · MHA Canada · DDS USA<br>Owner of two debt-free practices · Now studying leadership and business at Harvard, graduating in 2027 · San Antonio, Texas · @thebalancedcrown<br><br>This page shares my personal story and education only. It is not financial, legal, or licensure advice — pathways and requirements change; always verify with the schools, boards, and advisors for your own case.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.track-btn');
+  var panels = document.querySelectorAll('.track-panel');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.setAttribute('aria-selected','false'); });
+      panels.forEach(function(p){ p.classList.remove('active'); });
+      btn.setAttribute('aria-selected','true');
+      var target = document.getElementById(btn.getAttribute('data-track'));
+      if(target) target.classList.add('active');
+    });
+  });
+  // If URL hash points to track2, open it
+  if(window.location.hash === '#track2'){
+    document.getElementById('btn-track2').click();
+  }
+})();
+</script>
+</body>
+</html>
