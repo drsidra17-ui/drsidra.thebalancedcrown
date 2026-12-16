@@ -43,6 +43,40 @@ h1 em{color:var(--gold);font-weight:500}
 .facts b{color:var(--gold)}
 .shop{margin-top:40px;color:var(--mute);font-size:15px}
 .shop a{color:var(--gold);font-weight:700}
+.start{max-width:680px;margin:44px auto 0;background:var(--card);border:1px solid var(--gold);border-radius:22px;padding:26px 24px}
+.start h2{font-size:clamp(26px,4.5vw,34px);margin:6px 0 8px}
+.start p{color:#d9cdbd;margin:0 0 18px}
+.k{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.go.solid{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.tracks{display:grid;gap:16px;margin-top:24px;text-align:left}
+@media(min-width:820px){.tracks{grid-template-columns:1fr 1fr;align-items:start}}
+.track{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.track.gold{border-color:#4a3e2a}
+.track h2{font-size:clamp(24px,3.6vw,30px);margin:8px 0 10px}
+.who{color:#d9cdbd;font-size:15px;margin:0 0 16px}
+.who b{color:var(--gold)}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ladder li{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding-top:12px}
+.ladder li:first-child{border-top:0;padding-top:0}
+.ladder .n{flex:none;width:28px;height:28px;border-radius:50%;background:#3a3024;color:var(--gold);display:grid;place-items:center;font:700 13px "DM Sans",sans-serif;margin-top:2px}
+.sh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.sh b{font-size:16px;margin-right:2px}
+.ladder p{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.tag.free{color:#bfe3c9;border-color:#3e5a46}
+.tag.paid{color:var(--sun);border-color:#5a4a26}
+.tag.live{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
+.tag.soon{color:var(--mute);border-style:dashed}
+.sgo{display:inline-block;margin-top:6px;color:var(--gold);font-weight:700;font-size:14px;text-decoration:none}
+.sgo:hover{text-decoration:underline}
+.more{display:inline-block;margin-top:16px;color:var(--mute);font-size:14px}
+.pick{font-size:clamp(28px,5vw,38px);margin:52px 0 6px}
+.pickp{color:var(--mute);margin:0}
+.unsure{color:#d9cdbd;font-size:15px;max-width:620px;margin:18px auto 0}
+.addons{margin:34px auto 0;max-width:680px;border:1px dashed var(--line);border-radius:18px;padding:18px 20px}
+.adds{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;margin-top:10px}
+.adds div{display:flex;gap:8px;align-items:center;font-size:15px}
 footer{border-top:1px solid var(--line);padding:22px 20px 30px;text-align:center;color:#8f8273;font-size:13px}
 footer a{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -57,20 +91,50 @@ footer a{color:var(--gold)}
   <p class="lede">Immigrant dentist. Single mom who arrived in San Antonio with a bag and a baby. Now 2 debt-free practices and 2 clinical days a week — and I show you the real numbers behind it.</p>
   <div class="by">by <b>Dr. Sidra Iqbal</b> · dentist · mom of 3 · builder</div>
 
-  <div class="doors">
-    <a class="door" href="story.html">
-      <div class="k">Read</div>
-      <h2>My Story</h2>
-      <p>Three countries, two visa rejections, a board exam at 40 weeks pregnant, a divorce and custody battle mid-pandemic — and the simple steps that took me from 6 clinical days to 2.</p>
-      <span class="go">Read my story →</span>
-    </a>
-    <a class="door sun" href="freedom-map.html">
-      <div class="k">Do · free</div>
-      <h2>Your Freedom Map</h2>
-      <p>Run your numbers, find your next move, and track your income replacement month by month. Free, no sign-up — your numbers stay private on your device.</p>
-      <span class="go">Run my numbers →</span>
-    </a>
+  <section class="start">
+    <div class="k">Start here · free for everyone</div>
+    <h2>Read my story first</h2>
+    <p>Three countries, two visa rejections, a board exam at 40 weeks pregnant, a divorce and custody battle mid-pandemic — and the steps that took me from 6 clinical days to 2.</p>
+    <a class="go solid" href="story.html">Read my story →</a>
+  </section>
+
+  <h2 class="pick">Then pick your track</h2>
+  <p class="pickp">Two tracks, two different starting points. You only walk yours.</p>
+
+  <div class="tracks">
+    <section class="track">
+      <div class="k">Track 1 · International dentists</div>
+      <h2>Foreign-trained → licensed in the USA</h2>
+      <p class="who"><b>For you if:</b> you trained as a dentist outside the U.S. or Canada and want to practice here.</p>
+      <ol class="ladder">
+        <li><span class="n">1</span><div><div class="sh"><b>International Dentist Track</b><span class="tag paid">$37</span><span class="tag live">Available</span></div><p>Every pathway side by side, exams, applications, interviews, the money reality — the journey I walked with a 76% and a 3.5 GPA, plus mentoring toward ownership.</p><a class="sgo" href="https://stan.store/thebalancedcrown">Get Track 1 — $37 →</a></div></li>
+      </ol>
+      <a class="more" href="story.html#tracks">See what's inside Track 1</a>
+    </section>
+
+    <section class="track gold">
+      <div class="k">Track 2 · Any career</div>
+      <h2>Burned out → freedom</h2>
+      <p class="who"><b>For you if:</b> you're licensed and working — dentist, doctor, nurse, lawyer, engineer, any field — and your career is consuming your life.</p>
+      <ol class="ladder">
+        <li><span class="n">1</span><div><div class="sh"><b>Hustle Quiz</b><span class="tag free">Free</span><span class="tag soon">Coming soon</span></div><p>A quick, basic quiz: where are you at right now? Get your level in 2 minutes.</p></div></li>
+        <li><span class="n">2</span><div><div class="sh"><b>Hustle Guide</b><span class="tag free">Free</span><span class="tag live">Available</span></div><p>15 ways to build income beyond your 9–5, in 3 levels.</p><a class="sgo" href="https://stan.store/thebalancedcrown">Get the free guide →</a></div></li>
+        <li><span class="n">3</span><div><div class="sh"><b>Freedom Map</b><span class="tag free">Free</span><span class="tag live">Live</span></div><p>Calculators, your next move, and a monthly tracker. Private — saved only on your device.</p><a class="sgo" href="freedom-map.html">Run my numbers →</a></div></li>
+        <li><span class="n">4</span><div><div class="sh"><b>Financial Freedom Questionnaire</b><span class="tag paid">Paid</span><span class="tag soon">Coming soon</span></div><p>The deep dive into your money, with my own answers as examples.</p></div></li>
+        <li><span class="n">5</span><div><div class="sh"><b>Freedom, Step by Step — 90 days</b><span class="tag paid">Paid</span><span class="tag live">Waitlist open</span></div><p>13 weekly guides plus a group that checks in. Financial, emotional, mental — one thing each week.</p><a class="sgo" href="https://stan.store/thebalancedcrown">Join the waitlist →</a></div></li>
+        <li><span class="n">6</span><div><div class="sh"><b>Life Dashboard</b><span class="tag soon">Coming soon</span></div><p>Your whole life — money, health, goals — on one page.</p></div></li>
+      </ol>
+    </section>
   </div>
+  <p class="unsure">Not sure which track? Trained abroad and not licensed in the U.S. yet → Track 1. Everyone else → Track 2. Some of us do both. I did.</p>
+
+  <section class="addons">
+    <div class="k">Add-on guides</div>
+    <div class="adds">
+      <div><b>New Business Owner Guide</b><span class="tag soon">Coming soon</span></div>
+      <div><b>Real Estate + Tax Advantage</b><span class="tag soon">Coming soon</span></div>
+    </div>
+  </section>
 
   <div class="facts">
     <span><b>3</b> countries, 3 degrees</span>
@@ -79,7 +143,7 @@ footer a{color:var(--gold)}
     <span><b>33–37%</b> income replaced</span>
   </div>
 
-  <p class="shop">Guides, the International Dentist Track and the 90-Day Restart waitlist live on my <a href="https://stan.store/thebalancedcrown">Stan Store →</a></p>
+  <p class="shop">Everything paid lives on my <a href="https://stan.store/thebalancedcrown">Stan Store →</a></p>
 </main>
 <footer>© Dr. Sidra Iqbal · San Antonio, Texas · <a href="https://www.instagram.com/thebalancedcrown/">@thebalancedcrown</a><br>Education and storytelling only — not financial, legal, or licensure advice.</footer>
 </body>
