@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Freedom Questionnaire + Tracker — The Balanced Crown</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="An interactive personal finance assessment for healthcare professionals. A person fills in a household financial questionnaire, gets scores across eight areas such as cash flow, reserves, debt and protection, and receives a personalized 90-day plan focused on their weakest areas. It includes weekly, monthly and quarterly accountability check-ins, an FAQ and a feedback form. Similar to a financial wellness check-up or money health quiz.">
+<link rel=preconnect href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel=stylesheet>
+<style>
+:root{color-scheme:light;--bg:#fbf9f5;--ink:#1a1612;--ink2:#3d352d;--card:#fff;--soft:#f6f1e8;--line:#e6ddcd;--acc:#9a7431;--deep:#1a1612;--on:#fbf3df;--muted:#7a6d5f;--good:#4f7a4a;--mid:#b0832a;--bad:#a13c22;--band:radial-gradient(120% 140% at 85% 20%,#4a3920 0%,#241b12 45%,#15110e 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:22px 16px 80px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;margin:12px 0}h1 em,h2 em{font-weight:500}h1{font-size:clamp(38px,6vw,60px);letter-spacing:-1px}h2{font-size:clamp(28px,4vw,34px)}h3{font-size:23px;margin-top:24px}em{color:var(--acc)}p{margin:8px 0 16px}a{color:var(--deep);text-underline-offset:3px}
+input,select,button,textarea{font:inherit;color:inherit;border:1px solid var(--line);padding:11px;border-radius:8px;background:var(--card);width:100%;margin-top:5px;font-size:16px}input:invalid{border:2px solid var(--bad)}
+button{background:var(--deep);color:var(--on);font-weight:700;width:auto;cursor:pointer;margin:4px 6px 4px 0;min-height:44px;border:1px solid var(--deep);border-radius:999px;padding:10px 20px}input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(154,116,49,.18)}button.light{background:transparent;color:var(--deep)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4%,32px);margin:20px 0}.hint,footer{font-size:14px;color:var(--muted)}small,.tag{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.2em;text-transform:uppercase}
+.band{position:relative;overflow:hidden;background:var(--band)!important;color:#f3ece2!important}.band::after{content:"♛";position:absolute;right:24px;top:4px;font-size:140px;line-height:1;color:rgba(232,201,143,.13);pointer-events:none}.band>*{position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.top b{display:block;font:600 24px "Playfair Display",serif;color:var(--ink)}.top span{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}.top .r{color:var(--acc)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:10px 16px;white-space:nowrap;margin:0;flex:none;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--deep);color:var(--on)}
+</style>
+<div class=top><div><a href="index.html" style="text-decoration:none"><b>♛ The Balanced Crown</b></a><span>with Dr. Sidra Iqbal</span></div><span class=r>FEM · Financial freedom</span></div>
+<div class=tabs role=tablist id=tabs></div>
+
+<div id=v-questionnaire class=view>
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid label{display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+article{background:var(--soft);border-radius:12px;padding:16px;margin:14px 0}article h3{margin-top:0}
+nav.jump{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}nav.jump a{font-size:13px;font-weight:600;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink2);padding:6px 12px;border-radius:999px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.line strong{white-space:nowrap}.sum{margin-top:16px}
+.hero{background:var(--band);color:#f3ece2;border-radius:18px;padding:24px;margin:20px 0}.hero strong{display:block;font:600 38px "Playfair Display",serif;margin:6px 0;color:#fde08a}
+.warn{color:var(--bad);font-weight:600}.paper{display:none}section{scroll-margin:70px}
+.panel{background:var(--soft);border-radius:12px;padding:16px;margin:10px 0}.panel textarea{font:13px ui-monospace,monospace}
+.next{background:var(--acc);border-color:var(--acc);color:#fff}
+.keep{border:2px solid var(--acc);background:var(--card);border-radius:14px;padding:16px 18px;margin:16px 0}.keep b{color:var(--acc)}.keep p{margin:6px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.line{font-size:14px}}
+@media print{body{background:#fff;color:#000;font-size:10pt}.tabs,.top,nav,button,.screen,input,select,textarea,.panel{display:none!important}.view{display:block!important}.view:not(#v-questionnaire){display:none!important}.paper{display:block;white-space:pre-wrap;min-height:20px;border-bottom:1px solid #aaa;font-weight:400}section{padding:8px 0;margin:12px 0}.grid label,.line,.hero{break-inside:avoid}.hero{background:#fff;color:#000;border:1px solid}.hero strong{color:#000}#s14{break-before:page}}
+</style>
+<h1>Financial freedom<br><em>Where do I stand?</em></h1>
+<p>A household financial questionnaire for healthcare professionals. Start with who depends on you, work through a typical month, and see what remains for your goals. When you finish, your assessment and a personalized 90-day plan are ready in the next tabs.</p>
+<p class=hint>Use US dollars and the same household throughout. Enter monthly amounts unless a field says otherwise. Divide annual bills by 12 and average variable pay over representative months. Use 0 for none. Blank amounts count as zero, so check for missing entries before using the results.</p>
+<p class=screen>Your answers and check-ins save automatically in this browser on this device, so you can come back any time. Nothing is sent to Dr. Iqbal or anyone else. Keep names, account numbers and policy numbers out. To move to another device, use Save progress.</p>
+<div class=screen><div id=keep1></div>
+<button onclick="openSave()">Save progress</button><button class=light onclick="togglePanel('resume')">Resume</button><button class=light onclick="sample()">Try a sample profile</button><button class=light onclick="window.print()">Print / PDF</button><button class=light onclick="clearAll(this)">Clear my data on this device</button>
+<div class=panel id=save hidden><b>Your save code</b><p class=hint>Copy this code and keep it somewhere private, such as a password manager or private note. It contains your answers and check-ins in plain text.</p><textarea id=code rows=4 readonly></textarea><button onclick="copyText('code',this)">Copy code</button><button id=dl class=light onclick="saveFile(this)">Download as a file</button></div>
+<div class=panel id=resume hidden><b>Resume where you left off</b><p class=hint>Paste your save code, or choose a saved file.</p><textarea id=paste rows=4></textarea><button onclick="restoreText(el('paste').value)">Restore answers</button><input type=file id=load accept=".json,.txt"></div>
+<p id=status role=status class=hint></p></div>
+<nav class=jump id=jump></nav><form id=form autocomplete=off onsubmit="return false"></form>
+<button class=next onclick="location.hash='assessment'">See my assessment →</button>
+</div>
+
+<div id=v-assessment class=view hidden>
+<style>
+.over{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;background:var(--band);color:#f3ece2;border-radius:22px;padding:clamp(18px,4%,36px);margin:20px 0}
+.over h2{font-size:clamp(32px,5vw,48px);margin:4px 0}.over p{color:#e9dfcf}.ring text{fill:#fde08a;font:600 34px "Playfair Display",serif}
+.pill{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 130px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bar{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:currentColor;border-radius:7px}
+.st{font-size:13px;font-weight:700;text-align:right}.g{color:var(--good)}.m{color:var(--mid)}.b{color:var(--bad)}.n{color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two ul{padding-left:20px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:640px){.over{grid-template-columns:1fr;text-align:center}.ring{margin:auto}.pill{grid-template-columns:1fr 70px}.pill .bar{grid-column:1/-1;grid-row:2}.two{grid-template-columns:1fr}}
+</style>
+<div id=assess></div>
+</div>
+
+<div id=v-plan class=view hidden>
+<style>
+.mod{border-left:6px solid var(--bad)}.mod.m2{border-left-color:var(--mid)}
+.mod ol{padding-left:22px}.mod li{margin:8px 0}
+.miles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.miles div{background:var(--soft);border-radius:10px;padding:12px;font-size:14px}.miles b{display:block;color:var(--acc);font-size:13px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.facts span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px}
+.decide{background:#f3ead9;color:var(--ink);border:1px solid var(--acc);border-radius:18px;padding:22px;margin:20px 0}.decide h2{margin-top:0}
+.cta{background:var(--band);color:#f3ece2;border-radius:22px;padding:28px;margin:24px 0}.cta a{color:#fde08a}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips div{background:var(--soft);border-radius:12px;padding:12px 14px;flex:1 1 260px}
+@media(max-width:640px){.miles{grid-template-columns:1fr}}
+</style>
+<div id=plan></div>
+</div>
+
+<div id=v-checkins class=view hidden>
+<style>
+.cad{display:flex;gap:10px;flex-wrap:wrap}.cad label{flex:1 1 260px;background:var(--soft);border-radius:12px;padding:14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}.cad input{width:auto;margin-top:4px}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}.due div{background:var(--soft);border-radius:12px;padding:14px}.due strong{display:block;font:26px Georgia,serif}.late{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stats div{border-top:3px solid var(--acc);padding-top:8px}.stats strong{display:block;font:32px Georgia,serif}
+.checks label{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}.checks input{width:22px;height:22px;margin:0;flex:none}
+.hist{border-bottom:1px solid var(--line);padding:12px 0}.hist .bar{height:8px;margin:6px 0}
+.trend{display:flex;align-items:flex-end;gap:6px;height:140px;border-bottom:1px solid var(--line);padding-top:10px}.trend div{flex:1;background:var(--deep);border-radius:4px 4px 0 0;position:relative;min-height:2px}.trend span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px}
+</style>
+<div id=checkins></div>
+</div>
+
+<div id=v-faq class=view hidden>
+<h2>Frequently asked questions</h2>
+<div class=card id=faq></div>
+</div>
+
+<div id=v-feedback class=view hidden>
+<style>.rate{display:flex;gap:8px}.rate button{flex:1;background:var(--soft);color:var(--ink);border-color:var(--line)}.rate button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:var(--deep)}</style>
+<h2>Tell us how this worked for you</h2>
+<p>Your feedback shapes the next version of this assessment and the 90-day program. It takes two minutes. Leave out any financial figures.</p>
+<form class=card id=fb onsubmit="return false">
+<label><b>Overall, how useful was your assessment and plan?</b><div class=rate id=stars></div></label>
+<div class=grid style="margin-top:16px">
+<label>Did the plan fit your situation?<select id=fit><option value="">Choose…</option><option>Spot on</option><option>Mostly</option><option>Partly</option><option>Not really</option></select></label>
+<label>Which part helped most?<select id=best><option value="">Choose…</option><option>Questionnaire</option><option>Assessment scores</option><option>My plan</option><option>Check-ins</option><option>FAQ</option></select></label>
+<label>Would you join a guided 90-day program?<select id=join><option value="">Choose…</option><option>Yes</option><option>Maybe</option><option>No</option></select></label>
+<label>Your career stage<select id=fbstage><option value="">Choose…</option><option>Student or trainee</option><option>New graduate</option><option>Employed clinician</option><option>Practice owner</option><option>Other</option></select></label>
+</div>
+<label>What was confusing or missing?<textarea id=miss rows=3></textarea></label>
+<label>What would you add or change?<textarea id=add rows=3></textarea></label>
+<label class=consult style="display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:12px;margin:14px 0;font-weight:600"><input type=checkbox id=fbconsult style="width:22px;height:22px;margin:0;flex:none" onchange="el('fbmailreq').hidden=!this.checked">I’d like a personalized 1:1 consult with Dr. Iqbal</label>
+<div class=grid><label>First name<input id=fbname type=text></label><label>Email, if you'd like a reply<input id=fbmail type=email><span id=fbmailreq class=warn hidden>Needed for a consult request</span></label></div>
+<p id=fberr class=warn role=status></p>
+<button onclick="sendFeedback()">Submit feedback</button>
+</form>
+<div id=fbout></div>
+</div>
+
+<footer>FEM • Financial freedom · Education and personal planning only, not financial, tax, legal or insurance advice. Figures reflect your entries and do not forecast investment returns or retirement readiness.</footer>
+</main>
+
+<script>
+// ===== Settings Dr. Iqbal can change =====
+const CONFIG={
+  programName:'Freedom, Step by Step',
+  programUrl:'https://stan.store/thebalancedcrown',   // 90-day program / waitlist
+  storeUrl:'https://stan.store/thebalancedcrown',     // email list sign-up for reminders and tips
+  consultUrl:'https://stan.store/thebalancedcrown',   // swap for your exact Stan 1:1 product link
+  feedbackEmail:'',         // your Balanced Crown Gmail address
+  feedbackEndpoint:''       // optional: Formspree / Google Apps Script URL once hosted on your own site
+}
+
+const el=id=>document.getElementById(id),form=el('form'),
+usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'}),
+usd0=n=>Math.round(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),
+pct=x=>Math.round(x*100)+'%',clamp=x=>Math.max(0,Math.min(100,Math.round(x))),
+esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+val=id=>el(id)?.value||'',num=id=>Number(val(id))||0,sum=keys=>keys.split(' ').reduce((a,k)=>a+num(k),0)
+let part,index=0,M={}
+const groups={}
+
+// ----- tabs -----
+const TABS=[['questionnaire','Questionnaire'],['assessment','My assessment'],['plan','My plan'],['checkins','Check-ins'],['faq','FAQ'],['feedback','Feedback']]
+el('tabs').innerHTML=TABS.map(([k,t])=>`<button role=tab data-tab="${k}" onclick="go('${k}')">${t}</button>`).join('')
+function go(k){if(location.hash==='#'+k)route();else location.hash=k}
+function show(t){TABS.forEach(([k])=>{el('v-'+k).hidden=k!==t;document.querySelector(`[data-tab="${k}"]`).setAttribute('aria-selected',k===t)});if(t==='assessment')renderAssessment();if(t==='plan')renderPlan();if(t==='checkins')renderCheckins()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(TABS.some(([k])=>k===h)){show(h);scrollTo(0,0)}else if(h&&el(h)&&el('v-questionnaire').contains(el(h))){show('questionnaire');el(h).scrollIntoView()}else show('questionnaire')}
+addEventListener('hashchange',route)
+
+// ----- questionnaire builder (from the FEM worksheet) -----
+function sec(short,title,desc){index++;part=document.createElement('section');part.id='s'+index;form.append(part);part.innerHTML='<small>'+String(index).padStart(2,'0')+' / '+short+'</small><h2>'+title+'</h2><p>'+desc+'</p>';el('jump').insertAdjacentHTML('beforeend','<a href="#s'+index+'">'+index+' '+short+'</a>')}
+function html(x){part.insertAdjacentHTML('beforeend',x)}
+function fields(list,prefix=''){return '<div class=grid>'+list.map(([k,q,t='money'])=>'<label>'+q+(Array.isArray(t)?'<select id="'+prefix+k+'"><option value="">Choose…</option>'+t.map(x=>'<option>'+x+'</option>').join('')+'</select>':t==='notes'?'<textarea rows=3 id="'+prefix+k+'"></textarea>':'<input id="'+prefix+k+'" '+(['text','date','month'].includes(t)?'type="'+t+'"':'type=number inputmode=decimal step="'+(t==='int'?'1':'any')+'" '+(t==='signed'?'':'min=0 ')+(t==='hours'?'max=168 ':'')+(t==='money'||t==='signed'?'placeholder="$"':''))+'>')+'<span class=paper></span></label>').join('')+'</div>'}
+function ask(list,title){if(title)html('<h3>'+title+'</h3>');html(fields(list))}
+function out(id){html('<div class=sum id="'+id+'"></div>')}
+function repeat(id,title,list){groups[id]={title,list};html('<div id="'+id+'"></div><button type=button class=light onclick="add(\''+id+'\')">+ Add '+title+'</button>');add(id)}
+function add(id){let box=el(id),i=box.childElementCount,g=groups[id];box.insertAdjacentHTML('beforeend','<article><h3>'+g.title+' '+(i+1)+'</h3>'+fields(g.list,id+i+'_')+'<button class=light type=button onclick="removeRow(this)">Remove entry</button></article>')}
+function removeRow(b){let a=b.closest('article'),box=a.parentNode;if([...a.querySelectorAll('input,select,textarea')].some(x=>x.value)&&b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Click again to remove';setTimeout(()=>{b.dataset.armed='';b.textContent='Remove entry'},4000);return}a.remove();[...box.children].forEach((r,i)=>{r.querySelector('h3').textContent=groups[box.id].title+' '+(i+1);r.querySelectorAll('input,select,textarea').forEach(x=>x.id=box.id+i+'_'+x.id.split('_').pop())});calc()}
+function rows(id,fn){return [...el(id).children].reduce((a,r,i)=>a+fn(id+i+'_'),0)}
+function list(id,fn){return [...el(id).children].map((r,i)=>fn(id+i+'_',i))}
+const total=(id,k)=>rows(id,p=>num(p+k))
+const STAGES=['Student or trainee','New graduate','Employed clinician','Independent contractor','Practice owner or partner','Mixed roles','Career break','Semi-retired','Retired','Other']
+const SCALE=['1 • Rarely','2 • Sometimes','3 • Half the time','4 • Usually','5 • Always']
+const HABITS=[['h1','I know where my money goes each month','Track every expense for 30 days, in an app or a simple note.'],['h2','I review my spending at least monthly','Put a 20-minute weekly money date in your calendar and keep it like a patient appointment.'],['h3','I pay bills on time without stress','Move every fixed bill to autopay from one dedicated bills account.'],['h4','Saving and investing happen automatically','Schedule transfers for the day after payday so savings happen before spending.'],['h5','I rarely regret purchases','Use a 48-hour rule for any non-essential purchase over $200.'],['h6','I talk openly about money with my household','Hold a monthly household money check-in: wins, worries, one next step.'],['h7','I feel calm, not anxious, when I check my accounts','Write down the number you avoid looking at. Anxiety usually points to one specific gap, and naming it shrinks it.'],['h8','I have written money goals with dates','Write three goals, each with an amount and a date, and put them where you will see them daily.']]
+
+sec('Household','Who depends on my income?','Use one snapshot date. Include everyone whose expenses appear in this worksheet. Count each dependent once, including children and adults you support elsewhere.')
+ask([['asof','Snapshot date','date'],['stage','Current career stage',STAGES],['role','Profession or specialty','text'],['phase','Current financial stage',['Covering essentials','Catching up on bills','Paying down debt','Building reserves','Growing investments','Preparing for retirement','Living on assets','Other']],['age','Current age in years','int'],['retire','Age I want to retire from active work','int'],['adults','Adults in household','int'],['earners','Household income earners','int'],['kids','Number of children','int'],['depend','Total people financially dependent on me','int'],['drivers','Primary drivers in the household','int'],['cars','Household vehicles','int'],['support','Who else do I support and for how long?','text'],['goal','What would financial freedom let me change first?','text']]);out('years')
+sec('Time','How much of my week goes to work?','Enter your own weekly hours. Use separate categories for paid shifts, admin and side work. Count overlapping hours once.')
+ask([['clinical','Clinical or other primary work hours','hours'],['admin','Additional charting, admin and practice management','hours'],['sidehours','Current active side-hustle hours','hours'],['weeks','Weeks worked per year','int'],['target','Desired total weekly work hours','hours'],['spare','Extra hours available weekly for a side hustle','hours'],['slot','Which days and times could I protect?','text'],['idea','Side hustle I am considering','text']]);el('weeks').max=53;out('time')
+sec('Income','What actually reaches our household?','Use monthly take-home pay after taxes and payroll deductions. For owners, use personal pay and distributions after business costs and tax reserves. Exclude practice revenue and transfers between your own accounts.')
+ask([['gross','My gross monthly earned income • reference only'],['pay','My regular take-home pay'],['extra','Additional shifts, bonuses or locum work'],['owner','Owner distributions from active work, excluding pay above'],['side','Net active side-hustle income'],['partner','Other household take-home pay'],['other','Other recurring household cash, such as support'],['payroll','Retirement contributions already taken from pay • reference only']])
+html('<h3>Passive income available to spend</h3><p>Enter net monthly cash after costs, property debt payments and tax reserves. Enter losses as negative amounts. Exclude reinvested earnings and appreciation.</p>')
+repeat('passive','income source',[['kind','Source',['Rental property','Dividends','Interest','Royalties','Passive business distributions','Other']],['cash','Monthly net cash','signed'],['label','Source description','text'],['stable','How predictable is it?',['Regular','Variable','Ending soon']]]);out('income')
+sec('Home','What does housing cost each month?','For your primary home, enter the full rent or mortgage payment, including escrow. Add taxes and insurance separately only if paid outside that payment. Record home insurance in section 7.')
+ask([['tenure','Housing arrangement',['Rent','Own with mortgage','Own outright','Other']],['home','Rent or full mortgage payment'],['tax','Property taxes outside escrow'],['hoa','HOA or condo dues'],['utility','Electricity, water, gas and trash'],['repair','Maintenance and repair allowance'],['homevalue','Estimated primary home value • balance sheet only'],['mortbal','Remaining mortgage balance • balance sheet only'],['mortrate','Mortgage rate (%)','rate'],['mortend','Expected payoff month','month']]);out('housing')
+sec('Transport','What does it cost to keep us moving?','Enter the primary car separately. Use combined totals for other vehicles. Include auto insurance in section 7. Vehicle debt belongs here only.')
+ask([['primary','Primary vehicle payment or lease'],['fuel','Primary vehicle fuel or charging'],['maint','Primary vehicle maintenance and registration'],['park','Primary vehicle parking and tolls'],['carpay','Other vehicle payments or leases'],['carcost','Other vehicle operating costs'],['transit','Public transit and essential rides'],['carvalue','Resale value of all owned vehicles'],['carbal','Primary vehicle loan balance'],['otherbal','Other vehicle loan balances']]);out('transport')
+sec('Essentials','What else does our household need?','Separate recurring bills from costs that vary. Include essentials paid by card here. Do not add the same purchases again as a credit card payment.')
+ask([['phone','Phone and internet'],['care','Childcare outside school tuition'],['family','Dependent care and family support'],['workcost','Unreimbursed licenses, CE and professional dues'],['fixed','Other required fixed bills'],['food','Groceries'],['medical','Medical costs and prescriptions paid out of pocket'],['household','Household supplies and basic clothing'],['otherbasic','Other necessary monthly costs'],['details','Which other bills are included?','text']]);out('basics')
+sec('Insurance','What protections are already in place?','Add one entry per policy. Review death, disability, accidents, health, property and professional coverage. For missing coverage, choose “None”. Only premiums paid separately enter monthly spending.')
+repeat('policy','policy',[['kind','Coverage type',['Health','Dental or vision','Life or death benefit','Disability or income protection','Accident','Home or renters','Auto • primary car','Auto • other vehicles','Malpractice','Umbrella','Long-term care','Other']],['via','How is the premium paid?',['Paid separately','Payroll deduction','Mortgage escrow','Employer or practice','Included elsewhere','None','Unsure']],['cost','Monthly premium or monthly equivalent'],['benefit','Coverage amount or monthly benefit'],['deduct','Deductible or out-of-pocket exposure'],['review','Renewal or review date','date'],['who','Who is covered? Use roles only.','text'],['gap','Waiting period, exclusions or questions','text']]);out('insurance')
+sec('Debt','What do we owe beyond home and car loans?','Add separate entries for student loans, carried card balances and other debts. Exclude mortgage and vehicle debt above. Exclude payments already netted from business or rental income. Record extra principal separately from minimums.')
+repeat('loan','debt',[['kind','Debt type',['Student loan','Credit card balance','Personal loan','Medical debt','Practice loan paid personally','Home equity loan','Other']],['bal','Outstanding balance'],['rate','Interest rate (%)','rate'],['min','Required monthly payment'],['plus','Extra monthly principal planned'],['end','Target payoff month','month']]);out('debt')
+sec('Education','What is the plan for each child?','Add one entry per child. Include current tuition and school costs after aid. Use the future goal for college or another education milestone. Keep education balances and contributions out of other savings and portfolio entries.')
+repeat('child','child',[['age','Age in years','int'],['type','Current school',['Not school age','Public','Private','Homeschool','College or vocational','Other']],['plan','Planned school',['Public','Private','Homeschool','College or vocational','Undecided','Other']],['tuition','Current monthly tuition'],['school','Monthly fees, supplies and school transport'],['start','When will future funding be needed?','month'],['method','Education plan or funding source','text'],['goal','Future amount we intend to fund'],['saved','Education savings already set aside'],['put','Planned monthly education contribution']]);out('education')
+sec('Savings','How long could our reserves cover essentials?','Include only balances not already entered elsewhere. Use separate balances for cash available in an emergency and money earmarked for other purposes. Set your own target. Coverage uses required living costs, school costs, separate premiums and minimum debt payments.')
+ask([['checking','Everyday checking balance outside reserves'],['reserve','Emergency fund available now'],['months','Desired months of emergency coverage','rate'],['reserveput','Monthly emergency fund contribution'],['cash','Other cash savings excluding goal funds'],['cashput','Other monthly savings excluding goal funds']]);out('emergency')
+sec('Lifestyle & events','What do we want to enjoy or prepare for?','List regular spending and separate contributions for future purchases. If a trip is already funded through a travel allowance, enter its cost only once.')
+ask([['travel','Monthly travel spending or travel fund'],['recreation','Recreation, sports and hobbies'],['dining','Dining out and nonessential subscriptions'],['luxury','Luxury shopping and personal upgrades'],['fun','Other flexible spending'],['funbal','Travel and recreation fund balance today']])
+html('<h3>Upcoming events and contingency plans</h3><p>Start with the nearest event. The timeline below sorts dated entries automatically. For accidents or a death, use a review month rather than predicting a date. Include only your estimated household cost after confirmed coverage. A funding gap is shown separately from what you actually plan to save.</p>')
+repeat('event','event',[['kind','Life event',['Childbirth or adoption','Parental leave','Wedding','Private school transition','Home purchase or move','New vehicle','Travel','Career break','Caring for family','Death or loss of a household earner','Accident or disability','Other']],['when','Target or contingency review month','month'],['cost','Estimated one-time household cost'],['saved','Dedicated amount already saved'],['put','Planned monthly set-aside'],['loss','Potential monthly income loss • scenario only'],['duration','Expected months of lost income','int'],['note','Backup plan or person to contact by role','text']]);out('events');html('<h3>Upcoming dates</h3><div id=timeline></div>')
+sec('Investments','What do we own today?','Add one row per account or asset. For stocks inside a retirement account, include their value within that account. For investment property or practice ownership enter market value and related debt separately. Omit assets, debts and contributions already entered elsewhere.')
+repeat('asset','investment',[['kind','Investment type',['401(k), 403(b) or similar','IRA or Roth IRA','Taxable brokerage','Individual stocks held separately','Bonds','HSA','Investment real estate','Practice or business equity','Other']],['desc','Main holdings or purpose','text'],['value','Current market value before listed debt'],['stocks','Of that value, amount in stocks or stock funds'],['debt','Associated debt balance not counted elsewhere'],['add','Monthly investment from take-home pay only'],['match','Monthly employer contribution • reference only'],['date','Valuation date','date']]);out('portfolio')
+sec('Habits','How do I handle money day to day?','Rate each statement honestly. There are no wrong answers. Your ratings shape the habits part of your plan.')
+ask(HABITS.map(([k,q])=>[k,q,SCALE]))
+sec('Monthly result','What is left to invest each month?','Review the monthly flow from income to expenses, savings and investments. Planned contributions are kept separate from the cash still unassigned.')
+html('<div id=warnings class=warn></div><div id=flow></div><div class=hero id=answer></div><p class=hint>Positive means unassigned cash based on the entries above. Negative means planned spending and transfers exceed income. Check irregular costs and missing amounts before treating a surplus as available.</p><h3>My household balance sheet</h3><div id=net></div><p class=hint>Estimated net worth includes only listed assets and debts. Stocks within an account count once. Insurance benefits, future earnings and unused credit are excluded.</p><h3>My next 90 days</h3>')
+ask([['priority','My first priority',['Review missing numbers','Close a monthly shortfall','Grow emergency savings','Reduce debt','Save for education','Prepare for a life event','Review insurance','Invest','Reduce active hours','Start a side hustle','Other']],['amount','Amount I intend to redirect each month'],['first','First action in the next 7 days','text'],['check','30-day review date','date'],['result','What measurable change do I want by day 90?','notes'],['review','90-day review date','date']]);out('redirect')
+
+function lines(id,arr){el(id).innerHTML=arr.map(([q,n])=>'<div class=line><span>'+q+'</span><strong>'+(typeof n==='number'?usd(n):esc(n))+'</strong></div>').join('')}
+function calc(){
+const hours=sum('clinical admin sidehours'),gap=hours-num('target'),active=sum('pay extra owner side'),pass=total('passive','cash'),income=active+pass+sum('partner other')
+lines('years',[['Years until desired retirement',val('age')&&val('retire')?(num('retire')>=num('age')?String(num('retire')-num('age')):'Target age passed'):'Enter both ages']])
+lines('time',[['Weekly active hours',hours+' h'],['Change to reach my target',val('target')?Math.abs(gap).toFixed(1)+(gap<0?' more h/week':' fewer h/week'):'Enter target'],['Annual active hours',val('weeks')?hours*num('weeks')+' h':'Enter weeks'],['Spare hours over 13 weeks',13*num('spare')+' h']])
+lines('income',[['My active take-home income',active],['Passive cash flow',pass],['Total monthly household cash in',income]])
+const premiums=kind=>rows('policy',p=>val(p+'via')==='Paid separately'&&(!kind||val(p+'kind')===kind)?num(p+'cost'):0)
+const ins=premiums(),home=sum('home tax hoa utility repair'),car=sum('primary fuel maint park'),trans=car+sum('carpay carcost transit'),fixed=sum('phone care family workcost fixed'),basic=fixed+sum('food medical household otherbasic'),minimum=total('loan','min'),extra=total('loan','plus'),loans=total('loan','bal'),school=total('child','tuition')+total('child','school'),edu=total('child','put'),essential=home+trans+basic+ins+minimum+school
+lines('housing',[['Home including separate home premiums',home+premiums('Home or renters')]])
+lines('transport',[['Primary car including separate primary premium',car+premiums('Auto • primary car')],['All transport excluding insurance',trans]])
+lines('basics',[['Fixed bills in this section',fixed],['All essentials in this section',basic]])
+lines('insurance',[['Separately paid premiums',ins]])
+lines('debt',[['Debt in this section',loans],['Minimum payments',minimum],['Extra principal',extra]])
+const shortfall=id=>rows(id,p=>Math.max(0,num(p+(id==='event'?'cost':'goal'))-num(p+'saved')))
+lines('education',[['Current school expenses',school],['Monthly education savings',edu],['Unfunded education goals today',shortfall('child')]])
+const coverage=essential&&val('reserve')?(num('reserve')/essential).toFixed(2)+' months':'Enter reserve and costs'
+lines('emergency',[['Monthly essential costs',essential],['Emergency coverage',coverage],['Target reserve',val('months')?essential*num('months'):'Enter target'],['Additional reserve needed',val('months')?Math.max(0,essential*num('months')-num('reserve')):'Enter target']])
+const flex=sum('travel recreation dining luxury fun'),events=total('event','put'),savings=sum('reserveput cashput')+events+edu,invest=total('asset','add'),portfolio=total('asset','value'),stocks=total('asset','stocks'),assetDebt=total('asset','debt'),available=income-essential-flex-savings-extra,left=available-invest
+lines('events',[['Lifestyle spending and allowances',flex],['One-time event funding still needed',shortfall('event')],['Monthly event savings',events],['Potential lost income across scenarios • excluded from budget',rows('event',p=>num(p+'loss')*num(p+'duration'))]])
+const dates=[]
+for(const [g,k,title] of [['event','when','Event or review'],['child','start','Education'],['policy','review','Insurance review'],['loan','end','Debt payoff']]){rows(g,p=>{if(val(p+k))dates.push([val(p+k),title+' '+(Number(p.slice(g.length,-1))+1)+(val(p+'kind')?' • '+val(p+'kind'):'')]);return 0})}
+if(val('mortend'))dates.push([val('mortend'),'Mortgage payoff'])
+lines('timeline',dates.length?dates.sort((a,b)=>a[0].localeCompare(b[0])).map(([date,name])=>[name,date]):[['Enter target or review dates above','—']])
+lines('portfolio',[['Investment value less associated debt',portfolio-assetDebt],['Stock exposure within listed assets',stocks],['Monthly investing from take-home pay',invest],['Payroll and employer investing outside cash flow',num('payroll')+total('asset','match')]])
+lines('flow',[['Monthly household cash in',income],['Housing before separate premiums',home],['Transportation before separate premiums',trans],['Other fixed essentials',fixed],['Groceries, medical and other variable basics',basic-fixed],['Current school expenses',school],['Separate insurance premiums',ins],['Other minimum debt payments',minimum],['Total monthly essentials',essential],['After essentials',income-essential],['Lifestyle spending and allowances',flex],['Total spending including required payments',essential+flex],['Extra debt payments',extra],['Cash savings and emergency contributions',sum('cashput reserveput')],['Education and event savings',edu+events],['Available before scheduled investing',available],['Already allocated to investments',invest]])
+el('answer').innerHTML=(left<-.005?'Monthly shortfall':'Left for additional investment or other goals')+'<strong>'+usd(Math.abs(left))+'</strong>Monthly estimate • '+usd(left*12)+' over 12 identical months'
+const liquid=sum('checking reserve cash funbal')+total('child','saved')+total('event','saved'),assets=liquid+portfolio+sum('homevalue carvalue'),debts=loans+assetDebt+sum('mortbal carbal otherbal')
+lines('net',[['Cash and dedicated savings including education',liquid],['Home and vehicle values',sum('homevalue carvalue')],['Gross investment portfolio',portfolio],['Total listed assets',assets],['Total outstanding debt',debts],['Estimated net worth',assets-debts],['Emergency coverage',coverage]])
+lines('redirect',[['Remaining if this is an additional monthly allocation',left-num('amount')]])
+let issues=[]
+if(form.querySelector(':invalid'))issues.push('Correct the highlighted values.')
+if(!income)issues.push('Confirm household income.')
+if(!essential)issues.push('Enter essential costs.')
+if(hours+num('spare')>168)issues.push('Check overlapping weekly hours.')
+if(rows('asset',p=>num(p+'stocks')>num(p+'value')?1:0))issues.push('Stock value exceeds its account value.')
+if(rows('policy',p=>num(p+'cost')&&['','Unsure'].includes(val(p+'via'))?1:0))issues.push('Unclassified premiums are excluded.')
+if(num('kids')>rows('child',p=>val(p+'age')||val(p+'plan')||val(p+'type')?1:0))issues.push('Review missing child education plans.')
+el('warnings').textContent=issues.join(' ')
+M={income,essential,flex,left,available,invest,pass,hours,target:num('target'),admin:num('admin'),minimum,extra,loans,school,edu,events,portfolio,assetDebt,net:assets-debts,reserve:num('reserve'),reserveput:num('reserveput'),carPays:sum('primary carpay'),gross:num('gross'),payroll:num('payroll'),match:total('asset','match')}
+}
+
+// ----- assessment -----
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)}
+const fmtD=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+function monthsUntil(ym){if(!ym)return null;const [y,m]=ym.split('-').map(Number),d=new Date();return Math.max(0,(y-d.getFullYear())*12+(m-1-d.getMonth()))}
+const status=s=>s==null?['Needs answers','n']:s>=75?['Strength','g']:s>=60?['Steady','m']:['Focus area','b']
+const CLIN=['Employed clinician','Independent contractor','Practice owner or partner','Mixed roles','New graduate']
+
+function assess(){
+calc();const m=M,o=[],A=(key,name,score,metrics,need,extra={})=>o.push({key,name,score,metrics,need,...extra})
+// 1 Cash flow
+if(m.income>0&&m.essential>0){const r=(m.income-m.essential-m.flex)/m.income;m.margin=r;A('cash','Cash flow',clamp((r+.1)/.4*100),[['Household cash in',usd0(m.income)],['Essentials + lifestyle',usd0(m.essential+m.flex)],['Margin after spending',pct(r)],[m.left<0?'Monthly shortfall':'Unassigned each month',usd0(Math.abs(m.left))]])}
+else A('cash','Cash flow',null,[],'income (section 3) and essential costs (sections 4–6)')
+// 2 Reserves
+if(m.essential>0&&val('reserve')!==''){const t=num('months')||6,mo=m.reserve/m.essential;m.resMonths=mo;m.resTarget=t;m.resGap=Math.max(0,t*m.essential-m.reserve);A('reserve','Emergency reserves',clamp(mo/t*100),[['Emergency fund',usd0(m.reserve)],['Months covered',mo.toFixed(1)],['Your target',t+' months'],['Gap to target',usd0(m.resGap)]])}
+else A('reserve','Emergency reserves',null,[],'emergency fund balance (section 10) and essential costs')
+// 3 Debt
+if(m.income>0){const ds=list('loan',p=>({kind:val(p+'kind')||'Debt',bal:num(p+'bal'),rate:num(p+'rate'),min:num(p+'min')})).filter(d=>d.bal>0).sort((a,b)=>b.rate-a.rate)
+const pay=m.minimum+m.carPays,dti=pay/m.income,hi=ds.filter(d=>d.rate>=8).reduce((a,d)=>a+d.bal,0),cc=ds.filter(d=>d.kind==='Credit card balance').reduce((a,d)=>a+d.bal,0)
+let s=dti<=.1?100:dti>=.36?20:100-(dti-.1)/.26*80;if(hi>0)s-=15;if(cc>0)s-=10
+Object.assign(m,{debtList:ds,dti,hi,cc});A('debt','Debt',clamp(s),[['Non-mortgage debt payments',usd0(pay)+'/mo'],['Share of take-home income',pct(dti)],['Debt outside your mortgage',usd0(m.loans+sum('carbal otherbal'))],['Balances at 8% or higher',usd0(hi)]])}
+else A('debt','Debt',null,[],'household income (section 3)')
+// 4 Protection
+const pol=list('policy',p=>({kind:val(p+'kind'),via:val(p+'via')})).filter(x=>x.kind)
+if(pol.length){const has=k=>pol.some(x=>x.kind.startsWith(k)&&x.via!=='None'),need=[['Health','Health']]
+if(num('earners')||m.income)need.push(['Disability','Disability or income protection'])
+if(num('depend')>0||num('kids')>0)need.push(['Life','Life or death benefit'])
+if(CLIN.includes(val('stage')))need.push(['Malpractice','Malpractice'])
+if(val('tenure'))need.push(['Home','Home or renters'])
+if(num('cars')>0||num('primary'))need.push(['Auto','Auto'])
+if(m.net>1e6)need.push(['Umbrella','Umbrella'])
+const miss=need.filter(([k])=>!has(k)).map(x=>x[1]);m.missCov=miss
+A('protection','Insurance & protection',clamp((need.length-miss.length)/need.length*100),need.map(([k,n])=>[n,has(k)?'In place':'Missing']))}
+else A('protection','Insurance & protection',null,[],'your policies (section 7), including “None” for coverage you don’t have')
+// 5 Investing
+if(m.income>0){const base=m.gross>0?m.gross+num('partner'):m.income,cur=m.invest+m.payroll+m.match,r=cur/base;Object.assign(m,{invCur:cur,invRate:r,invBase:base})
+A('invest','Investing & wealth',clamp(r/.15*100),[['Invested each month',usd0(cur)],['Investing rate',pct(r)],['Portfolio',usd0(m.portfolio)],['Estimated net worth',usd0(m.net)]])}
+else A('invest','Investing & wealth',null,[],'household income (section 3) and investments (section 12)')
+// 6 Time & freedom
+if(m.essential>0){const fr=Math.max(0,m.pass)/m.essential;m.fr=fr;let s=Math.min(1,fr)*100,hs=null
+if(m.target&&m.hours){hs=m.hours<=m.target?100:clamp(100-(m.hours-m.target)/m.target*200);s=.6*s+.4*hs}
+const yrs=val('age')&&val('retire')?Math.max(0,num('retire')-num('age')):null;m.yrs=yrs
+A('freedom','Time & freedom',clamp(s),[['Passive income',usd0(m.pass)+'/mo'],['Essentials covered by passive income',pct(fr)],['Weekly work hours',m.hours?m.hours+' h'+(m.target?' (target '+m.target+' h)':''):'Not entered'],['Years to your retirement age',yrs??'Not entered']])}
+else A('freedom','Time & freedom',null,[],'essential costs and passive income (section 3)')
+// 7 Goals
+const goals=[...list('child',(p,i)=>({name:'Child '+(i+1)+' education',goal:num(p+'goal'),saved:num(p+'saved'),put:num(p+'put'),ml:monthsUntil(val(p+'start'))})),...list('event',(p,i)=>({name:val(p+'kind')||'Event '+(i+1),goal:num(p+'cost'),saved:num(p+'saved'),put:num(p+'put'),ml:monthsUntil(val(p+'when'))}))].filter(g=>g.goal>0)
+if(goals.length){goals.forEach(g=>{g.proj=g.saved+g.put*(g.ml??0);g.ratio=Math.min(1,g.proj/g.goal);g.need=g.ml?Math.max(0,(g.goal-g.saved)/g.ml):null});m.goals=goals
+A('goals','Goals & family',clamp(goals.reduce((a,g)=>a+g.ratio,0)/goals.length*100),goals.map(g=>[g.name,pct(g.ratio)+' on track']))}
+else A('goals','Goals & family',null,[],'education goals (section 9) or upcoming events (section 11)')
+// 8 Habits
+const hv=HABITS.map(([k,q,t])=>({k,q,t,v:parseInt(val(k))})).filter(h=>h.v);m.habits=hv
+if(hv.length>=4){const avg=hv.reduce((a,h)=>a+h.v,0)/hv.length;A('habits','Money habits & mindset',clamp((avg-1)/4*100),[['Average rating',avg.toFixed(1)+' / 5'],['Lowest rated',hv.slice().sort((a,b)=>a.v-b.v)[0].q]])}
+else A('habits','Money habits & mindset',null,[],'at least four habit ratings (section 13)')
+return o}
+
+function stage(a){return [[80,'Freedom-ready','Your foundations are strong. The work now is protecting your time and growing income that doesn’t need you.'],[60,'Building','Your base is working. Targeted moves in your focus areas will compound fast.'],[40,'Stabilizing','Some areas are holding you up while others leak. Fix the weakest first and the rest gets easier.'],[0,'Foundation','This is your starting line, not a verdict. Freedom is built one decision at a time.']].find(x=>a>=x[0])}
+function overall(ps){const sc=ps.filter(p=>p.score!=null);return sc.length?Math.round(sc.reduce((a,p)=>a+p.score,0)/sc.length):null}
+function locked(ps,what){const sc=ps.filter(p=>p.score!=null).length;return `<div class=card><h2>Your ${what} unlocks as you answer</h2><p>Complete at least three areas to see it. <b>${sc} of 8</b> are ready.</p><p>Still needed:</p><ul>${ps.filter(p=>p.score==null).map(p=>`<li><b>${p.name}</b>: ${p.need}</li>`).join('')}</ul><button onclick="go('questionnaire')">Go to questionnaire</button><button class=light onclick="sample()">Try a sample profile</button></div>`}
+
+function renderAssessment(){const ps=assess(),box=el('assess')
+if(ps.filter(p=>p.score!=null).length<3){box.innerHTML=locked(ps,'assessment');return}
+const avg=overall(ps),[,st,msg]=stage(avg),C=2*Math.PI*54,sorted=ps.filter(p=>p.score!=null).sort((a,b)=>a.score-b.score)
+const strong=sorted.filter(p=>p.score>=75).reverse(),weak=sorted.filter(p=>p.score<60)
+box.innerHTML=`<div class="over band"><svg class=ring viewBox="0 0 140 140" width=180 height=180 role=img aria-label="Overall score ${avg} out of 100"><circle cx=70 cy=70 r=54 fill=none stroke="rgba(255,255,255,.18)" stroke-width=14 /><circle cx=70 cy=70 r=54 fill=none stroke="#e8c98f" stroke-width=14 stroke-linecap=round stroke-dasharray="${avg/100*C} ${C}" transform="rotate(-90 70 70)"/><text x=70 y=82 text-anchor=middle>${avg}</text></svg>
+<div><span style="color:#e8c98f;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Your financial freedom stage</span><h2>${st}</h2><p>${msg}</p><p>Scored on ${sorted.length} of 8 areas${sorted.length<8?'. Answer the rest for a fuller picture':''}.</p></div></div>
+<div class=card><h2>Your eight areas</h2>${ps.map(p=>{const [t,c]=status(p.score);return `<div class=pill><b>${p.name}</b><div class="bar ${c}"><i style="width:${p.score??0}%"></i></div><span class="st ${c}">${p.score??'–'} · ${t}</span></div>`}).join('')}
+<p class=hint>75 and above is a strength, 60–74 is steady, below 60 is a focus area. See the FAQ for how each score is worked out.</p></div>
+<div class=two><div class=card><h3 style="margin-top:0">Where you’re strong</h3>${strong.length?'<ul>'+strong.map(p=>`<li><b>${p.name}</b> (${p.score})</li>`).join('')+'</ul>':'<p>No area is at 75 yet. Your plan builds your first strength.</p>'}</div>
+<div class=card><h3 style="margin-top:0">Where to focus</h3>${weak.length?'<ul>'+weak.slice(0,3).map(p=>`<li><b>${p.name}</b> (${p.score})</li>`).join('')+'</ul>':'<p>No area is below 60. Your plan takes your lowest area to the next level.</p>'}</div></div>
+<div class=card><h2>The numbers behind each score</h2>${ps.filter(p=>p.score!=null).map(p=>`<details><summary>${p.name} · ${p.score}</summary>${p.metrics.map(([a,b])=>`<div class=line><span>${a}</span><strong>${esc(b)}</strong></div>`).join('')}</details>`).join('')}</div>
+<button class=next onclick="go('plan')">See my personalized plan →</button>`}
+
+// ----- personalized plan -----
+const GEN={
+cash:(m)=>({why:'Cash flow is the engine. Every other goal is funded from the gap between what comes in and what goes out.',steps:[
+ m.left<0?`Close your <b>${usd0(-m.left)}</b> monthly shortfall first. It decides whether the rest of this plan is possible.`:null,
+ (()=>{const c=[['Travel','travel'],['Recreation','recreation'],['Dining & subscriptions','dining'],['Luxury & upgrades','luxury'],['Other flexible spending','fun']].map(([n,k])=>[n,num(k)]).sort((a,b)=>b[1]-a[1])[0];return c[1]>0?`Your largest flexible category is <b>${c[0]}</b> at ${usd0(c[1])} a month. A 25% cap frees ${usd0(c[1]*.25)} a month, or ${usd0(c[1]*3)} a year.`:null})(),
+ m.margin<.2?`Aim to keep 20% of income unspent: <b>${usd0(.2*m.income)}</b> a month. You are ${usd0(.2*m.income-(m.income-m.essential-m.flex))} away.`:`You already keep ${pct(m.margin)} of income. Give every dollar of it a job before the month starts.`,
+ 'Pay yourself first: on payday, savings and investing move automatically before any spending.',
+ 'Hold a 20-minute money date each week: review transactions, flag surprises, adjust your caps.'],
+ miles:['Every expense tracked for 30 days; caps set on your top three flexible categories','Shortfall closed or margin up 5 points; savings transfer automated','Margin at 15–20% with a written spending plan you actually follow'],
+ commit:['Logged every expense this week','Stayed within my spending caps'],lev:`Your ${pct(m.margin)} margin is your superpower. Point it at your weakest area first.`}),
+reserve:(m)=>({why:'Reserves turn emergencies into inconveniences. They also give you the freedom to say no to a bad job, deal or shift.',steps:[
+ `Your target is <b>${usd0(m.resTarget*m.essential)}</b>: ${m.resTarget} months of ${usd0(m.essential)} essentials. You have ${usd0(m.reserve)}, so the gap is <b>${usd0(m.resGap)}</b>.`,
+ m.resMonths<1?`Start with a one-month mini goal of ${usd0(m.essential)}. One month of cover changes how a surprise bill feels.`:null,
+ m.reserveput>0?(m.resGap/m.reserveput>36?`At your current ${usd0(m.reserveput)} a month the target is <b>${Math.ceil(m.resGap/m.reserveput/12)} years</b> away. Raising it to ${usd0(m.resGap/24)} gets you there in two years.`:`At your current ${usd0(m.reserveput)} a month you reach the target in about <b>${Math.ceil(m.resGap/m.reserveput)} months</b>.`):`You are not contributing yet. ${usd0(m.resGap/12)} a month closes the gap in 12 months; ${usd0(m.resGap/24)} takes 24.`,
+ m.left>0?`Route ${usd0(Math.min(m.left,m.resGap/12))} of your ${usd0(m.left)} unassigned cash here automatically on payday.`:null,
+ 'Keep reserves in a separate high-yield savings account you don’t see every day, not in checking.',
+ 'Write down what counts as an emergency: job loss, medical bills, urgent home or car repair.'],
+ miles:['Separate account open and automatic transfer live','One more month of essentials saved','On schedule to reach '+m.resTarget+' months; reviewed at your 90-day date'],
+ commit:['Emergency fund transfer happened'],lev:`${(m.resMonths||0).toFixed(1)} months of cover gives you room to take smart risks.`}),
+debt:(m)=>{const d=m.debtList||[],t=d[0];return{why:'Debt payments claim future income before you earn it. Every balance you clear gives a raise you keep for good.',steps:[
+ t?`Avalanche order: send every extra dollar to <b>${esc(t.kind)} at ${t.rate}%</b> (${usd0(t.bal)}) and pay minimums on the rest. Order: ${d.map(x=>esc(x.kind)+' '+x.rate+'%').join(' → ')}.`:null,
+ m.extra===0&&m.left>0?`Commit <b>${usd0(Math.max(50,m.left*.5))}</b> a month in extra principal. That is half of your unassigned cash.`:m.extra>0?`Your ${usd0(m.extra)} extra principal is working. Keep it on the highest-rate balance.`:null,
+ m.hi>0?`You carry ${usd0(m.hi)} at 8% or more. Each dollar paid off earns a guaranteed 8% or better.`:null,
+ m.cc>0?'Stop carrying card balances: pay statements in full and use one card only.':null,
+ m.dti>.15?`Debt payments use ${pct(m.dti)} of take-home pay. Get under 15% before new loans, including a practice, car or home upgrade.`:null,
+ d.some(x=>x.kind==='Student loan')?'Before paying student loans ahead, check whether income-driven repayment, refinancing or forgiveness programs fit your situation.':null],
+ miles:['Every debt listed with rate and payoff month; minimums on autopay','Extra principal automated to the highest-rate debt','Highest-rate balance visibly lower; no new consumer debt for 90 days'],
+ commit:['Extra principal went to my highest-rate debt','No new card balance carried'],lev:'Low debt load: keep new borrowing for things that pay you back.'}},
+protection:(m)=>{const T={'Health':'Health insurance is the base layer. Confirm your out-of-pocket maximum is covered by your emergency fund.','Disability or income protection':'Disability income: your ability to earn is your biggest asset. Clinicians should ask about own-occupation coverage that pays if you can’t practise your specialty.','Life or death benefit':'Term life: people depend on your income. Ask a licensed agent to size it against income, debts and goals.','Malpractice':'Malpractice: confirm limits, tail coverage, and that the policy stays active whenever your agent, carrier or employer changes.','Home or renters':'Home or renters insurance protects your belongings and your liability.','Auto':'Auto: check liability limits are high enough to protect what you own.','Umbrella':'Umbrella: with a net worth over $1M, an umbrella policy adds liability cover at low cost.'}
+return{why:'Protection keeps one bad event from undoing years of progress.',steps:[...(m.missCov||[]).map(k=>'<b>Missing:</b> '+T[k]),'Book one review with an independent agent and bring section 7 of this worksheet.','Put every renewal date in your calendar 30 days early.'],
+ miles:['Every policy, premium and renewal date listed in one place','Quotes collected for each missing coverage','Gaps closed, or a dated decision for each one'],commit:['Took one step on an insurance gap'],lev:'Core coverage is in place. Review amounts and exclusions once a year.'}},
+invest:(m)=>({why:'Investing turns income into ownership. Time in the market does more than picking the right investment.',steps:[
+ m.invRate<.15?`You invest ${usd0(m.invCur)} a month, ${pct(m.invRate)} of income. A 15% rate is <b>${usd0(.15*m.invBase)}</b>, so you are ${usd0(.15*m.invBase-m.invCur)} a month away.`:`You invest ${pct(m.invRate)} of income, above the 15% benchmark.`,
+ m.match===0&&['Employed clinician','New graduate','Mixed roles'].includes(val('stage'))?'Ask whether your employer offers a retirement match. It is the first dollar to capture.':null,
+ 'Automate contributions on payday and raise them 1% every 90 days.',
+ 'Use tax-advantaged accounts such as a 401(k)/403(b), IRA or HSA before a taxable account, and confirm the order with your tax professional.',
+ m.yrs!=null?`With ${m.yrs} years to your retirement age, consistency matters more than any single investment choice.`:null],
+ miles:['Accounts listed; contributions automated','Contribution rate up at least 1%','At 15%, or a written plan with a date to get there'],commit:['Investing contributions ran automatically'],lev:`Investing ${pct(m.invRate||0)}: keep it automatic and raise it with every raise.`}),
+freedom:(m)=>({why:'Freedom is when income you don’t trade hours for covers your essentials, and your time becomes yours to choose.',steps:[
+ `Passive income covers <b>${pct(m.fr)}</b> of your essentials. Covering them fully takes ${usd0(Math.max(0,m.essential-m.pass))} more a month.`,
+ m.target&&m.hours>m.target?`You work ${m.hours} h a week against a target of ${m.target} h. Cut ${(m.hours-m.target).toFixed(1)} h, starting with the ${m.admin} h of admin.`:null,
+ m.hours?`Your time earns about <b>${usd0(m.income/(m.hours*4.33))}</b> per active hour. Outsource tasks that cost less than that.`:null,
+ val('idea')?`Test your idea “${esc(val('idea'))}” in ${num('spare')||'a few'} protected hours a week${val('slot')?' ('+esc(val('slot'))+')':''} for 90 days before investing heavily.`:'Choose one income-producing asset to build this year: a rental, a dividend portfolio, a digital product or a business you don’t run daily.'],
+ miles:['Weekly hours tracked; one task delegated','First small step on a side income or passive stream','First recurring passive dollars, or hours down toward your target'],commit:['Protected my freedom hours','Delegated one task'],lev:'Strong freedom ratio: guard your time as fiercely as your money.'}),
+goals:(m)=>({why:'Goals with a date and an account get funded. Goals without them get pushed back.',steps:[...(m.goals||[]).slice(0,4).map(g=>`<b>${esc(g.name)}</b>: ${usd0(g.goal)} goal, ${usd0(g.saved)} saved. `+(g.ml?`It needs ${usd0(g.need)} a month for ${g.ml} months; you plan ${usd0(g.put)}.`:'Add a target month to get a monthly number.')),
+ 'Give each big goal its own account, such as a 529 plan for education, so the money can’t drift.','Fund the nearest goal first, then roll its contribution to the next one.'],
+ miles:['Every goal has an amount, a date and an account','Monthly contributions automated for the nearest goal','Nearest goal on schedule; next goal started'],commit:['Goal savings transfer happened'],lev:'Goals on track: keep contributions automatic.'}),
+habits:(m)=>({why:'Numbers change when habits change. These are the behaviours that make every other step stick.',steps:(m.habits||[]).slice().sort((a,b)=>a.v-b.v).slice(0,3).map(h=>`<b>${h.q}</b> (you rated ${h.v}/5): ${h.t}`),
+ miles:['Two new habits practised every week','Habits on autopilot through calendar, autopay and automation','Re-rate yourself, aiming for +1 point on each focus habit'],commit:['Had my weekly money date'],lev:'Strong habits are what make the numbers stick.'})}
+
+function planData(){const ps=assess(),sc=ps.filter(p=>p.score!=null).sort((a,b)=>a.score-b.score)
+let focus=sc.filter(p=>p.score<60).slice(0,3);if(!focus.length&&sc.length)focus=[sc[0]]
+const steady=sc.filter(p=>!focus.includes(p)&&p.score<75),strong=sc.filter(p=>p.score>=75&&!focus.includes(p))
+focus.forEach(p=>Object.assign(p,GEN[p.key](M)));steady.concat(strong).forEach(p=>Object.assign(p,GEN[p.key](M)))
+return {ps,sc,focus,steady,strong}}
+
+function renderPlan(){const {ps,sc,focus,steady,strong}=planData(),box=el('plan')
+if(sc.length<3){box.innerHTML=locked(ps,'plan');return}
+const ACT={cash:'Sit down for 20 minutes, list last month’s spending, and set a cap on your three biggest flexible categories.',reserve:`Open a separate high-yield savings account and set an automatic transfer of ${usd0(Math.max(M.reserveput||0,(M.resGap||0)/24))} a month.`,debt:`Set up an automatic extra payment to your highest-rate debt${M.debtList&&M.debtList[0]?' ('+M.debtList[0].kind+', '+M.debtList[0].rate+'%)':''}.`,protection:`Book a coverage review for your missing protection${M.missCov&&M.missCov.length?': '+M.missCov.join(', ').toLowerCase():''}.`,invest:'Log in to your retirement account and raise your contribution by 1%.',freedom:'Block your protected hours in your calendar and delegate one admin task this week.',goals:'Open a dedicated account for your nearest goal and automate its monthly amount.',habits:'Put a recurring 20-minute weekly money date in your calendar.'}
+const avg=overall(ps),[,st]=stage(avg),f1=focus[0],first=ACT[f1.key]
+const mod=(p,full)=>`<div class="card mod ${p.score>=60?'m2':''}"><span class=tag>${full?'Focus area':'Steady'} · score ${p.score}</span><h2 style="margin-top:6px">${p.name}</h2><p>${p.why}</p><div class=facts>${p.metrics.slice(0,4).map(([a,b])=>`<span>${a}: <b>${esc(b)}</b></span>`).join('')}</div><h3>Your steps</h3><ol>${p.steps.filter(Boolean).slice(0,full?6:2).map(s=>`<li>${s}</li>`).join('')}</ol>${full?`<h3>90-day milestones</h3><div class=miles>${p.miles.map((x,i)=>`<div><b>Day ${(i+1)*30}</b>${x}</div>`).join('')}</div>`:''}</div>`
+box.innerHTML=`<h1 style="margin-bottom:4px">Your 90-day plan</h1><p>Stage: <b>${st}</b> (${avg}/100). This plan goes deep on ${focus.map(p=>'<b>'+p.name+'</b>').join(', ')}${focus.length>1?', your weakest areas':', your lowest area'}. It keeps your strengths working for you and leaves the rest steady.</p>
+<div class=decide><h2>Your one decision this week</h2><p style="font-size:18px">${esc(first)}</p>${val('first')?`<p>You also wrote: “${esc(val('first'))}”.</p>`:''}<button onclick="go('checkins')">Set up my check-ins →</button></div>
+${M.left>0?`<div class=card><h3 style="margin-top:0">Funding your focus</h3><p>You have <b>${usd0(M.left)}</b> unassigned each month. A starting split: ${usd0(M.left*.5)} to ${focus[0].name.toLowerCase()}, ${usd0(M.left*.3)} to ${(focus[1]||{name:'investing'}).name.toLowerCase()}, and ${usd0(M.left*.2)} to enjoy guilt-free.</p></div>`:''}
+${focus.map(p=>mod(p,true)).join('')}
+${steady.length?`<h2>Keep steady</h2>${steady.map(p=>mod(p,false)).join('')}`:''}
+${strong.length?`<h2>Your strengths</h2><div class=chips>${strong.map(p=>`<div><b>${p.name} · ${p.score}</b><br>${p.lev}</div>`).join('')}</div>`:''}
+${ps.some(p=>p.score==null)?`<div class=card><h3 style="margin-top:0">Unlock the rest of your plan</h3><ul>${ps.filter(p=>p.score==null).map(p=>`<li><b>${p.name}</b>: add ${p.need}</li>`).join('')}</ul></div>`:''}
+${val('priority')||val('result')?`<div class=card><h3 style="margin-top:0">Your own 90-day intention</h3>${[['Priority',val('priority')],['Monthly amount to redirect',val('amount')?usd0(num('amount')):''],['Day-90 result',val('result')],['30-day review',val('check')],['90-day review',val('review')]].filter(x=>x[1]).map(([a,b])=>`<div class=line><span>${a}</span><strong>${esc(b)}</strong></div>`).join('')}</div>`:''}
+<div class="cta band"><h2 style="margin-top:0">Want guidance through these 90 days?</h2><p>${CONFIG.programName} walks you through these steps week by week, with check-ins and coaching from Dr. Sidra Iqbal.</p><p>${CONFIG.programUrl?`<a href="${esc(CONFIG.programUrl)}"><b>Join the ${CONFIG.programName} waitlist →</b></a>`:'<b>Ask Dr. Iqbal about the 90-day program.</b>'}</p><p>Want help applying your plan to your own situation? ${CONFIG.consultUrl?`<a href="${esc(CONFIG.consultUrl)}"><b>Book a 1:1 consult →</b></a>`:`<a href="#feedback" onclick="setTimeout(()=>{el('fbconsult').checked=true;el('fbmailreq').hidden=false},50)"><b>Request a 1:1 consult →</b></a>`}</p></div>
+<p class=hint>This plan is education based on your entries, not financial, tax, legal or insurance advice. Check major decisions with a licensed professional.</p>`}
+
+// ----- check-ins & accountability -----
+let CK={cadence:'weekly',items:[]}
+try{const s=JSON.parse(localStorage.getItem('fem-checkins-v1'));if(s&&Array.isArray(s.items))CK=s}catch(e){}
+function storeCK(){try{localStorage.setItem('fem-checkins-v1',JSON.stringify(CK))}catch(e){}}
+const TYPES=()=>CK.cadence==='weekly'?['Weekly','Monthly','Quarterly']:['Monthly','Quarterly']
+function addP(d,t){const x=new Date(d);if(t==='Weekly')x.setDate(x.getDate()+7);else x.setMonth(x.getMonth()+(t==='Monthly'?1:3));return x}
+function dueOf(t){const last=CK.items.filter(i=>i.type===t).map(i=>i.date).sort().pop();return last?addP(pd(last),t):pd(today())}
+function commitments(){const {focus}=planData(),c=[];(focus||[]).forEach(p=>(p.commit||[]).forEach(x=>c.includes(x)||c.push(x)));if(!c.includes('Had my weekly money date'))c.push(CK.cadence==='weekly'?'Had my weekly money date':'Had my money dates this month');const last=CK.items.slice().sort((a,b)=>a.date.localeCompare(b.date)).pop();if(last&&last.next)c.push('My commitment: '+last.next);return c}
+function streak(){const ds=[...new Set(CK.items.map(i=>i.date))].sort().reverse(),gap=CK.cadence==='weekly'?10:38;if(!ds.length)return 0;let n=1,prev=pd(ds[0]);if((pd(today())-prev)/864e5>gap)return 0;for(const d of ds.slice(1)){const x=pd(d);if((prev-x)/864e5<=gap){n++;prev=x}else break}return n}
+function gcal(t,freq){const d=dueOf(t),ymd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`,base=location.href.split('#')[0]
+return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('FEM '+t.toLowerCase()+' money check-in')+'&details='+encodeURIComponent('Open your FEM financial freedom tracker and complete your '+t.toLowerCase()+' check-in: '+base+'#checkins')+'&dates='+ymd+'T090000/'+ymd+'T092000&recur='+encodeURIComponent('RRULE:FREQ='+freq)}
+function remindHTML(){const T=TYPES(),F={Weekly:'WEEKLY',Monthly:'MONTHLY',Quarterly:'MONTHLY;INTERVAL=3'}
+return `<div class=card><h3 style="margin-top:0">Never miss a check-in</h3><p>Add a repeating reminder to your own calendar. It stays private to you.</p><p>${T.map(t=>`<a href="${gcal(t,F[t])}" target=_blank rel=noopener style="display:inline-block;margin:4px 14px 4px 0"><b>+ ${t} reminder</b></a>`).join('')}</p><p class=hint>Links open Google Calendar. On another calendar, set a repeating event with the same schedule.</p>${CONFIG.storeUrl?`<p>Want reminders, tips and program updates by email? <a href="${esc(CONFIG.storeUrl)}"><b>Join The Balanced Crown list →</b></a></p>`:''}</div>`}
+function setCad(v){CK.cadence=v;storeCK();renderCheckins()}
+function renderCheckins(){const box=el('checkins'),T=TYPES(),now=pd(today()),its=CK.items.slice().sort((a,b)=>b.date.localeCompare(a.date))
+let done=0,tot=0;its.forEach(i=>{const v=Object.values(i.done||{});tot+=v.length;done+=v.filter(Boolean).length})
+const com=commitments(),first=its[its.length-1],latest=its[0]
+const delta=(k,inv)=>first&&latest&&first!==latest&&latest[k]!==''&&first[k]!==''&&latest[k]!=null&&first[k]!=null?(()=>{const d=latest[k]-first[k];return `<strong>${(d>=0?'+':'−')+usd0(Math.abs(d))}</strong>`})():'<strong>—</strong>'
+const scored=its.filter(i=>i.score!=null).reverse()
+assess();const asc=CK.items.slice().sort((a,b)=>a.date.localeCompare(b.date)),lastWith=k=>asc.filter(i=>i[k]!==''&&i[k]!=null).pop(),firstWith=k=>asc.find(i=>i[k]!==''&&i[k]!=null)
+const tgt=(M.resTarget||num('months')||6)*(M.essential||0),resNow=lastWith('reserve')?.reserve??M.reserve,d0=firstWith('debt')?.debt??(M.loans+sum('carbal otherbal')),d1=lastWith('debt')?.debt??d0,lastScore=asc.filter(i=>i.score!=null).pop()?.score??overall(assess())
+const prog=[tgt?['Emergency fund toward your target',resNow/tgt,usd0(resNow)+' of '+usd0(tgt)]:null,d0?['Debt paid down since you started',(d0-d1)/d0,usd0(Math.max(0,d0-d1))+' of '+usd0(d0)]:null,['Commitments kept',tot?done/tot:0,done+' of '+tot],lastScore!=null?['Overall freedom score',lastScore/100,lastScore+' / 100']:null].filter(Boolean)
+box.innerHTML=`<h1 style="margin-bottom:4px">Check-ins</h1><p>Accountability turns a plan into results. Check in on your schedule, tick off your commitments, and watch your numbers move.</p>${keepHTML()}
+<div class=card><h2 style="margin-top:0">Your progress</h2>${prog.map(([a,r,t])=>`<div class=hist style="border:0;padding:8px 0"><div class=line style="border:0;padding:0"><span>${a}</span><strong>${t}</strong></div><div class="bar g" style="height:14px"><i style="width:${Math.max(0,Math.min(100,r*100))}%"></i></div></div>`).join('')}<p class=hint>Bars update with every check-in. Enter your emergency fund and debt balances in each monthly check-in to keep them current.</p></div>
+<div class=card><h3 style="margin-top:0">How often do you want to check in?</h3><div class=cad>
+<label><input type=radio name=cad ${CK.cadence==='weekly'?'checked':''} onchange="setCad('weekly')"><span><b>Weekly + monthly + quarterly</b><br><span class=hint>A 5-minute weekly tracker, a monthly numbers review, and a quarterly re-assessment.</span></span></label>
+<label><input type=radio name=cad ${CK.cadence==='monthly'?'checked':''} onchange="setCad('monthly')"><span><b>Monthly + quarterly only</b><br><span class=hint>No weekly tracker. One monthly review and a quarterly re-assessment.</span></span></label></div>
+<div class=due>${T.map(t=>{const d=dueOf(t),late=d<now;return `<div><span class=hint>${t} check-in</span><strong class="${late?'late':''}">${d<=now?(late?'Overdue':'Due today'):fmtD(d)}</strong><span class=hint>${late?'was due '+fmtD(d):''}</span></div>`}).join('')}</div></div>
+${remindHTML()}<div class=card><div class=stats><div><span class=hint>Current streak</span><strong>${streak()}</strong><span class=hint>check-ins in a row</span></div><div><span class=hint>Commitments kept</span><strong>${tot?pct(done/tot):'—'}</strong><span class=hint>${done} of ${tot}</span></div><div><span class=hint>Emergency fund change</span>${delta('reserve')}<span class=hint>since first check-in</span></div><div><span class=hint>Debt change</span>${delta('debt')}<span class=hint>lower is better</span></div></div>
+${scored.length>1?`<h3>Your score over time</h3><div class=trend>${scored.map(i=>`<div style="height:${i.score}%" title="${i.date}"><span>${i.score}</span></div>`).join('')}</div><p class=hint>Overall score at each quarterly check-in.</p>`:''}</div>
+<form class=card id=ck onsubmit="return false"><h2 style="margin-top:0">New check-in</h2>
+<div class=grid><label>Type<select id=cktype onchange="ckType()">${T.map(t=>`<option>${t}</option>`).join('')}</select></label><label>Date<input type=date id=ckdate value="${today()}"></label></div>
+<h3>Did I keep my commitments?</h3><div class=checks>${com.map((c,i)=>`<label><input type=checkbox id=cc${i} data-c="${esc(c)}">${esc(c)}</label>`).join('')}</div>
+<div id=cknums><h3>My numbers today</h3><div class=grid><label>Emergency fund balance<input type=number inputmode=decimal min=0 id=ckres placeholder="$"></label><label>Total debt outside mortgage<input type=number inputmode=decimal min=0 id=ckdebt placeholder="$"></label><label>Invested this period<input type=number inputmode=decimal min=0 id=ckinv placeholder="$"></label><label>Average weekly work hours<input type=number min=0 max=168 id=ckhrs></label></div></div>
+<div class=grid style="margin-top:14px"><label>How confident do I feel about money?<select id=ckconf>${SCALE.map(s=>`<option>${s}</option>`).join('')}</select></label><label>One win<input type=text id=ckwin></label><label>What got in the way?<input type=text id=ckobs></label><label>My commitment for next time<input type=text id=cknext></label></div>
+<p id=ckq class=hint></p><button onclick="saveCheckin()">Save check-in</button><span id=ckmsg class=hint role=status></span></form>
+<div class=card><h2 style="margin-top:0">History</h2>${its.length?its.map(i=>{const v=Object.values(i.done||{}),k=v.filter(Boolean).length;return `<div class=hist><b>${i.type}</b> · ${fmtD(pd(i.date))}${i.score!=null?' · score '+i.score:''}<div class="bar g"><i style="width:${v.length?k/v.length*100:0}%"></i></div><span class=hint>${k}/${v.length} commitments${i.reserve!==''&&i.reserve!=null?' · reserve '+usd0(i.reserve):''}${i.debt!==''&&i.debt!=null?' · debt '+usd0(i.debt):''}${i.win?' · win: '+esc(i.win):''}${i.next?' · next: '+esc(i.next):''}</span><br><button class=light onclick="delCheckin(${i.id},this)">Delete</button></div>`}).join(''):'<p>No check-ins yet. Your first one sets your baseline.</p>'}
+<p class=hint>Check-ins save automatically on this device only, and they are included in your save code. Save progress now and then as a backup.</p></div>`;ckType()}
+function ckType(){const t=val('cktype');if(!el('ckq'))return;el('ckq').innerHTML=t==='Quarterly'?'Quarterly check-in: update your questionnaire answers first. Your current overall score is saved with this check-in.':t==='Monthly'?'Monthly check-in: update the numbers below and re-rate your habits in section 13 if they’ve changed.':'Weekly check-in: five minutes. Tick your commitments and note one win.'}
+function saveCheckin(){const done={};document.querySelectorAll('#ck [data-c]').forEach(x=>done[x.dataset.c]=x.checked);const n=id=>val(id)===''?'':num(id)
+const it={id:Date.now(),type:val('cktype'),date:val('ckdate')||today(),done,reserve:n('ckres'),debt:n('ckdebt'),inv:n('ckinv'),hrs:n('ckhrs'),conf:parseInt(val('ckconf')),win:val('ckwin'),obs:val('ckobs'),next:val('cknext'),score:val('cktype')==='Quarterly'?overall(assess()):null}
+CK.items.push(it);storeCK();renderCheckins();el('ckmsg').textContent='Check-in saved on this device. Tap “Save progress now” above to back it up.'}
+function delCheckin(id,b){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Click again to delete';return}CK.items=CK.items.filter(i=>i.id!==id);storeCK();renderCheckins()}
+
+// ----- save / resume -----
+function snapshot(){return {version:'FEM-finance-1',counts:Object.fromEntries(Object.keys(groups).map(k=>[k,el(k).childElementCount])),values:Object.fromEntries([...form.querySelectorAll('input,select,textarea')].map(x=>[x.id,x.value])),checkins:CK}}
+function keepHTML(){let lb='';try{lb=localStorage.getItem('fem-lastbackup')||''}catch(e){}
+return `<div class=keep><b>Save your progress, or you could lose it.</b><p>Your answers and check-ins are stored only in this browser on this device. They are not sent to Dr. Iqbal or anyone else, so no one can recover them for you. They can be lost if you clear your browser data, use private or incognito mode, or switch phones or computers.</p><p>Tap <b>Save progress</b> and keep your code in a safe place, such as a private note or password manager. Last backup: <b>${lb?fmtD(pd(lb)):'never'}</b>.</p><button onclick="go('questionnaire');openSave()">Save progress now</button></div>`}
+function showKeep(){el('keep1').innerHTML=keepHTML();if(!el('v-checkins').hidden)renderCheckins()}
+function togglePanel(id){el(id).hidden=!el(id).hidden}
+function openSave(){const s=JSON.stringify(snapshot());el('code').value=s;el('save').hidden=false;el('status').textContent='Keep your save code private. It contains your answers in plain text.';try{localStorage.setItem('fem-lastbackup',today())}catch(e){}showKeep()}
+let DL=null
+try{window.claude&&claude.use&&claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function saveFile(b){if(!DL){try{const u=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='FEM-private-'+(val('asof')||today())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);b.textContent='Downloaded'}catch(e){b.textContent='Use Copy code instead'}return}try{await DL.save({filename:'FEM-private-'+(val('asof')||today())+'.json',data:JSON.stringify(snapshot())});b.textContent='Saved'}catch(e){b.textContent='Not saved. Use Copy code instead'}}
+function copyText(id,b){navigator.clipboard.writeText(el(id).value).then(()=>b.textContent='Copied',()=>{el(id).select();b.textContent='Select and copy'})}
+function restore(obj){if(obj.version!=='FEM-finance-1'||!obj.values||!Object.keys(groups).every(k=>Number.isInteger(obj.counts?.[k])&&obj.counts[k]>=0&&obj.counts[k]<=500))throw Error()
+for(const k in groups){el(k).replaceChildren();for(let i=0;i<Math.max(1,obj.counts[k]);i++)add(k)}
+form.querySelectorAll('input,select,textarea').forEach(x=>x.value=obj.values[x.id]??'')
+if(obj.checkins&&Array.isArray(obj.checkins.items)){CK=obj.checkins;storeCK()}calc();autosave()}
+function restoreText(t){try{restore(JSON.parse(t));el('status').textContent='Saved answers restored.';el('resume').hidden=true}catch(e){el('status').textContent='That doesn’t look like a valid FEM save code.'}}
+el('load').onchange=async e=>{try{restoreText(await e.target.files[0].text())}finally{e.target.value=''}}
+window.onbeforeprint=()=>{calc();form.querySelectorAll('input,select,textarea').forEach(x=>{if(x.nextElementSibling)x.nextElementSibling.textContent=x.value})}
+
+// ----- sample profile (fictional, for demos) -----
+function sample(){const v={asof:today(),stage:'Employed clinician',role:'General dentist',phase:'Paying down debt',age:34,retire:60,adults:2,earners:2,kids:2,depend:3,drivers:2,cars:2,goal:'Work four days a week',clinical:40,admin:8,sidehours:0,weeks:48,target:36,spare:5,slot:'Saturday mornings',idea:'Online CE course for new graduates',gross:18000,pay:13500,extra:800,partner:4200,payroll:2400,passive0_kind:'Dividends',passive0_cash:150,passive0_label:'Brokerage dividends',passive0_stable:'Variable',tenure:'Own with mortgage',home:4200,hoa:80,utility:420,repair:250,homevalue:620000,mortbal:480000,mortrate:6.5,mortend:'2054-06',primary:850,fuel:220,maint:90,park:40,carpay:520,carcost:180,carvalue:52000,carbal:38000,otherbal:21000,phone:230,care:1400,family:300,workcost:180,fixed:150,food:1300,medical:150,household:350,otherbasic:200,
+policy0_kind:'Health',policy0_via:'Payroll deduction',policy1_kind:'Malpractice',policy1_via:'Employer or practice',policy2_kind:'Auto • primary car',policy2_via:'Paid separately',policy2_cost:210,policy3_kind:'Home or renters',policy3_via:'Mortgage escrow',
+loan0_kind:'Student loan',loan0_bal:285000,loan0_rate:6.8,loan0_min:2900,loan0_plus:0,loan0_end:'2038-01',loan1_kind:'Credit card balance',loan1_bal:7400,loan1_rate:23.9,loan1_min:250,loan1_plus:0,
+child0_age:6,child0_type:'Private',child0_plan:'Private',child0_tuition:1100,child0_school:150,child0_start:'2038-08',child0_method:'529 plan',child0_goal:120000,child0_saved:9000,child0_put:300,child1_age:3,child1_type:'Not school age',child1_plan:'Public',child1_start:'2041-08',child1_goal:100000,child1_saved:3000,child1_put:150,
+checking:6500,reserve:9000,months:6,reserveput:200,cash:2000,cashput:0,travel:600,recreation:250,dining:700,luxury:300,fun:200,funbal:1500,event0_kind:'Travel',event0_when:'2027-07',event0_cost:8000,event0_saved:1500,event0_put:400,
+asset0_kind:'401(k), 403(b) or similar',asset0_value:96000,asset0_stocks:80000,asset0_add:0,asset0_match:450,asset1_kind:'IRA or Roth IRA',asset1_value:22000,asset1_stocks:22000,asset1_add:0,
+h1:SCALE[2],h2:SCALE[1],h3:SCALE[3],h4:SCALE[1],h5:SCALE[2],h6:SCALE[3],h7:SCALE[1],h8:SCALE[0],priority:'Reduce debt'}
+restore({version:'FEM-finance-1',counts:{passive:1,policy:4,loan:2,child:2,event:1,asset:2},values:v});el('status').textContent='Fictional sample profile loaded. Replace it with your own numbers, or reload the page to clear it.'}
+
+// ----- FAQ -----
+const FAQ=[['Who is this for?','Healthcare professionals and their households: students and new graduates, employed clinicians, contractors and practice owners. It works for anyone who wants a clear picture of where their money stands and a plan built around it.'],
+['Is my information private?','Yes. Everything runs in your browser and is saved only on your own device. Nothing you enter is sent to Dr. Iqbal or anyone else, and there is no account or login. Keep names, account numbers and policy numbers out. To use another device, or as a backup, use Save progress and keep the code somewhere private. On a shared computer, use “Clear my data on this device” when you finish.'],
+['How long does it take?','Most people need 20–40 minutes. You can save at any point and resume later. Your assessment unlocks after three of the eight areas are complete.'],
+['What if I don’t know an exact number?','Use your best estimate. Blank amounts count as zero, and the assessment tells you which areas still need answers. An honest estimate today beats a perfect number you never enter.'],
+['How are my scores calculated?','Each area is scored 0–100 against a common benchmark. Cash flow: the share of income left after spending (30%+ scores full marks). Reserves: months of essentials covered versus your target. Debt: non-mortgage payments as a share of take-home pay, minus points for high-interest and card balances. Protection: core coverage in place for your situation. Investing: the share of income invested (15% scores full marks). Time & freedom: how much of your essentials passive income covers, plus work hours versus your target. Goals: how on-track your education and event savings are. Habits: your self-ratings.'],
+['What do Strength, Steady and Focus area mean?','75 and above is a strength, 60–74 is steady, and below 60 is a focus area. Your plan goes deep on up to three focus areas, starting with the weakest, and keeps the others running.'],
+['Why does my plan only cover two or three areas?','Trying to fix everything at once is how plans get abandoned. Focusing on your weakest areas gives the biggest change in 90 days. Re-assess each quarter and your plan moves to the next areas.'],
+['Weekly or monthly check-ins: which should I choose?','Weekly check-ins build momentum and catch slips early, and take about five minutes. If weekly feels like too much, switch to monthly + quarterly at any time in the Check-ins tab. Your history is kept either way.'],
+['Where are my answers and check-ins kept?','Only in this browser on this device. They save automatically, so your tracker is waiting when you return. They are also inside your save code. If you clear your browser data or switch devices, restore from your save code.'],
+['How often should I retake the assessment?','Every quarter. Update your answers, save a quarterly check-in, and your score history shows your progress.'],
+['Is this financial advice?','No. This is an educational planning tool based on your own entries. It does not forecast investment returns. For investment, tax, legal or insurance decisions, speak with a licensed professional.'],
+['How can I get more help?',`${CONFIG.programName} is Dr. Sidra Iqbal’s guided 90-day program. It walks you through your plan with structure, check-ins and coaching.`]]
+el('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')
+
+// ----- feedback -----
+let stars=0
+el('stars').innerHTML=[1,2,3,4,5].map(n=>`<button type=button aria-pressed=false onclick="setStars(${n})">${n}</button>`).join('')
+function setStars(n){stars=n;el('stars').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i<n))}
+async function sendFeedback(){if(el('fbconsult').checked&&!/^\S+@\S+\.\S+$/.test(val('fbmail'))){el('fberr').textContent='Add your email so Dr. Iqbal’s team can reach you about a consult.';el('fbmail').focus();return}el('fberr').textContent=''
+const consult=el('fbconsult').checked;const f={_subject:consult?'CONSULT REQUEST – FEM assessment':'FEM assessment feedback',consult:consult?'YES – wants a 1:1 consult':'',rating:stars||'',fit:val('fit'),best:val('best'),join:val('join'),stage:val('fbstage'),missing:val('miss'),change:val('add'),name:val('fbname'),email:val('fbmail'),date:today()}
+const text=Object.entries(f).filter(x=>x[1]!==''&&x[0]!=='_subject').map(([k,v])=>k+': '+v).join('\n');let sent=false
+if(CONFIG.feedbackEndpoint){try{const r=await fetch(CONFIG.feedbackEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(f)});sent=r.ok}catch(e){}}
+const book=consult?`<p>${CONFIG.consultUrl?`You can also book your consult directly: <a href="${esc(CONFIG.consultUrl)}">book a 1:1 call</a>.`:'Dr. Iqbal’s team will email you about next steps for your consult.'}</p>`:''
+el('fbout').innerHTML=sent?`<div class=card><h3 style="margin-top:0">Thank you, your ${consult?'consult request':'feedback'} was sent.</h3>${book}</div>`:`<div class=card><h3 style="margin-top:0">Thank you. One last step</h3><p>Copy your feedback and send it${CONFIG.feedbackEmail?` to <b>${esc(CONFIG.feedbackEmail)}</b> (<a href="mailto:${esc(CONFIG.feedbackEmail)}?subject=${encodeURIComponent(f._subject)}&body=${encodeURIComponent(text)}">open in email</a>)`:' to Dr. Iqbal’s team'}.</p>${book}<textarea id=fbtext rows=6 readonly>${esc(text)}</textarea><button onclick="copyText('fbtext',this)">Copy feedback</button></div>`
+el('fbout').scrollIntoView()}
+
+function autosave(){try{localStorage.setItem('fem-answers-v1',JSON.stringify({...snapshot(),checkins:undefined}))}catch(e){}}
+function clearAll(b){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Click again to erase everything on this device';return}
+try{localStorage.removeItem('fem-answers-v1');localStorage.removeItem('fem-checkins-v1')}catch(e){}
+CK={cadence:'weekly',items:[]};for(const k in groups){el(k).replaceChildren();add(k)}form.querySelectorAll('input,select,textarea').forEach(x=>x.value='');calc();b.dataset.armed='';b.textContent='Clear my data on this device';el('status').textContent='Your answers and check-ins were erased from this device.'}
+try{const s=localStorage.getItem('fem-answers-v1');if(s){restore(JSON.parse(s));el('status').textContent='Welcome back. Your saved answers are loaded.'}}catch(e){}
+showKeep();form.addEventListener('input',()=>{calc();autosave()});form.addEventListener('change',()=>{calc();autosave()});calc();route()
+</script></body></html>
