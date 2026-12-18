@@ -243,11 +243,14 @@ label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 </section>
 
 <style>
-.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.books{grid-template-columns:1fr}}
 .book{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .book h4{font:600 20px "Playfair Display",serif;margin:8px 0 2px}
 .book .au{color:var(--mute);font-size:13px;font-weight:700}
 .book p{color:#4a4037;font-size:14px;margin:10px 0 0}
+.book{display:block;color:inherit;text-decoration:none;transition:border-color .15s}.book:hover{border-color:#c9a96a}
+.book .get{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--gold)}
 </style>
 <section class="wide">
   <div class="sec"><div class="k">Read these</div><h2>Books Worth Your Time</h2><p>A short starter shelf — the ones that actually changed how I think about money, not just what I do with it.</p><hr></div>
@@ -305,7 +308,7 @@ drawH("all");
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t===b));drawH(b.dataset.l)});
 
 const B=[["The Psychology of Money","Morgan Housel","Money is behavior, not math. This is the book that explains why smart people do strange things with it — and how to not be one of them."],["I Will Teach You to Be Rich","Ramit Sethi","The systems book: automate the boring parts, spend on what you love, cut what you don't. Practical from page one."],["Rich Dad Poor Dad","Robert T. Kiyosaki","The mindset shift that started it for so many of us: assets pay you, liabilities cost you. Simple idea, life-changing once it lands."],["Your Money or Your Life","Vicki Robin & Joe Dominguez","Every dollar costs you hours of your life. This book makes you count them — and decide what your time is actually for."]];
-$("books").innerHTML=B.map(b=>`<div class="book"><div style="color:var(--gold)">♛</div><h4>${b[0]}</h4><div class="au">${b[1]}</div><p>${b[2]}</p></div>`).join('');
+$("books").innerHTML=B.map(b=>{const u='https://www.amazon.com/s?k='+encodeURIComponent(b[0]+' '+b[1]);return `<a class="book" href="${u}" target="_blank" rel="noopener"><div style="color:var(--gold)">♛</div><h4>${b[0]}</h4><div class="au">${b[1]}</div><p>${b[2]}</p><span class="get">Get the book →</span></a>`}).join('');
 
 const n=id=>Math.max(0,parseFloat($(id).value)||0);
 const $$=v=>"$"+Math.round(v).toLocaleString("en-US");
