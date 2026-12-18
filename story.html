@@ -52,6 +52,9 @@ img{max-width:100%;display:block}
 .hero h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:-.02em;font-weight:600;margin:0 0 18px}
 .hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
 .hero h1 .underline{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:5px;text-underline-offset:6px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.hero-photo{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:150px 150px 18px 18px;border:1px solid #e2d3b4;background:#efe6d4;box-shadow:0 18px 40px -24px rgba(26,22,18,.45);margin-top:6px}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr;gap:22px}.hero-photo{order:-1;width:min(190px,50vw);height:min(238px,62.5vw);object-position:50% 20%;margin:0}}
 .hero-lede{font-size:clamp(18px,2.4vw,22px);line-height:1.5;color:var(--ink-2);max-width:680px;margin:0 0 8px}
 .hero-lede strong{color:var(--ink)}
 .hero-byline{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -193,8 +196,13 @@ footer p{font-size:13px;color:var(--ink-3);text-align:center;max-width:640px;mar
       <span class="pill">15 years in dentistry — since 2011 · practiced in 3 countries</span>
       <span class="pill">Now in leadership training at Harvard Medical School</span>
     </div>
+    <div class="hero-grid">
+      <div>
     <h1>I didn't get lucky.<br>I <em>restarted</em> —<br>more times than<br>I can <span class="underline">count.</span></h1>
     <p class="hero-lede">I'm an immigrant dentist who arrived with <strong>no money, no family, no parents, no husband, no status</strong> to lean on. Six years ago, in the middle of the pandemic, I was going through a divorce and a custody battle — left in the streets by my ex, a single mom. I did dental school <strong>again</strong> in a new country, paid off <strong>$1 million in debt — my student loan and both practices</strong>, and manifested my way to a life where I work <strong>2 clinical days instead of 6</strong>. Now: a thriving marriage, 3 kids, 2 debt-free dental practices — both built by me from zero patients — a real estate portfolio of commercial, single-family homes and flips, and my 3rd and 4th office on the way. I'm changing the trajectory — from being a dentist to a builder. This page is exactly how — so you can see what's real, and what's possible for you.</p>
+      </div>
+      <img class="hero-photo" src="photo-sidra-story.webp" width="480" height="640" alt="Dr. Sidra Iqbal">
+    </div>
     <div class="callout goldbox" style="margin-top:18px;max-width:680px">
       <p style="margin:0"><strong>Not only for dentists.</strong> My story is dentistry — the math isn't. The Career Track, your freedom number, the Freedom Map calculators, the Restart Worksheet, and the 90-Day Restart work in <strong>any career field</strong>. If your job is eating the life it was supposed to fund, this page is for you too.</p>
     </div>
