@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1f1a16;--card:#2a241f;--card2:#322a22;--line:#3d342b;--ink:#f3ece2;--mute:#b9ab9a;--gold:#e8c98f;--sun:#fde08a;--sun-ink:#2a1f0c}
+:root{color-scheme:light;--bg:#fbf9f5;--card:#ffffff;--card2:#f6f1e8;--line:#e6ddcd;--ink:#1a1612;--mute:#7a6d5f;--gold:#9a7431;--sun:#1a1612;--sun-ink:#fbf3df}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
@@ -27,17 +27,17 @@ a{color:inherit}
 .btn:focus-visible,button:focus-visible,input:focus-visible+span{outline:2px solid var(--sun);outline-offset:3px}
 
 .hero{text-align:center;padding:48px 0 10px}
-.pill{display:inline-block;background:#3a3024;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 16px;border-radius:999px}
+.pill{display:inline-block;background:#f3ead9;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 16px;border-radius:999px}
 .hero h1{font-size:clamp(36px,7vw,52px);margin:18px 0 10px}
 .hero h1 em{color:var(--gold)}
 .by{color:var(--mute);font-size:15px}
 .by b{color:var(--ink)}
-.intro{color:#d9cdbd;margin:26px 0 0}
+.intro{color:#3d352d;margin:26px 0 0}
 .intro b{color:var(--ink)}
 .priv{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute);margin:22px 0 0}
 .priv b{color:var(--ink)}
 
-.prog{position:sticky;top:0;z-index:5;background:rgba(31,26,22,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:30px}
+.prog{position:sticky;top:0;z-index:5;background:rgba(251,249,245,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:30px}
 .prog .row{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:700}
 .prog .bar{height:6px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
 .prog .bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .25s}
@@ -48,28 +48,28 @@ a{color:inherit}
 .part p.sub{color:var(--mute);margin:8px 0 0}
 
 .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
-.q.done{border-color:#5a4a33}
+.q.done{border-color:#d9c29a}
 .q h3{font:700 17px/1.4 "DM Sans",sans-serif;margin:0 0 12px}
 .q h3 .n{color:var(--gold);margin-right:6px}
 .opts{display:grid;gap:8px}
 .opt{position:relative;display:block;cursor:pointer}
 .opt input{position:absolute;opacity:0;pointer-events:none}
-.opt span{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#d9cdbd;font-size:15px;line-height:1.45;background:var(--card2)}
-.opt:hover span{border-color:#6b5a40}
-.opt input:checked+span{border-color:var(--sun);background:#3a3024;color:var(--ink);box-shadow:inset 3px 0 0 var(--sun)}
+.opt span{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#3d352d;font-size:15px;line-height:1.45;background:var(--card2)}
+.opt:hover span{border-color:#c9a46a}
+.opt input:checked+span{border-color:var(--sun);background:#f3ead9;color:var(--ink);box-shadow:inset 3px 0 0 var(--sun)}
 
 .go{text-align:center;padding:40px 0 10px}
 .go p{color:var(--mute);font-size:14px;margin:12px 0 0}
 
 #result{display:none;padding:30px 0 20px}
-.res{background:linear-gradient(160deg,#3a3024,#2a241f 60%);border:1px solid #5a4a33;border-radius:20px;padding:28px 22px;text-align:center}
+.res{background:linear-gradient(160deg,#f3ead9,#ffffff 60%);border:1px solid #e2d3b4;border-radius:20px;padding:28px 22px;text-align:center}
 .res .k{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em}
 .grade{width:96px;height:96px;margin:16px auto 6px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:grid;place-items:center;font:700 46px "Playfair Display",serif}
 .res h2{font-size:clamp(28px,5vw,36px);margin-top:8px}
-.res p{color:#d9cdbd;margin:12px auto 0;max-width:540px}
+.res p{color:#3d352d;margin:12px auto 0;max-width:540px}
 .scale{margin:26px 0 4px;text-align:left}
 .scale .ends{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute)}
-.scale .track{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#6b5a40,var(--gold),var(--sun));margin:8px 0}
+.scale .track{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#e2d3b4,var(--gold),#1a1612);margin:8px 0}
 .scale .dot{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--sun)}
 .scale .mid{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
 
@@ -78,7 +78,7 @@ a{color:inherit}
 .rung b.g{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font:700 17px "Playfair Display",serif;color:var(--gold)}
 .rung div{font-size:14px;color:var(--mute);line-height:1.4}
 .rung div b{color:var(--ink)}
-.rung.on{border-color:var(--sun);background:#3a3024}
+.rung.on{border-color:var(--sun);background:#f3ead9}
 .rung.on b.g{background:var(--sun);color:var(--sun-ink);border-color:var(--sun)}
 
 .secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
@@ -92,9 +92,9 @@ a{color:inherit}
 
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
 .box h3{font-size:21px;margin-bottom:8px}
-.box ul{margin:0;padding-left:20px;color:#d9cdbd}
+.box ul{margin:0;padding-left:20px;color:#3d352d}
 .box li{margin:6px 0}
-.box p{color:#d9cdbd;margin:0}
+.box p{color:#3d352d;margin:0}
 .note{font-style:italic;font:italic 500 18px/1.55 "Playfair Display",serif;color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 20px 40px;text-align:center;color:var(--mute);font-size:13px}

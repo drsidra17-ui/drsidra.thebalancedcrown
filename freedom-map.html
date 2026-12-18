@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1f1a16;--card:#2a241f;--card2:#322a22;--line:#3d342b;--ink:#f3ece2;--mute:#b9ab9a;--gold:#e8c98f;--sun:#fde08a;--sun-ink:#2a1f0c}
+:root{color-scheme:light;--bg:#fbf9f5;--card:#ffffff;--card2:#f6f1e8;--line:#e6ddcd;--ink:#1a1612;--mute:#7a6d5f;--gold:#9a7431;--sun:#1a1612;--sun-ink:#fbf3df}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;margin:0}
@@ -39,13 +39,13 @@ a{color:inherit}
 
 <style>
 .hero{text-align:center;padding:48px 0 8px}
-.pill{display:inline-block;background:#3a3024;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 16px;border-radius:999px}
+.pill{display:inline-block;background:#f3ead9;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 16px;border-radius:999px}
 .hero h1{font-size:clamp(40px,8vw,58px);margin:20px 0 10px}
 .hero h1 em{color:var(--gold)}
 .by{color:var(--mute);font-size:15px}
 .by b{color:var(--ink)}
 .quote{font:italic 500 clamp(19px,3.4vw,24px)/1.55 "Playfair Display",serif;margin:30px 0}
-.story p{color:#d9cdbd;margin:0 0 18px}
+.story p{color:#3d352d;margin:0 0 18px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 12px;text-align:center}
 .stat b{display:block;font:600 clamp(26px,4.5vw,34px) "Playfair Display",serif}
@@ -86,7 +86,7 @@ a{color:inherit}
 </section>
 
 <style>
-.privacy{background:#2f281d;border:1px solid #4a3e2a;border-radius:16px;padding:18px 20px;margin:0 0 18px;font-size:14px;color:#d9cdbd}
+.privacy{background:#f6efe1;border:1px solid #e2d3b4;border-radius:16px;padding:18px 20px;margin:0 0 18px;font-size:14px;color:#3d352d}
 .privacy h3{font-size:18px;color:var(--gold);margin-bottom:6px}
 .privacy ul{margin:8px 0 12px;padding-left:18px}
 .privacy li{margin-bottom:4px}
@@ -101,17 +101,17 @@ a{color:inherit}
 .calc>p{color:var(--mute);margin:0 0 18px;font-size:15px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-.in{display:flex;align-items:center;gap:6px;background:#1b1612;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;color:var(--mute)}
+.in{display:flex;align-items:center;gap:6px;background:#ffffff;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;color:var(--mute)}
 .in input{flex:1;width:100%;background:none;border:0;color:var(--ink);font:500 16px "DM Sans",sans-serif;outline:none}
 .res{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
 .res .big{font:600 clamp(28px,5vw,34px) "Playfair Display",serif}
 .res .big span{color:var(--gold)}
 .res p{margin:6px 0 0;color:var(--mute);font-size:14px}
-.bar{height:10px;background:#3a3129;border-radius:9px;overflow:hidden;margin:10px 0 6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a46a,var(--sun));border-radius:9px;transition:width .3s}
+.bar{height:10px;background:#efe6d4;border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d9b877,#9a7431);border-radius:9px;transition:width .3s}
 .row{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;font-size:13px;margin-top:10px}
 .row .bar{margin:0}
-.mine{background:#2f281d;border:1px solid #4a3e2a;border-radius:12px;padding:14px;margin-top:14px;font-size:14px}
+.mine{background:#f6efe1;border:1px solid #e2d3b4;border-radius:12px;padding:14px;margin-top:14px;font-size:14px}
 .saved{color:var(--mute);font-size:13px;text-align:center;margin:-4px 0 18px;min-height:20px}
 </style>
 <section class="wide" id="numbers">
@@ -174,8 +174,8 @@ label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 .move{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
 .move .lvl-tag{display:inline-block;font:700 12px "DM Sans",sans-serif;letter-spacing:.05em;background:var(--sun);color:var(--sun-ink);padding:4px 12px;border-radius:999px}
 .move h3{font-size:26px;margin:12px 0 8px}
-.move p{color:#d9cdbd;margin:0 0 12px}
-.move ol{margin:0;padding-left:20px;color:#d9cdbd}
+.move p{color:#3d352d;margin:0 0 12px}
+.move ol{margin:0;padding-left:20px;color:#3d352d}
 .move li{margin-bottom:8px}
 .move li b{color:var(--ink)}
 </style>
@@ -245,7 +245,7 @@ label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 .book{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .book h4{font:600 20px "Playfair Display",serif;margin:8px 0 2px}
 .book .au{color:var(--mute);font-size:13px;font-weight:700}
-.book p{color:#d1c4b3;font-size:14px;margin:10px 0 0}
+.book p{color:#4a4037;font-size:14px;margin:10px 0 0}
 </style>
 <section class="wide">
   <div class="sec"><div class="k">Read these</div><h2>Books Worth Your Time</h2><p>A short starter shelf — the ones that actually changed how I think about money, not just what I do with it.</p><hr></div>
@@ -253,14 +253,14 @@ label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
 </section>
 
 <style>
-.guide{background:#15110e;border:1px solid var(--line);border-radius:24px;padding:44px 24px;text-align:center;margin:56px auto 0}
+.guide{background:linear-gradient(180deg,#f3ead9,#ffffff);border:1px solid #e2d3b4;border-radius:24px;padding:44px 24px;text-align:center;margin:56px auto 0}
 .guide h2{font-size:clamp(30px,5vw,38px);margin:12px 0}
-.guide h2 em{color:var(--sun)}
-.guide p{max-width:420px;margin:0 auto 22px;color:#d9cdbd}
+.guide h2 em{color:var(--gold)}
+.guide p{max-width:420px;margin:0 auto 22px;color:#3d352d}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
 .sign{font:italic 500 17px "Playfair Display",serif;color:var(--gold)}
-.disc{color:#8f8273;font-size:13px;text-align:center;max-width:620px;margin:36px auto 60px}
+.disc{color:var(--mute);font-size:13px;text-align:center;max-width:620px;margin:36px auto 60px}
 </style>
 <section class="wide" id="guide">
   <div class="guide">
