@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5-Minute Freedom Worksheet · Dr. Sidra Iqbal</title>
+<meta name="description" content="A 5-minute worksheet: your Freedom Number, emergency fund, loan payoff order, debt-free date and paycheck plan. Private: nothing leaves your phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf9f5;--card:#fff;--line:#e6ddcd;--ink:#1a1612;--body:#4a4037;--mute:#7a6d5f;--gold:#9a7431;--goldT:#7e5d24;--gold-lt:#d9b26a;--cream:#f3ead9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.15}
+em{font-style:italic;color:var(--goldT);font-weight:500}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:18px}
+.top a{color:var(--goldT);font-weight:700;text-decoration:none}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--goldT);margin:0 0 6px}
+.hero h1{font-size:clamp(30px,7vw,42px)}
+.hero p{color:var(--body);margin:10px 0 0}
+.lock{display:flex;gap:8px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:10px 14px;font-size:14px;margin:16px 0 4px;color:var(--body)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.step h2{font-size:22px;display:flex;gap:10px;align-items:center}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold-lt);font:700 15px "DM Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+label small{font-weight:400;color:var(--mute)}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:500}
+.pct{position:relative}
+.pct::after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+input,select,textarea{width:100%;font:500 17px "DM Sans",sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+.money input{padding-left:24px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold-lt);outline-offset:1px;border-color:var(--gold)}
+textarea{min-height:46px;resize:vertical;font-size:16px}
+.loan{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;margin-bottom:8px}
+.loan input{font-size:16px}
+@media(max-width:520px){.loan{grid-template-columns:1fr 1fr}.loan>input{grid-column:1/-1}.loanhead{display:none!important}.loan{padding-bottom:10px;border-bottom:1px dashed var(--line)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{flex-direction:row;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;background:#fff;min-height:44px;align-items:center}
+.chips input:checked+span{color:var(--ink)}
+.chips label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips label:has(input:focus-visible){outline:3px solid var(--gold-lt)}
+.out{background:var(--ink);color:#f6efe3;border-radius:22px;padding:20px;margin-top:22px}
+.out .eyebrow{color:var(--gold-lt)}
+.out h2{color:#fff;font-size:26px;margin-bottom:12px}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,11vw,60px);font-weight:700;color:var(--gold-lt);line-height:1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi{background:#2a241e;border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:#fff}
+.kpi span{font-size:13px;color:#d8cfc2}
+.sec{margin-top:18px;border-top:1px solid #3d352d;padding-top:14px}
+.sec h3{font-size:19px;color:#fff;margin-bottom:8px}
+.sec p,.sec li{color:#d8cfc2;font-size:15px}
+.sec ol{margin:0;padding-left:20px}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:8px 0 10px;background:#3d352d}
+.bar i{display:block;height:100%}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px;color:#d8cfc2}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.warn{color:#f2b8a8}
+.plan{background:#2a241e;border-radius:14px;padding:14px;margin-top:8px;font-size:15px;color:#f6efe3;white-space:pre-line}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:700 15px "DM Sans",sans-serif;border:0;border-radius:999px;padding:12px 18px;min-height:46px;cursor:pointer;background:var(--gold-lt);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:transparent;color:#fff;border:1.5px solid #6b6255}
+.foot{font-size:13px;color:var(--mute);margin-top:22px;text-align:center}
+.foot a{color:var(--goldT)}
+.timer{font-size:13px;font-weight:700;color:var(--goldT);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+@media print{body{background:#fff}.top,.btns,.lock,.foot .np{display:none}.out{-webkit-print-color-adjust:exact;print-color-adjust:exact}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html">← The Balanced Crown</a><span class="timer">⏱ About 5 minutes</span></div>
+
+<header class="hero">
+<p class="eyebrow">Dentistry is evolving · Workshop</p>
+<h1>Your 5-minute <em>Freedom Worksheet</em></h1>
+<p>Type rough numbers. Honest beats perfect. Your Freedom Number, emergency fund, loan payoff order and paycheck plan update as you go.</p>
+<div class="lock"><span aria-hidden="true">🔒</span><span>Private: nothing you type leaves this phone. It's saved only on this device, so you can come back to it.</span></div>
+</header>
+
+<section class="step">
+<h2><span class="n">1</span>What your life costs each month</h2>
+<p class="hint">The life you want, not just what you spend now.</p>
+<div class="grid">
+<label>Housing<small>Rent or mortgage, utilities</small><span class="money"><input inputmode="decimal" id="c_house" placeholder="0"></span></label>
+<label>Transportation<small>Car, gas, insurance</small><span class="money"><input inputmode="decimal" id="c_car" placeholder="0"></span></label>
+<label>Food &amp; everyday living<small>Groceries, dining, phone</small><span class="money"><input inputmode="decimal" id="c_food" placeholder="0"></span></label>
+<label>Family &amp; kids<small>Childcare, support, pets</small><span class="money"><input inputmode="decimal" id="c_family" placeholder="0"></span></label>
+<label>Insurance &amp; health<small>Health, disability, life</small><span class="money"><input inputmode="decimal" id="c_ins" placeholder="0"></span></label>
+<label>Joy<small>Travel, fun, your CE</small><span class="money"><input inputmode="decimal" id="c_joy" placeholder="0"></span></label>
+</div>
+</section>
+
+<section class="step">
+<h2><span class="n">2</span>Your money now</h2>
+<div class="grid">
+<label>Expected monthly take-home<small>After taxes, as an attending</small><span class="money"><input inputmode="decimal" id="income" placeholder="0"></span></label>
+<label>Savings you have today<small>Cash you could reach</small><span class="money"><input inputmode="decimal" id="savings" placeholder="0"></span></label>
+<label>Emergency fund goal<small>Months of life costs</small><select id="efm"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></label>
+</div>
+</section>
+
+<section class="step">
+<h2><span class="n">3</span>Your loans</h2>
+<p class="hint">Balance and interest rate. Skip what you don't have. Payments come out of what's left each month.</p>
+<div class="loan loanhead" style="font-size:13px;font-weight:700;color:var(--mute)"><span>Name</span><span>Balance</span><span>Rate</span></div>
+<div id="loans"></div>
+</section>
+
+<section class="step">
+<h2><span class="n">4</span>Your path &amp; goals</h2>
+<p class="hint" style="margin-bottom:8px">In 5 years I want to be:</p>
+<div class="chips" role="radiogroup" aria-label="Your path in 5 years">
+<label><input type="radio" name="path" value="An associate"><span>An associate</span></label>
+<label><input type="radio" name="path" value="An owner"><span>An owner</span></label>
+<label><input type="radio" name="path" value="Not sure yet"><span>Not sure yet</span></label>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+<label>💰 One financial goal<textarea id="g_fin" rows="1" placeholder="e.g. Pay off my highest-interest loan"></textarea></label>
+<label>❤️ One emotional goal<textarea id="g_emo" rows="1" placeholder="e.g. No work email after 7pm"></textarea></label>
+<label>🧠 One mental goal<textarea id="g_men" rows="1" placeholder="e.g. 7 hours of sleep, 5 nights a week"></textarea></label>
+</div>
+</section>
+
+<section class="out" aria-live="polite">
+<p class="eyebrow">Your results</p>
+<h2>Your Freedom Number</h2>
+<div class="big" id="fn">$0</div>
+<p style="color:#d8cfc2;margin:6px 0 0" id="fnLine">Monthly life cost × 12. What income outside the chair has to cover each year for you to choose your clinical days.</p>
+<div class="kpis">
+<div class="kpi"><b id="k_cost">$0</b><span>life costs per month</span></div>
+<div class="kpi"><b id="k_margin">$0</b><span>left each month after costs</span></div>
+<div class="kpi"><b id="k_ef">$0</b><span>emergency fund goal</span></div>
+<div class="kpi"><b id="k_debt">$0</b><span>total loans</span></div>
+</div>
+
+<div class="sec"><h3>Give every dollar a job</h3>
+<p id="splitNote">A starting split of your take-home pay.</p>
+<div class="bar" id="bar"></div>
+<div class="legend" id="legend"></div>
+</div>
+
+<div class="sec"><h3>Your loan payoff order</h3>
+<p>Highest interest first, from day one.</p>
+<ol id="order"><li>Add your loans in step 3.</li></ol>
+<p id="debtfree" style="margin-top:8px"></p>
+</div>
+
+<div class="sec"><h3>Your emergency fund</h3>
+<p id="efLine">Add your numbers to see when you'll get there.</p>
+</div>
+
+<div class="sec"><h3>My first 90 days</h3>
+<div class="plan" id="plan"></div>
+<div class="btns">
+<button class="btn" id="copy" type="button">Copy my plan</button>
+<button class="btn o" type="button" onclick="window.print()">Save as PDF / print</button>
+<button class="btn o" id="reset" type="button">Start over</button>
+</div>
+<p id="copied" style="color:#d9b26a;font-size:14px;margin-top:8px" role="status"></p>
+</div>
+</section>
+
+<p class="foot">Education, not financial, legal or tax advice. Estimates only: your real numbers will differ.<br>
+<span class="np">Go deeper: <a href="freedom-map.html#numbers">Freedom Map calculators</a> · <a href="financial-freedom.html">Financial Freedom Questionnaire</a> · <a href="https://www.instagram.com/thebalancedcrown/">@thebalancedcrown</a></span><br>
+Dr. Sidra Iqbal, DDS, MHA · Freedom is built one decision at a time.</p>
+</div>
+
+<script>
+(()=>{
+const KEY='tbc_worksheet_v1';
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=v=>{const x=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isFinite(x)?x:0};
+const costIds=['c_house','c_car','c_food','c_family','c_ins','c_joy'];
+const fields=[...costIds,'income','savings','efm','g_fin','g_emo','g_men'];
+const loansEl=$('loans');
+for(let i=0;i<3;i++){
+  const r=document.createElement('div');r.className='loan';
+  r.innerHTML=`<input id="ln${i}" aria-label="Loan ${i+1} name" placeholder="${['Student loan','Practice loan','Car / card'][i]}"><span class="money"><input inputmode="decimal" id="lb${i}" aria-label="Loan ${i+1} balance" placeholder="Balance"></span><span class="pct"><input inputmode="decimal" id="lr${i}" aria-label="Loan ${i+1} interest rate" placeholder="Rate"></span>`;
+  loansEl.appendChild(r);fields.push('ln'+i,'lb'+i,'lr'+i);
+}
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){store={}}
+fields.forEach(f=>{if(store[f]!=null)$(f).value=store[f]});
+if(store.path){const r=document.querySelector(`input[name=path][value="${store.path}"]`);if(r)r.checked=true}
+
+function months(n){if(!isFinite(n))return 'not yet: no room left each month';if(n<=0)return 'already there';const y=Math.floor(n/12),m=Math.ceil(n%12);return (y?y+' yr ':'')+(m?m+' mo':'')||'0 mo'}
+function when(n){const d=new Date();d.setMonth(d.getMonth()+Math.ceil(n));return d.toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+
+function calc(){
+  const cost=costIds.reduce((s,id)=>s+num($(id).value),0);
+  const income=num($('income').value),sav=num($('savings').value),efm=num($('efm').value);
+  const loans=[0,1,2].map(i=>({name:$('ln'+i).value.trim()||['Student loan','Practice loan','Car / card'][i],bal:num($('lb'+i).value),rate:num($('lr'+i).value)})).filter(l=>l.bal>0);
+  const margin=income-cost, fn=cost*12, ef=cost*efm, debt=loans.reduce((s,l)=>s+l.bal,0);
+  $('fn').textContent=money(fn);
+  $('fnLine').textContent=cost?`${money(cost)} a month × 12 = ${money(fn)} a year. That's what income outside the chair has to cover for you to choose your clinical days.`:'Monthly life cost × 12. Fill in step 1 to see yours.';
+  $('k_cost').textContent=money(cost);
+  $('k_margin').textContent=(margin<0?'−':'')+money(Math.abs(margin));
+  $('k_margin').className=margin<0?'warn':'';
+  $('k_ef').textContent=money(ef);$('k_debt').textContent=money(debt);
+
+  // split of the margin: debt / safety / future / joy-extra
+  const efLeft=Math.max(0,ef-sav);
+  let shares;
+  if(debt>0&&efLeft>0)shares={debt:.45,safety:.30,future:.15,joy:.10};
+  else if(debt>0)shares={debt:.65,safety:0,future:.25,joy:.10};
+  else if(efLeft>0)shares={debt:0,safety:.55,future:.35,joy:.10};
+  else shares={debt:0,safety:0,future:.80,joy:.20};
+  const m=Math.max(0,margin);
+  const parts=[['Life costs',Math.min(cost,income||cost),'#7a6d5f'],['Debt',m*shares.debt,'#d9b26a'],['Safety',m*shares.safety,'#f3ead9'],['Future',m*shares.future,'#9fc5b5'],['Extra joy',m*shares.joy,'#f2b8a8']].filter(p=>p[1]>0);
+  const tot=parts.reduce((s,p)=>s+p[1],0)||1;
+  $('bar').innerHTML=parts.map(p=>`<i style="width:${p[1]/tot*100}%;background:${p[2]}"></i>`).join('');
+  $('legend').innerHTML=parts.map(p=>`<span style="--c:${p[2]}">${p[0]}: <b style="color:#fff">${money(p[1])}</b>/mo</span>`).join('');
+  $('splitNote').innerHTML=!income?'Add your take-home pay in step 2.':margin<0?'<span class="warn">Your costs are higher than your take-home. Adjust step 1 before adding anything new.</span>':'A starting split of your take-home: costs first, then every leftover dollar gets a job.';
+
+  // avalanche payoff
+  const sorted=[...loans].sort((a,b)=>b.rate-a.rate);
+  const toDebt=m*shares.debt;
+  $('order').innerHTML=sorted.length?sorted.map((l,i)=>`<li><b style="color:#fff">${l.name.replace(/[<>&]/g,'')}</b>: ${money(l.bal)} at ${l.rate}%${i===0?' ← start here':''}</li>`).join(''):'<li>Add your loans in step 3.</li>';
+  const toSafe0=m*shares.safety, efMo=toSafe0>0?efLeft/toSafe0:0;
+  function payoff(extra){
+    const b=sorted.map(l=>({bal:l.bal,r:l.rate/1200}));let mo=0;
+    while(b.some(x=>x.bal>0.5)&&mo<600){
+      b.forEach(x=>{x.bal+=x.bal*x.r});
+      let pay=toDebt+extra+(mo>=efMo?toSafe0:0);
+      for(const x of b){if(x.bal<=0)continue;const p=Math.min(pay,x.bal);x.bal-=p;pay-=p;if(pay<=0)break}
+      mo++;
+    }
+    return mo>=600?Infinity:mo;
+  }
+  let dl='';
+  if(sorted.length){
+    if(toDebt<=0)dl='<span class="warn">No money left for loan payments yet. Free up room in step 1.</span>';
+    else{
+      const mo=payoff(0),mo2=payoff(500);
+      dl=!isFinite(mo)?'<span class="warn">At this pace interest grows faster than your payments. Put more toward debt.</span>':
+      `Putting <b style="color:#fff">${money(toDebt)}</b>/mo toward your loans${efMo>0?', plus your safety money once your emergency fund is full':''}: debt-free in about <b style="color:#fff">${months(mo)}</b>, around <b style="color:#d9b26a">${when(mo)}</b>.`+
+      (isFinite(mo2)&&mo-mo2>=1?`<br>With <b style="color:#fff">$500</b> more a month: <b style="color:#d9b26a">${when(mo2)}</b>, ${months(mo-mo2)} sooner.`:'');
+    }
+  }
+  $('debtfree').innerHTML=dl;
+
+  // emergency fund
+  const toSafe=m*shares.safety;
+  let efl;
+  if(!cost)efl='Add your life costs to see your goal.';
+  else if(efLeft<=0)efl=`You already have ${efm} months covered. Keep it there and point that money at your future.`;
+  else if(toSafe<=0)efl=`You need ${money(efLeft)} more. Free up room each month to start.`;
+  else{const n=efLeft/toSafe;efl=`You need ${money(efLeft)} more. Saving ${money(toSafe)}/mo, you'll have ${efm} months covered in about ${months(n)}, around ${when(n)}.`}
+  $('efLine').textContent=efl;
+
+  const path=(document.querySelector('input[name=path]:checked')||{}).value||'(choose in step 4)';
+  const first=sorted[0];
+  const t=s=>s.trim()||'(write yours in step 4)';
+  $('plan').textContent=`My Freedom Number: ${money(fn)} a year (${money(cost)}/mo)
+My path in 5 years: ${path}
+
+This week: ${first?`list my loans and attack ${first.name} (${first.rate}%) first.`:'pick my loan plan, highest interest first.'} Open one account with a job.
+This month: set up my accounts (bills, debt, safety, future, joy) and read one contract line by line.
+In 90 days: check in on my three goals and adjust.
+
+💰 ${t($('g_fin').value)}
+❤️ ${t($('g_emo').value)}
+🧠 ${t($('g_men').value)}`;
+
+  const s={};fields.forEach(f=>s[f]=$(f).value);s.path=(document.querySelector('input[name=path]:checked')||{}).value||'';
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+}
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+$('copy').onclick=async()=>{const txt=$('plan').textContent+'\n\nFrom Dr. Sidra Iqbal\'s 5-Minute Freedom Worksheet';try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste it in your notes and look at it in 90 days.'}catch(e){$('copied').textContent='Copy didn\'t work here. Use "Save as PDF" instead.'}};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to clear everything';setTimeout(()=>{armed=false;$('reset').textContent='Start over'},3000);return}
+  try{localStorage.removeItem(KEY)}catch(e){};fields.forEach(f=>{const el=$(f);el.value=el.tagName==='SELECT'?'6':''});document.querySelectorAll('input[name=path]').forEach(r=>r.checked=false);armed=false;$('reset').textContent='Start over';calc()};
+calc();
+})();
+</script>
+</body>
+</html>
