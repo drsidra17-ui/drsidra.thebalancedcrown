@@ -64,7 +64,7 @@ img{display:block;max-width:100%}
 #lock .er{min-height:22px;margin-top:6px;color:var(--ac);font-size:14px}
 #lock a{color:var(--ac);display:inline-flex;align-items:center;min-height:44px}
 </style>
-<div id="lock" hidden><form><p>by The Balanced Crown</p><h1>My 2027</h1><p>Your own magazine vision board. Your goals, your photos, your year.</p><label for="lk">Enter your code</label><input id="lk" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="er" id="lke" role="alert"></p><button class="go">Open my board</button><p style="margin-top:10px;font-size:15px">No code yet? <a href="https://stan.store/thebalancedcrown" target="_blank" rel="noopener">Get it free</a></p></form></div>
+<div id="lock" hidden><form><p>by The Balanced Crown</p><h1>My 2027</h1><p>Your own magazine vision board. Your goals, your photos, your year.</p><p class="app" id="lapp" hidden></p><label for="lk">Enter your code</label><input id="lk" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="er" id="lke" role="alert"></p><button class="go">Open my board</button><p style="margin-top:10px;font-size:15px">No code yet? <a href="https://stan.store/thebalancedcrown" target="_blank" rel="noopener">Get it free</a></p></form></div>
 
 <style>
 /* cover */
@@ -318,6 +318,8 @@ dialog p{margin:0 0 20px;color:var(--soft);font-size:15px}
 dialog div{display:flex;gap:10px}
 dialog button{flex:1;height:46px;border:1px solid var(--ink)}
 dialog .col{flex-direction:column}dialog .col button{flex:none}dialog .qt{border:0}dialog .by{margin:14px 0 0;font-size:13px;text-align:center}
+dialog #told{margin:0}dialog #told:empty{display:none}#shot{max-height:calc(100dvh - 24px);overflow:auto}#shot p{margin:12px 0 14px}#shotpic{width:auto;max-width:100%;max-height:56dvh;margin:10px auto 0;box-shadow:0 2px 10px #0003;-webkit-touch-callout:default}
+#lock .app{margin-top:14px;padding:12px 14px;border:1px solid var(--ac);color:var(--ink);font-size:15px}
 dialog .go{background:var(--ac);border-color:var(--ac);color:#fff}
 @media(max-width:639px){#stks{grid-template-columns:repeat(8,1fr);gap:2px 4px}#stks button{max-width:50px}#bar button{padding:0 11px}}
 </style>
@@ -330,8 +332,10 @@ dialog .go{background:var(--ac);border-color:var(--ac);color:#fff}
 </nav>
 <section id="tray" aria-label="Photos and stickers"><header><h3>Make it mine</h3><button id="shutTray" aria-label="Close">×</button></header><div id="ed"></div><div id="pics"></div><div id="stks"></div></section>
 <div id="toast" role="status"><span></span><button>Undo</button></div>
-<dialog id="ask"><h3>Your planner</h3><p>It saves by itself, only in this browser on this device. Download a backup now and then, or to move it to another device.</p><div class="col"><button id="bk" class="go">Download a backup</button><button id="rs">Open a backup</button><button id="yes">Start over</button><button id="no" class="qt">Close</button></div><p class="by">by The Balanced Crown</p></dialog>
-<dialog id="sure"><h3>Start over?</h3><p>This clears every goal, tick, sticker and photo choice. It can't be undone without a backup.</p><div><button id="sno">Keep it</button><button id="syes" class="go">Start over</button></div></dialog>
+<dialog id="ask"><h3>Save</h3><p id="where"></p><div class="col"><button id="pc" class="go">Save my cover as a picture</button><button id="bk">Make a safety copy</button><button id="rs">Open a safety copy</button><p id="told" role="status"></p><button id="yes">Start over</button><button id="no" class="qt">Close</button></div><p class="by">by The Balanced Crown</p></dialog>
+<dialog id="shot"><h3>Your cover</h3><img id="shotpic" alt="Picture of your cover"><p id="shothow"></p><div class="col"><button id="shotgo" class="go"></button><button id="shotno" class="qt">Close</button></div></dialog>
+<dialog id="tip"><h3></h3><p></p><div class="col"><button id="tipgo" class="go"></button><button id="tipno" class="qt">Not now</button></div></dialog>
+<dialog id="sure"><h3>Start over?</h3><p>This clears every goal, tick, sticker and photo choice. You can't undo it without a safety copy.</p><div><button id="sno">Keep it</button><button id="syes" class="go">Start over</button></div></dialog>
 <input id="bf" type="file" accept=".json,application/json" hidden>
 <input id="file" type="file" accept="image/*" hidden>
 
@@ -427,7 +431,7 @@ let inside=null;
 const KEY='balanced-crown-planner-1';let S;
 try{const j=localStorage.getItem(KEY);if(j){S=JSON.parse(j)}}catch(e){}
 if(!S||!S.goals)S=fresh();else grow(S);
-function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let kept=true;function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));kept=true}catch(e){if(kept)say('Your browser could not save that. Make a safety copy');kept=false}}
 const url=(p,small)=>!p?'':p.startsWith('a:')?'/_blob/'+p.slice(2):p.startsWith('l:')?(()=>{try{return localStorage.getItem('ph-'+p.slice(2))||''}catch(e){return''}})():IMG[p]||'';
 async function shrink(f,max,q){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=el('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
 let onFile=null;
@@ -590,7 +594,7 @@ const step=d=>{const q=[-1,0,.125];S.goals.forEach((g,i)=>{if(!i||S.goals[i-1].c
 $('next').onclick=nx;$('prev').onclick=pv;$('home').onclick=()=>{inside=null;if(at===0&&!busy)draw();else go(0)};
 let held=false;addEventListener('pointerdown',()=>{held=!!(document.activeElement&&document.activeElement.isContentEditable)},true);
 book.onclick=e=>{if(e.target.closest('button,[contenteditable],.stk,.real'))return;const s=document.querySelector('.sel');if(s){s.classList.remove('sel');return}if(held){held=false;return}const r=book.getBoundingClientRect();if(at<0)return go(0);e.clientX>r.left+r.width/2?nx():pv()};
-addEventListener('keydown',e=>{if(e.target.isContentEditable||/INPUT|SELECT/.test(e.target.tagName)||$('ask').open)return;if(e.key==='ArrowRight')nx();if(e.key==='ArrowLeft')pv();if(e.key==='Escape')close()});
+addEventListener('keydown',e=>{if(e.target.isContentEditable||/INPUT|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]')||!$('lock')?.hidden&&$('lock'))return;if(e.key==='ArrowRight')nx();if(e.key==='ArrowLeft')pv();if(e.key==='Escape')close()});
 
 /* ---------- tray ---------- */
 const close=()=>$('tray').classList.remove('up');$('shutTray').onclick=close;
@@ -609,11 +613,36 @@ for(const k of KINDS){const b=el('button');b.setAttribute('aria-label',k+' stick
   b.onpointerup=v=>{b.onpointermove=b.onpointerup=null;if(gh){gh.remove();if(v.clientY<$('tray').getBoundingClientRect().top)place(v.clientX,v.clientY)}else place()};
   b.onpointercancel=()=>{b.onpointermove=b.onpointerup=null;gh&&gh.remove()}};
  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();place()}};$('stks').append(b)}
-$('reset').onclick=()=>$('ask').showModal();$('no').onclick=()=>$('ask').close();
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('balanced-crown-'+k);localStorage.setItem('balanced-crown-'+k,v)}catch(e){}return null};
+const phone=matchMedia('(pointer:coarse)').matches,place=phone?'phone':'computer';
+$('reset').onclick=()=>{save();$('told').textContent='';$('where').textContent=kept?`Your board is already saved on this ${place}. To find it again, open the same link in the same browser.`:'This browser is not letting your board save. You may be in a private window. Make a safety copy before you leave.';$('ask').showModal()};
+/* the cover as a picture */
+const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function coverPic(){const W=1080,H=1350,q=W/100,c=el('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),cs=getComputedStyle(document.documentElement),ac=cs.getPropertyValue('--ac').trim(),ink='#131211';
+ try{await Promise.all(["500 100px 'Bodoni Moda'","italic 400 100px 'Bodoni Moda'","500 30px Jost","400 100px 'Herr Von Muellerhoff'"].map(f=>document.fonts.load(f,(S.title||'M')+(S.name||'M')+'Financial')))}catch(e){}
+ x.fillStyle='#fdfdfb';x.fillRect(0,0,W,H);let dusk=false,pale=false;
+ try{const i=await load(url(S.cover)),k=Math.max(W/i.width,H/i.height),w=i.width*k,h=i.height*k;x.drawImage(i,(W-w)/2,(H-h)/2,w,h);
+  const lum=(a,b,w,h)=>{const d=x.getImageData(a,b,w,h).data;let n=0,m=0;for(let k=0;k<d.length;k+=160){n+=d[k]*.3+d[k+1]*.59+d[k+2]*.11;m++}return n/m};
+  if(tones[S.cover]){dusk=tones[S.cover].includes('dusk');pale=tones[S.cover].includes('pale')}else{dusk=lum(0,0,W,378)<150;pale=lum(0,756,540,594)>165}}catch(e){}
+ const shade=(on,a)=>{x.shadowColor=on?`rgba(0,0,0,${a})`:'transparent';x.shadowBlur=on?24:0;x.shadowOffsetY=on?2:0};
+ const top=dusk?'#fff':ink,low=pale?ink:'#fff';x.textBaseline='alphabetic';
+ shade(dusk,.35);x.fillStyle=top;x.font=`500 ${2.6*q}px Jost,sans-serif`;x.fillText('The freedom issue',5*q,5.8*q);x.textAlign='right';x.fillText('Vol. 01',95*q,5.8*q);
+ x.textAlign='center';x.fillStyle=dusk?'#fff':ac;let z=Math.min(27,172/Math.max(4,S.title.length))*q;const set=()=>{x.font=`500 ${z}px 'Bodoni Moda',Didot,serif`;if('letterSpacing'in x)x.letterSpacing=(-.045*z)+'px'};set();const tw=x.measureText(S.title).width;if(tw>90*q){z*=90*q/tw;set()}x.fillText(S.title,50*q,8*q+z*.78);if('letterSpacing'in x)x.letterSpacing='0px';
+ x.textAlign='left';shade(!pale,.47);x.fillStyle=low;const fs=7.4*q,lh=fs*1.12,b=H-20*q;x.font=`500 ${fs}px 'Bodoni Moda',Didot,serif`;['Financial','Emotional','Mental'].forEach((w,i)=>x.fillText(w,6*q,b-lh*(3-i)-fs*.26));x.font=`italic 400 ${fs}px 'Bodoni Moda',Didot,serif`;if(pale)x.fillStyle=ac;x.fillText('freedom',6*q,b-fs*.26);
+ x.fillStyle=low;if(S.name){x.font=`400 ${14*q}px 'Herr Von Muellerhoff',cursive`;x.fillText(S.name,6.5*q,H-6.4*q,66*q)}shade(false);
+ const bw=13*q,bh=8.5*q,bx=94*q-bw,by=H-6*q-bh;x.fillStyle='#fff';x.fillRect(bx,by,bw,bh);x.fillStyle='#111';for(let a=bx+q,k=0;a<bx+bw-q-3;a+=12,k++){x.fillRect(a,by+q,3,bh-2*q);x.fillRect(a+6,by+q,k%3?4:2,bh-2*q)}
+ for(const t of S.st.cover||[]){if(t.s!=='R'||!SRC[t.k])continue;try{const i=await load(SRC[t.k].replace('%3Csvg%20','%3Csvg%20width%3D%22400%22%20height%3D%22400%22%20')),w=17*q*(t.z||1);x.save();x.translate(W*t.x/100,H*t.y/100);x.rotate((t.r||0)*Math.PI/180);x.drawImage(i,-w/2,-w/2,w,w);x.restore()}catch(e){}}
+ return new Promise(ok=>c.toBlob(ok,'image/jpeg',.93))}
+let shotFile=null;
+$('pc').onclick=async()=>{const b=$('pc');b.disabled=true;b.textContent='Making your picture';try{const bl=await coverPic();if(!bl)throw 0;shotFile=new File([bl],(S.title.replace(/[^\p{L}\p{N} ]/gu,'').trim()||'My cover')+' cover.jpg',{type:'image/jpeg'});URL.revokeObjectURL($('shotpic').src);$('shotpic').src=URL.createObjectURL(bl);
+  const sh=phone&&navigator.canShare&&navigator.canShare({files:[shotFile]});$('shotgo').textContent=sh?'Save or share':'Download';$('shotgo').dataset.s=sh?1:'';$('shothow').textContent=phone?'Tap Save or share, or press and hold the picture to save it to your photos. Post it and tag @thebalancedcrown.'.replace('Save or share',sh?'Save or share':'Download'):'Download it, post it and tag @thebalancedcrown.';$('ask').close();$('shot').showModal()}catch(e){$('told').textContent='That picture did not work. Take a screenshot of your cover instead.'}b.disabled=false;b.textContent='Save my cover as a picture'};
+const drop=(blob,name)=>{const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$('shotgo').onclick=async()=>{if($('shotgo').dataset.s){try{await navigator.share({files:[shotFile]});return}catch(e){if(e.name==='AbortError')return}}drop(shotFile,shotFile.name)};
+$('shotno').onclick=()=>$('shot').close();$('no').onclick=()=>$('ask').close();
 $('yes').onclick=()=>{$('ask').close();$('sure').showModal()};$('sno').onclick=()=>$('sure').close();
-$('bk').onclick=()=>{const ph={};try{for(const k of Object.keys(localStorage))if(k.startsWith('ph-'))ph[k]=localStorage.getItem(k)}catch(e){}const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({planner:1,board:S,photos:ph})],{type:'application/json'}));a.download=(S.title.replace(/[^\p{L}\p{N} ]/gu,'').trim()||'My planner')+' backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('ask').close();say('Backup downloaded')};
+$('bk').onclick=()=>{const ph={};try{for(const k of Object.keys(localStorage))if(k.startsWith('ph-'))ph[k]=localStorage.getItem(k)}catch(e){}drop(new Blob([JSON.stringify({planner:1,board:S,photos:ph})],{type:'application/json'}),(S.title.replace(/[^\p{L}\p{N} ]/gu,'').trim()||'My board')+' safety copy.json');mem('copy',Date.now());$('told').textContent='Your safety copy is in your downloads. It will not open by itself. If you ever need it, come back here and tap Open a safety copy.';if(!$('ask').open)$('ask').showModal()};
 $('rs').onclick=()=>{$('bf').value='';$('bf').click()};
-$('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;$('ask').close();try{const d=JSON.parse(await f.text());if(!d.planner||!d.board||!Array.isArray(d.board.goals))throw 0;const n=grow(d.board);for(const k in d.photos||{})if(k.startsWith('ph-')&&/^data:image\//.test(d.photos[k]))localStorage.setItem(k,d.photos[k]);S=n;save();look();close();wipe();at=0;draw();say('Backup opened')}catch(e){say("That file isn't a planner backup")}};
+$('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;$('ask').close();try{const d=JSON.parse(await f.text());if(!d.planner||!d.board||!Array.isArray(d.board.goals))throw 0;const n=grow(d.board);for(const k in d.photos||{})if(k.startsWith('ph-')&&/^data:image\//.test(d.photos[k]))localStorage.setItem(k,d.photos[k]);S=n;save();look();close();wipe();at=0;draw();say('Your board is back')}catch(e){say("That file isn't a safety copy of this board")}};
 $('syes').onclick=()=>{$('sure').close();const m=S.mine;S=fresh();if(m)S.mine=m;save();look();close();wipe();at=0;draw();say('A fresh issue')};
 
 /* ---------- the win ---------- */
@@ -670,7 +699,7 @@ async function party(g,fx,p,b,id){const[t,v,u]=g.fx.split(':');const add=(n,x,y,
 
 /* ---------- opening ---------- */
 async function open(){look();size();draw();const bt=$('boot');
- if(calm){bt.remove();return}document.body.classList.add('intro');let skip=false;const cv=Rr.firstElementChild;cv.style.opacity=0;
+ if(calm){bt.remove();setTimeout(tips,300);return}document.body.classList.add('intro');let skip=false;const cv=Rr.firstElementChild;cv.style.opacity=0;
  bt.onclick=()=>{skip=true};const bits=[];const put2=(n,z)=>{bt.append(n);n.style.opacity=0;bits.push({n,z})};
  const ph=[...new Set([...S.goals.map(g=>g.photo),S.cover,...(S.mine||[])])];
  ph.concat(ph.slice(0,8)).forEach(r=>{const i=el('img','ph');i.src=url(r,1);i.alt='';put2(i,1)});KINDS.forEach(k=>put2(pic(k,'st'),1.1));S.goals.forEach(g=>put2(el('span','wd',g.word),1));
@@ -681,8 +710,17 @@ async function open(){look();size();draw();const bt=$('boot');
   for(const o of bits){const a=o.a+t*(4.2+(o.h)*5)*o.w,rad=(1-o.h*.86)*Math.min(W*.44,470)*(1-g*.85),y=H*(.1+o.h*.78)+Math.sin(a)*rad*.16,x=W/2+Math.cos(a)*rad+Math.sin(t*3+o.h*5)*18*(1-g),d=(Math.sin(a)+1.7)/2.7;
    o.n.style.transform=`translate(${x+(cx-x)*g*.7}px,${y+(cy-y)*g}px) translate(-50%,-50%) rotate(${o.s*28+a*9*o.s}deg) scale(${(d*(1.15-o.h*.4)*o.z*(1-g*.5)).toFixed(3)})`;o.n.style.opacity=Math.min(q,1-Math.max(0,g-.35)/.65)*(.5+d*.5)}
   cv.style.opacity=Math.max(0,(g-.25)/.75);t<2.15?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
- cv.style.opacity='';bt.replaceChildren();const h0=performance.now();while(performance.now()-h0<2000&&!skip)await wait(60);bt.remove();document.body.classList.remove('intro');if(at<0)go(0)}
+ cv.style.opacity='';bt.replaceChildren();const h0=performance.now();while(performance.now()-h0<2000&&!skip)await wait(60);bt.remove();document.body.classList.remove('intro');if(at<0)go(0);setTimeout(tips,900)}
 addEventListener('resize',size);
+// Apps like Instagram open links in their own small browser, where a board is easy to lose.
+const inApp=(navigator.userAgent.match(/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i)||[])[0],app=!inApp?'':/insta/i.test(inApp)?'Instagram':/FB/.test(inApp)?'Facebook':'TikTok';
+const appLine=`You are inside the ${app} app. Tap the three dots at the top, then choose to open this in your browser, so your board saves where you can find it.`;
+if(app&&$('lapp')){$('lapp').textContent=appLine;$('lapp').hidden=false}
+function tips(){if(document.querySelector('dialog[open]'))return;const T=$('tip'),show=(h,p,b,f,no)=>{T.querySelector('h3').textContent=h;T.querySelector('p').textContent=p;$('tipgo').textContent=b;$('tipno').hidden=!no;$('tipgo').onclick=()=>{T.close();if(f)f()};T.showModal()};
+ const now=Date.now(),wk=6048e5;if(!mem('tip')){mem('tip',now);mem('ask',now);return show('Your board saves here',app?appLine:`Every change saves by itself on this ${place}. Bookmark this page and always open it in this same browser.`,'Got it')}
+ if(S.t&&S.t>+(mem('copy')||0)&&now-(mem('copy')||mem('tip'))>wk&&now-(mem('ask')||0)>wk){mem('ask',now);show('Make a safety copy?','You have changed your board since your last copy. Phones sometimes clear saved pages, and a copy brings everything back.','Make a copy',()=>$('bk').click(),1)}}
+$('tipno').onclick=()=>$('tip').close();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 // Scrambled access codes. Ask for a new one when you want to change it.
 const CODES=['a050103634eff274'];
 const scram=t=>{let a=5381,b=52711;for(const c of t)a=(Math.imul(a,33)^c.charCodeAt(0))>>>0;for(const c of [...t].reverse())b=(Math.imul(b,33)^c.charCodeAt(0))>>>0;return a.toString(16)+b.toString(16)};
